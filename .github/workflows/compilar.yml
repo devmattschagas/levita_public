@@ -141,13 +141,22 @@ jobs:
       - name: Compilar APK
         run: npx tauri android build --apk --target aarch64 --target armv7
 
-      - name: Validar ativos _media no APK
+      - name: Validar ativos no APK
         run: |
           set -euo pipefail
           APK=$(ls src-tauri/gen/android/app/build/outputs/apk/universal/release/*.apk | head -n1)
-          COUNT=$(unzip -l "$APK" | grep -c "dados/louvores/_media/" || true)
-          echo "Arquivos dados/louvores/_media/ no APK: $COUNT"
-          test "$COUNT" -ge 100
+          if [ -d "louvores/_media" ]; then
+            COUNT=$(unzip -l "$APK" | grep -c "dados/louvores/_media/" || true)
+            echo "Arquivos dados/louvores/_media/ no APK: $COUNT"
+            test "$COUNT" -ge 100
+          else
+            LISTA=$(unzip -l "$APK")
+            echo "Repositório público sem louvores/_media; validando manifesto, README e templates no APK..."
+            grep -q "dados/manifesto.txt" <<< "$LISTA"
+            grep -q "dados/louvores/README.md" <<< "$LISTA"
+            grep -q "dados/templates/" <<< "$LISTA"
+            echo "Ativos públicos validados com sucesso."
+          fi
 
       - name: Assinar APK
         env:
@@ -155,6 +164,10 @@ jobs:
           CHAVE_SENHA: ${{ secrets.ANDROID_CHAVE_SENHA }}
         run: |
           set -euo pipefail
+          if [ -z "$CHAVE_B64" ] || [ -z "$CHAVE_SENHA" ]; then
+            echo "::error::Segredos ANDROID_CHAVE_B64 e ANDROID_CHAVE_SENHA não configurados neste repositório. Configure-os em Settings -> Secrets and variables -> Actions para assinar e publicar Levita_${NOME_RELEASE}_android.apk."
+            exit 1
+          fi
           APK=$(ls src-tauri/gen/android/app/build/outputs/apk/universal/release/*.apk | head -n1)
           FERRAMENTAS="$ANDROID_HOME/build-tools/35.0.0"
           "$FERRAMENTAS/zipalign" -p -f 4 "$APK" alinhado.apk
