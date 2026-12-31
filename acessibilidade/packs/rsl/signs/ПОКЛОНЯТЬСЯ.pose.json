@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "token": "ПОКЛОНЯТЬСЯ",
+  "durationMs": 1000,
+  "expression": "reverence",
+  "frames": [
+    {
+      "t": 0.0,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.32,
+        0.5
+      ],
+      "rElbow": [
+        0.68,
+        0.5
+      ],
+      "lWrist": [
+        0.48,
+        0.43
+      ],
+      "rWrist": [
+        0.52,
+        0.43
+      ],
+      "lHandShape": "pray",
+      "rHandShape": "pray"
+    },
+    {
+      "t": 0.5,
+      "head": [
+        0.5,
+        0.22
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.3,
+        0.47
+      ],
+      "rElbow": [
+        0.7,
+        0.47
+      ],
+      "lWrist": [
+        0.44,
+        0.39
+      ],
+      "rWrist": [
+        0.56,
+        0.39
+      ],
+      "lHandShape": "cup",
+      "rHandShape": "cup"
+    },
+    {
+      "t": 1.0,
+      "head": [
+        0.5,
+        0.2
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.29,
+        0.44
+      ],
+      "rElbow": [
+        0.71,
+        0.44
+      ],
+      "lWrist": [
+        0.39,
+        0.32
+      ],
+      "rWrist": [
+        0.61,
+        0.32
+      ],
+      "lHandShape": "open",
+      "rHandShape": "open"
+    }
+  ]
+}

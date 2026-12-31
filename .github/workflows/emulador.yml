@@ -1,0 +1,181 @@
+name: Emulador Android
+
+# Abre o Levita num emulador de tablet e mantém uma sessão de controle remoto
+# para testes de uso. A URL e o token saem no artefato "sessao" logo no
+# início (use com tools/emulador/ctl.mjs); o emulador fica pronto depois.
+# Para não compilar de novo, informe em "apk_de_run" o número de um run
+# anterior que tenha o artefato "apk-debug".
+# A sessão acaba com "ctl.mjs fim", ao fim do prazo ou cancelando o run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Duração máxima da sessão (minutos)"
+        default: "90"
+      api:
+        description: "Versão da API do Android no emulador"
+        default: "34"
+      apk_de_run:
+        description: "Reaproveitar o APK deste run (vazio = compilar)"
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: emulador
+  cancel-in-progress: true
+
+jobs:
+  sessao:
+    name: Sessão no emulador
+    runs-on: ubuntu-22.04
+    timeout-minutes: 200
+    env:
+      NDK_VERSAO: 27.2.12479018
+      IMAGEM: system-images;android-${{ inputs.api }};google_apis;x86_64
+      COMPILAR: ${{ inputs.apk_de_run == '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # A compilação de depuração e a imagem do emulador não cabem no disco padrão.
+      - name: Liberar espaço em disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/share/swift /usr/local/share/powershell
+          sudo docker image prune --all --force > /dev/null || true
+          df -h /
+
+      - name: Liberar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Caminhos do Android
+        run: |
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
+
+      # O túnel sobe antes de tudo: se a conexão falhar, o run falha em minutos.
+      - name: Abrir a sessão de controle
+        run: bash tools/emulador/tunel.sh abrir
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sessao
+          path: sessao.txt
+          retention-days: 1
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: SDK, emulador e imagem do sistema
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          PACOTES=("emulator" "platform-tools" "$IMAGEM")
+          [ "$COMPILAR" = true ] && PACOTES+=("ndk;$NDK_VERSAO" "build-tools;35.0.0" "platforms;android-35")
+          "$SDKM" --install "${PACOTES[@]}" > /dev/null
+          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSAO" >> "$GITHUB_ENV"
+
+      - name: Baixar APK do run ${{ inputs.apk_de_run }}
+        if: env.COMPILAR != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ inputs.apk_de_run }}" --repo "$GITHUB_REPOSITORY" -n apk-debug -D .
+          ls -la levita-debug.apk
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: env.COMPILAR == 'true'
+        with:
+          targets: x86_64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        if: env.COMPILAR == 'true'
+        with:
+          workspaces: src-tauri -> target
+          key: emulador-x86_64
+
+      # Depuração: o WebView aceita o DevTools (console e inspeção remota).
+      - name: Compilar APK de depuração
+        if: env.COMPILAR == 'true'
+        env:
+          CARGO_PROFILE_DEV_DEBUG: "0"
+          CARGO_INCREMENTAL: "0"
+        run: |
+          npm install
+          npx tauri android init --ci
+          node tools/preparar-android.mjs
+          npx tauri icon src-tauri/icone.png
+          npx tauri android build --debug --apk --target x86_64
+          APK=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | grep -i debug | head -n1)
+          cp "$APK" levita-debug.apk
+          rm -rf src-tauri/gen/android/app/build/intermediates ~/.gradle/caches/transforms-*
+          df -h /
+
+      - uses: actions/upload-artifact@v4
+        if: env.COMPILAR == 'true'
+        with:
+          name: apk-debug
+          path: levita-debug.apk
+          retention-days: 7
+
+      - name: Arquivos de exemplo
+        run: |
+          sudo apt-get install -y -qq fonts-dejavu-core imagemagick > /dev/null
+          pip install --quiet python-pptx fpdf2 pillow
+          python3 tools/emulador/arquivos.py exemplos
+
+      - name: Iniciar o emulador
+        run: |
+          set -euo pipefail
+          AVDM="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
+          echo no | "$AVDM" create avd -n levita -k "$IMAGEM" -d pixel_tablet --force \
+            || echo no | "$AVDM" create avd -n levita -k "$IMAGEM" --force
+          printf 'hw.lcd.width=1600\nhw.lcd.height=2560\nhw.lcd.density=320\nhw.initialOrientation=landscape\nhw.keyboard=yes\nhw.ramSize=3072\nhw.camera.back=emulated\nhw.camera.front=emulated\ndisk.dataPartition.size=4G\n' \
+            >> "$HOME/.android/avd/levita.avd/config.ini"
+          nohup emulator -avd levita -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim \
+            -camera-back emulated -camera-front emulated > emulador.log 2>&1 &
+          adb wait-for-device
+          timeout 900 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 5; done'
+          adb shell input keyevent 82 || true
+          adb shell wm size
+
+      - name: Instalar e abrir o Levita
+        run: |
+          set -euo pipefail
+          adb install -r levita-debug.apk
+          for f in exemplos/*; do adb push "$f" /sdcard/Download/; done
+          adb shell monkey -p br.levita.app -c android.intent.category.LAUNCHER 1
+          touch /tmp/levita-pronto
+
+      - name: Manter a sessão
+        run: bash tools/emulador/tunel.sh vigiar ${{ inputs.minutos }}
+
+      - name: Registros
+        if: always()
+        run: |
+          adb logcat -d > logcat.txt 2>/dev/null || true
+          rm -f sessao.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registros
+          path: |
+            emulador.log
+            controle.log
+            tunel.log
+            logcat.txt
+          retention-days: 7
+          if-no-files-found: ignore

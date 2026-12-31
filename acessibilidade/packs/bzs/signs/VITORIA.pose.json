@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "token": "VITORIA",
+  "durationMs": 960,
+  "expression": "joy",
+  "frames": [
+    {
+      "t": 0.0,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.32,
+        0.48
+      ],
+      "rElbow": [
+        0.68,
+        0.48
+      ],
+      "lWrist": [
+        0.42,
+        0.39
+      ],
+      "rWrist": [
+        0.58,
+        0.39
+      ],
+      "lHandShape": "victory",
+      "rHandShape": "victory"
+    },
+    {
+      "t": 0.42,
+      "head": [
+        0.5,
+        0.17
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.28,
+        0.41
+      ],
+      "rElbow": [
+        0.72,
+        0.41
+      ],
+      "lWrist": [
+        0.34,
+        0.23
+      ],
+      "rWrist": [
+        0.66,
+        0.23
+      ],
+      "lHandShape": "victory",
+      "rHandShape": "victory",
+      "lHandAngle": -15,
+      "rHandAngle": 15
+    },
+    {
+      "t": 0.78,
+      "head": [
+        0.5,
+        0.17
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.26,
+        0.39
+      ],
+      "rElbow": [
+        0.74,
+        0.39
+      ],
+      "lWrist": [
+        0.32,
+        0.2
+      ],
+      "rWrist": [
+        0.68,
+        0.2
+      ],
+      "lHandShape": "victory",
+      "rHandShape": "victory",
+      "lHandAngle": -20,
+      "rHandAngle": 20
+    },
+    {
+      "t": 1.0,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.28,
+        0.42
+      ],
+      "rElbow": [
+        0.72,
+        0.42
+      ],
+      "lWrist": [
+        0.35,
+        0.24
+      ],
+      "rWrist": [
+        0.65,
+        0.24
+      ],
+      "lHandShape": "open",
+      "rHandShape": "open"
+    }
+  ]
+}

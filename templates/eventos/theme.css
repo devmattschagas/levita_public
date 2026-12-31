@@ -1,0 +1,26 @@
+:root {
+  --bible-bg-start: #ffffff;
+  --bible-bg-mid: #f4ede3;
+  --bible-bg-end: #efe4d7;
+  --bible-border: #d4b57a;
+  --bible-shadow: rgba(120, 90, 35, 0);
+  --bible-frame-border: rgba(212, 181, 122, 0.35);
+  --bible-frame-line: rgba(212, 181, 122, 0.25);
+  --bible-band-start: #8b0f12;
+  --bible-band-end: #b31320;
+  --bible-band-text: #fff9f2;
+  --bible-text-color: #7a0f14;
+}
+
+.bible-screen {
+  box-shadow: none;
+}
+
+.bible-screen__band {
+  box-shadow: none;
+}
+
+.bible-verse-text,
+.louvor-levita__text {
+  text-shadow: none;
+}

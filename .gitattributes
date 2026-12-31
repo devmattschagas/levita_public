@@ -1,0 +1,3 @@
+# Nada de conversão de fim de linha: os dados do Levita (JSON com CRLF,
+# imagens, vídeos) precisam ficar idênticos byte a byte.
+* -text

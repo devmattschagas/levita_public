@@ -1,0 +1,53 @@
+name: Capturas no celular
+
+# Abre o Levita num Chromium emulando celular, segue um roteiro de toques
+# (tools/capturas/*.json) e devolve as capturas como artefato. Substitui os
+# testes com navegador na máquina de desenvolvimento, que é fraca demais.
+
+# Também roda em push fora do main quando a mensagem do commit contém "[capturas]"
+# (workflow_dispatch só vale para workflows que já estão no main).
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+    inputs:
+      roteiro:
+        description: "Roteiro (JSON em tools/capturas/)"
+        default: "tools/capturas/celular.json"
+
+permissions:
+  contents: read
+
+jobs:
+  capturas:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[capturas]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fontes (como num aparelho com Inter/emoji)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-dejavu imagemagick >/dev/null
+      - name: Servidor do Levita
+        run: |
+          node tools/dev-server.mjs > servidor.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf http://127.0.0.1:42117/ui/index.html >/dev/null && break; sleep 0.5; done
+      - name: Roteiro
+        env:
+          CHROME_EXECUTABLE: google-chrome
+        run: node tools/capturas-celular.mjs "${{ inputs.roteiro || 'tools/capturas/celular.json' }}" capturas
+      - name: Folha de miniaturas
+        if: always()
+        run: |
+          ls capturas/*.png >/dev/null 2>&1 && montage capturas/*.png -tile 5x -geometry 360x+6+6 -pointsize 22 -set label '%t' capturas/_folha.png || true
+      - name: Log do servidor
+        if: always()
+        run: cp servidor.log capturas/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas
+          path: capturas/
+          retention-days: 7

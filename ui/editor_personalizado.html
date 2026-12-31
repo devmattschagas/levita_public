@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levita — Editor Personalizado</title>
+  <link rel="stylesheet" href="./tailwind.min.css?v=20261216-celular" />
+  <link rel="stylesheet" href="phosphor/bold/style.css?v=20261216-celular" />
+  <link rel="stylesheet" href="styles.css?v=20261216-celular" />
+  <link id="theme-css" rel="stylesheet" href="" />
+</head>
+<body data-editor-mode="personalizado" class="editor-shell editor-minimal">
+  <div id="editor-root" class="min-h-screen h-screen flex flex-col overflow-hidden">
+    <header class="editor-header">
+      <div class="editor-header__left">
+        <div class="editor-title__icon" aria-hidden="true">
+          <i class="ph-bold ph-slideshow text-lg"></i>
+        </div>
+        <div class="editor-title__meta">
+          <span class="editor-title__eyebrow" data-i18n="editor.eyebrow">Estúdio de Projeção</span>
+          <span class="editor-title__name" data-i18n="editor.personalizadoTitle">Editor Personalizado</span>
+        </div>
+        <input
+          id="editor-song-title"
+          type="text"
+          class="editor-header-input"
+          placeholder="Título da apresentação..."
+          aria-label="Título da apresentação"
+        />
+      </div>
+
+      <div class="editor-header__right">
+        <div class="editor-history-actions" role="group" aria-label="Histórico de alterações">
+          <button id="editor-undo-btn" class="editor-history-btn" data-action="undo" type="button" disabled aria-label="Desfazer">
+            <i class="ph-bold ph-arrow-counter-clockwise"></i>
+            <span class="editor-history-btn__tooltip">Desfazer (Ctrl+Z)</span>
+          </button>
+          <button id="editor-redo-btn" class="editor-history-btn" data-action="redo" type="button" disabled aria-label="Refazer">
+            <i class="ph-bold ph-arrow-clockwise"></i>
+            <span class="editor-history-btn__tooltip">Refazer (Ctrl+Y)</span>
+          </button>
+        </div>
+        <select id="editor-slide-transition" class="editor-ctx-select editor-ctx-select--compact" aria-label="Transição" title="Transição">
+          <option value="none" data-i18n="editor.transitionNone">Sem transição</option>
+          <option value="fade">Surgir (Fade)</option>
+          <option value="slide-left">Deslizar Esq</option>
+          <option value="slide-right">Deslizar Dir</option>
+          <option value="slide-up">Subir</option>
+          <option value="wipe">Revelar (Wipe)</option>
+          <option value="zoom">Aproximar (Zoom)</option>
+        </select>
+        <button
+          type="button"
+          id="editor-toggle-projection-preview"
+          class="editor-header-btn editor-header-btn--ghost"
+          title="Pré-visualizar projeção real no palco 16:9"
+        >
+          <i class="ph-bold ph-monitor-play"></i>
+          <span data-i18n="editor.previewProjection">Preview</span>
+        </button>
+        <button
+          type="button"
+          class="editor-header-btn editor-header-btn--primary"
+          data-action="export-json"
+          title="Salvar apresentação"
+        >
+          <i class="ph-bold ph-floppy-disk"></i>
+          <span data-i18n="editor.save">Salvar</span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="editor-contextual-toolbar" class="editor-ribbon" aria-label="Barra de ferramentas do editor">
+      <div class="editor-ribbon__group" role="group" aria-label="Inserir">
+        <span class="editor-ribbon__label" data-i18n="editor.insertHeading">Inserir</span>
+        <div class="editor-ribbon__items">
+          <button type="button" class="editor-ribbon__btn" data-action="add-text" title="Adicionar texto">
+            <i class="ph-bold ph-text-t"></i><span data-i18n="editor.addText">Texto</span>
+          </button>
+          <button type="button" class="editor-ribbon__btn" data-action="add-image" title="Adicionar imagem">
+            <i class="ph-bold ph-image"></i><span data-i18n="editor.addImage">Imagem</span>
+          </button>
+          <button type="button" class="editor-ribbon__btn editor-ribbon__btn--accent" data-action="add-timer" title="Adicionar relógio ou contagem">
+            <i class="ph-bold ph-timer"></i><span data-i18n="editor.addTimer">Relógio</span>
+          </button>
+          <button type="button" class="editor-ribbon__btn" data-action="add-shape-rect" title="Retângulo" aria-label="Retângulo">
+            <i class="ph-bold ph-rectangle"></i>
+          </button>
+          <button type="button" class="editor-ribbon__btn" data-action="add-shape-ellipse" title="Círculo" aria-label="Círculo">
+            <i class="ph-bold ph-circle"></i>
+          </button>
+          <button type="button" class="editor-ribbon__btn" data-action="add-shape-line" title="Linha" aria-label="Linha">
+            <i class="ph-bold ph-line-segment"></i>
+          </button>
+        </div>
+      </div>
+
+      <span class="editor-ribbon__divider" aria-hidden="true"></span>
+
+      <div id="editor-theme-group" class="editor-ribbon__group" role="group" aria-label="Tema">
+        <span class="editor-ribbon__label">Tema</span>
+        <div class="editor-ribbon__items">
+          <select id="editor-theme" class="editor-ctx-select editor-ctx-select--compact" aria-label="Tema" title="Tema">
+            <option value="eventos_especiais">ICM Padrão</option>
+            <option value="novo_tema">ICM Eventos</option>
+          </select>
+        </div>
+      </div>
+
+      <span class="editor-ribbon__divider" aria-hidden="true"></span>
+
+      <div class="editor-ribbon__group" role="group" aria-label="Fonte">
+        <span class="editor-ribbon__label">Fonte</span>
+        <div class="editor-ribbon__items">
+          <select id="editor-font" class="editor-ctx-select editor-ribbon__font" aria-label="Fonte" title="Fonte"></select>
+          <input
+            id="editor-font-size"
+            type="number"
+            min="10"
+            max="200"
+            step="1"
+            class="editor-ctx-number"
+            aria-label="Tamanho da fonte"
+            title="Tamanho da fonte"
+          />
+          <button type="button" id="editor-bold" class="editor-toggle editor-ctx-toggle" title="Negrito">
+            <strong>B</strong>
+          </button>
+          <button type="button" id="editor-italic" class="editor-toggle editor-ctx-toggle" title="Itálico">
+            <em>I</em>
+          </button>
+          <button type="button" id="editor-uppercase" class="editor-toggle editor-ctx-toggle" title="Maiúsculas">
+            AA
+          </button>
+          <div id="editor-color-group" class="editor-ctx-group">
+            <button type="button" id="editor-color-button" class="color-trigger editor-ctx-color" title="Cor do elemento">
+              <span id="editor-color-chip" class="color-trigger__chip"></span>
+              <span data-i18n="editor.colorLabel">Cor</span>
+            </button>
+            <input id="editor-color" type="hidden" value="#ffffff" />
+          </div>
+        </div>
+      </div>
+
+      <span class="editor-ribbon__divider" aria-hidden="true"></span>
+
+      <div class="editor-ribbon__group" role="group" aria-label="Alinhamento">
+        <span class="editor-ribbon__label">Alinhar</span>
+        <div class="editor-ribbon__items">
+          <select id="editor-align" class="editor-ctx-select editor-ctx-select--compact" aria-label="Alinhamento" title="Alinhamento">
+            <option value="left" data-i18n="editor.alignLeft">Esq</option>
+            <option value="center" data-i18n="editor.alignCenter">Centro</option>
+            <option value="right" data-i18n="editor.alignRight">Dir</option>
+          </select>
+          <select id="editor-valign" class="editor-ctx-select editor-ctx-select--compact" aria-label="Alinhamento vertical" title="Alinhamento vertical">
+            <option value="flex-start" data-i18n="editor.valignTop">Topo</option>
+            <option value="center" data-i18n="editor.valignMiddle">Meio</option>
+            <option value="flex-end" data-i18n="editor.valignBottom">Base</option>
+          </select>
+        </div>
+      </div>
+
+      <span class="editor-ribbon__divider" aria-hidden="true"></span>
+
+      <div class="editor-ribbon__group" role="group" aria-label="Ações do elemento">
+        <span class="editor-ribbon__label">Ações</span>
+        <div class="editor-ribbon__items">
+          <button type="button" id="editor-open-anim-panel" class="editor-ribbon__btn" title="Animações do elemento">
+            <i class="ph-bold ph-sparkle"></i><span>Animar</span>
+          </button>
+          <button
+            type="button"
+            id="editor-delete-element-btn"
+            class="editor-ctx-icon-btn editor-ctx-icon-btn--danger"
+            data-action="delete-element"
+            title="Excluir elemento selecionado (Delete)"
+            disabled
+          >
+            <i class="ph-bold ph-trash"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="flex-1 min-h-0 flex overflow-hidden">
+      <aside class="editor-panel w-72 border-r border-slate-200 flex flex-col min-h-0">
+        <div class="editor-sidebar-tabs" role="tablist" aria-label="Seções do editor">
+          <button
+            type="button"
+            class="editor-sidebar-tab is-active"
+            data-editor-sidebar-tab="library"
+            role="tab"
+            aria-selected="true"
+            title="Apresentações"
+          >
+            <i class="ph-bold ph-books text-lg"></i>
+            <span class="editor-sidebar-tab__label" data-i18n="editor.tabPresentations">Apresentações</span>
+          </button>
+          <button
+            type="button"
+            class="editor-sidebar-tab"
+            data-editor-sidebar-tab="elements"
+            role="tab"
+            aria-selected="false"
+            title="Elemento"
+          >
+            <i class="ph-bold ph-sliders-horizontal text-lg"></i>
+            <span class="editor-sidebar-tab__label" data-i18n="editor.elements">Elemento</span>
+          </button>
+        </div>
+
+        <div class="editor-sidebar-panel flex-1 min-h-0 flex flex-col p-3 gap-2.5 overflow-hidden" data-editor-sidebar-panel="library">
+          <button
+            type="button"
+            class="w-full py-2 px-3 rounded-xl bg-brand-crimson text-white font-bold text-xs uppercase tracking-wider hover:bg-red-700 transition-colors flex items-center justify-center gap-1.5"
+            data-action="create-song"
+          >
+            <i class="ph-bold ph-plus"></i>
+            <span data-i18n="editor.newPresentation">Nova apresentação</span>
+          </button>
+
+          <div class="relative">
+            <i class="ph-bold ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input
+              id="editor-search"
+              type="text"
+              class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none focus:border-brand-crimson"
+              placeholder="Buscar apresentações..."
+              aria-label="Buscar apresentações"
+            />
+          </div>
+
+          <div id="editor-library" class="flex-1 min-h-0 overflow-y-auto space-y-2 pr-1"></div>
+        </div>
+
+        <div class="editor-sidebar-panel hidden flex-1 min-h-0 overflow-y-auto p-3 space-y-2.5" data-editor-sidebar-panel="elements">
+          <div id="editor-properties" class="space-y-2.5">
+            <details class="editor-prop-card" open>
+              <summary class="editor-prop-card__summary">
+                <i class="ph-bold ph-bounding-box"></i>
+                <span>Posição e tamanho</span>
+              </summary>
+              <div class="editor-prop-card__body grid grid-cols-2 gap-2">
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  X (%)
+                  <input id="editor-pos-x" type="number" step="0.5" class="input-clean w-full mt-1 text-xs" />
+                </label>
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  Y (%)
+                  <input id="editor-pos-y" type="number" step="0.5" class="input-clean w-full mt-1 text-xs" />
+                </label>
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  Largura (%)
+                  <input id="editor-size-w" type="number" step="0.5" min="1" class="input-clean w-full mt-1 text-xs" />
+                </label>
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  Altura (%)
+                  <input id="editor-size-h" type="number" step="0.5" min="1" class="input-clean w-full mt-1 text-xs" />
+                </label>
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  Rotação
+                  <input id="editor-rotation" type="number" step="1" class="input-clean w-full mt-1 text-xs" />
+                </label>
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  Camada (Z)
+                  <input id="editor-z-index" type="number" step="1" class="input-clean w-full mt-1 text-xs" />
+                </label>
+              </div>
+            </details>
+
+            <details class="editor-prop-card" open>
+              <summary class="editor-prop-card__summary">
+                <i class="ph-bold ph-text-align-left"></i>
+                <span>Texto e fonte</span>
+              </summary>
+              <div class="editor-prop-card__body space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                    Entrelinha
+                    <input id="editor-line-spacing" type="number" step="0.05" min="0.5" max="3" class="input-clean w-full mt-1 text-xs" />
+                  </label>
+                  <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                    Espaço parág.
+                    <input id="editor-paragraph-spacing" type="number" step="1" min="0" max="80" class="input-clean w-full mt-1 text-xs" />
+                  </label>
+                </div>
+                <button
+                  type="button"
+                  id="editor-import-font"
+                  class="w-full py-2 px-3 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:border-brand-crimson hover:text-brand-crimson transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <i class="ph-bold ph-upload-simple"></i>
+                  <span data-i18n="editor.importFont">Importar fonte (.ttf/.otf)</span>
+                </button>
+              </div>
+            </details>
+
+            <div id="timer-controls" class="editor-prop-card hidden p-3 space-y-2">
+              <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Temporizador</span>
+              <label class="block text-xs font-bold text-slate-500">
+                Modo
+                <select id="editor-timer-mode" class="select-clean w-full mt-1 text-xs font-semibold">
+                  <option value="clock">Horário atual</option>
+                  <option value="countdown">Contagem regressiva</option>
+                </select>
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="text-xs font-bold text-slate-500">
+                  Minutos
+                  <input id="editor-timer-minutes" type="number" min="0" max="999" class="input-clean w-full mt-1 text-xs" />
+                </label>
+                <label class="text-xs font-bold text-slate-500">
+                  Segundos
+                  <input id="editor-timer-seconds" type="number" min="0" max="59" class="input-clean w-full mt-1 text-xs" />
+                </label>
+              </div>
+            </div>
+
+            <details class="editor-prop-card">
+              <summary class="editor-prop-card__summary">
+                <i class="ph-bold ph-sparkle"></i>
+                <span data-i18n="editor.animationTitle">Animações e transição</span>
+              </summary>
+              <div class="editor-prop-card__body space-y-2">
+                <div class="flex items-center justify-end">
+                  <button
+                    type="button"
+                    id="editor-anim-add"
+                    class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-brand-crimson transition-colors"
+                  >
+                    + Etapa
+                  </button>
+                </div>
+                <div id="editor-anim-list" class="editor-anim-list space-y-1.5"></div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <span data-i18n="editor.animTypeLabel">Efeito</span>
+                <select id="editor-animation" class="select-clean w-full mt-1 text-xs font-semibold">
+                  <option value="none" data-i18n="editor.animNone">Nenhuma</option>
+                  <option value="fade">Surgir suave</option>
+                  <option value="slide-up">Subir</option>
+                  <option value="slide-down">Descer</option>
+                  <option value="slide-left">Entrar da direita</option>
+                  <option value="slide-right">Entrar da esquerda</option>
+                  <option value="zoom">Aproximar (Zoom)</option>
+                  <option value="pop">Saltar (Pop)</option>
+                  <option value="bounce">Quicar</option>
+                  <option value="float">Flutuar</option>
+                  <option value="pulse">Pulsar</option>
+                  <option value="spin">Girar</option>
+                  <option value="wave">Onda / Senoidal</option>
+                  <option value="arc">Arco</option>
+                  <option value="orbit">Órbita</option>
+                  <option value="pendulum">Pêndulo</option>
+                  <option value="path">Trajetória livre (SVG)</option>
+                  <option value="exit-fade">Saída suave</option>
+                  <option value="exit-zoom">Saída com zoom</option>
+                  <option value="fade-in">Surgir (Fade)</option>
+                  <option value="zoom-in">Aproximar</option>
+                </select>
+              </label>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <span data-i18n="editor.animTriggerLabel">Gatilho</span>
+                <select id="editor-anim-trigger" class="select-clean w-full mt-1 text-xs font-semibold">
+                  <option value="on-enter" data-i18n="editor.triggerOnEnter">Ao abrir o slide</option>
+                  <option value="with-previous" data-i18n="editor.triggerWithPrev">Com o anterior</option>
+                  <option value="after-previous" data-i18n="editor.triggerAfterPrev">Após o anterior</option>
+                  <option value="on-click" data-i18n="editor.triggerOnClick">Ao clicar</option>
+                </select>
+              </label>
+              <div class="grid grid-cols-3 gap-1.5">
+                <label class="text-xs font-bold text-slate-500">
+                  <span data-i18n="editor.animOrderLabel">Ordem</span>
+                  <input id="editor-anim-order" type="number" min="1" step="1" class="input-clean w-full mt-1 text-xs" />
+                </label>
+                <label class="text-xs font-bold text-slate-500">
+                  Dur. (ms)
+                  <input id="editor-anim-duration" type="number" min="100" step="50" class="input-clean w-full mt-1 text-xs" />
+                </label>
+                <label class="text-xs font-bold text-slate-500">
+                  Atraso
+                  <input id="editor-anim-delay" type="number" min="0" step="50" class="input-clean w-full mt-1 text-xs" />
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <label class="text-xs font-bold text-slate-500">
+                  Amplitude
+                  <input id="editor-anim-amplitude" type="number" min="1" step="2" class="input-clean w-full mt-1 text-xs" />
+                </label>
+                <label class="text-xs font-bold text-slate-500">
+                  Ciclos
+                  <input id="editor-anim-cycles" type="number" min="0" step="1" class="input-clean w-full mt-1 text-xs" />
+                </label>
+              </div>
+              <details class="pt-1">
+                <summary class="text-xs font-bold text-slate-500 uppercase tracking-wider cursor-pointer select-none" data-i18n="editor.animAdvanced">Avançado (Trajetória SVG)</summary>
+                <label class="block text-xs font-bold text-slate-500 mt-1.5">
+                  <span data-i18n="editor.animPathLabel">Trajetória SVG</span>
+                  <input id="editor-anim-path" type="text" placeholder="M 0 0 L 120 -60" class="input-clean w-full mt-1 text-xs" />
+                </label>
+              </details>
+              <div class="flex items-center gap-3 text-xs font-semibold text-slate-700">
+                <label class="inline-flex items-center gap-1.5">
+                  <input id="editor-anim-loop" type="checkbox" />
+                  <span>Loop</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5">
+                  <input id="editor-anim-autoreverse" type="checkbox" />
+                  <span>Vai e volta</span>
+                </label>
+              </div>
+              <button
+                type="button"
+                id="editor-preview-animation"
+                class="w-full py-2.5 px-3 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-brand-crimson transition-colors flex items-center justify-center gap-2"
+              >
+                <i class="ph-bold ph-play"></i>
+                <span data-i18n="editor.testAnimation">Testar animação</span>
+              </button>
+              <label class="block text-xs font-bold text-slate-500 pt-1">
+                Transição (ms)
+                <input id="editor-transition-duration" type="number" min="0" step="50" class="input-clean w-full mt-1 text-xs" />
+              </label>
+              </div>
+            </details>
+          </div>
+        </div>
+      </aside>
+
+      <main class="editor-main flex-1 min-w-0 flex flex-col items-center justify-between p-4 gap-3 overflow-hidden">
+        <div class="editor-canvas-wrapper">
+          <div id="editor-canvas" class="editor-canvas"></div>
+          <div id="editor-projection-preview" class="editor-projection-preview hidden" aria-hidden="true">
+            <button
+              type="button"
+              id="editor-projection-preview-close"
+              class="editor-projection-preview__close"
+              title="Fechar Preview"
+              aria-label="Fechar Preview"
+            >
+              ×
+            </button>
+            <div id="editor-projection-preview-root" class="editor-projection-preview__root"></div>
+            <div id="editor-preview-click-bar" class="editor-preview-click-bar hidden">
+              <button type="button" id="editor-preview-step-btn" class="editor-preview-click-bar__btn">
+                <i class="ph-bold ph-play"></i>
+                <span id="editor-preview-step-label">Avançar clique</span>
+              </button>
+              <button type="button" id="editor-preview-replay-btn" class="editor-preview-click-bar__btn editor-preview-click-bar__btn--ghost" title="Reiniciar animações">
+                <i class="ph-bold ph-arrow-counter-clockwise"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-slides-bar">
+          <div id="editor-slide-list" class="editor-slide-list"></div>
+          <div class="editor-slides-actions">
+            <button type="button" class="editor-slide-action-btn" data-action="add-slide" title="Adicionar novo slide" aria-label="Novo slide">
+              <i class="ph-bold ph-plus"></i>
+              <span data-i18n="editor.newSlide">Novo slide</span>
+            </button>
+            <button type="button" class="editor-slide-action-btn" data-action="duplicate-slide" title="Duplicar slide atual" aria-label="Duplicar">
+              <i class="ph-bold ph-copy"></i>
+              <span data-i18n="editor.duplicateSlide">Duplicar</span>
+            </button>
+            <button type="button" class="editor-slide-action-btn editor-slide-action-btn--danger" data-action="delete-slide" title="Excluir slide atual" aria-label="Excluir">
+              <i class="ph-bold ph-trash"></i>
+              <span data-i18n="common.delete">Excluir</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-status-bar">
+          <span id="editor-slide-label" class="editor-status-bar__item">Slide 0 de 0</span>
+          <span id="editor-element-label" class="editor-status-bar__item" data-i18n="editor.noElementSelected">Nenhum elemento selecionado</span>
+          <span id="editor-song-draft-status" class="editor-status-bar__draft" role="status" data-i18n="editor.unsavedChanges" hidden>Alterações não salvas</span>
+          <span id="custom-editor-save-status" class="editor-status-bar__item editor-status-bar__save"></span>
+        </div>
+      </main>
+    </div>
+
+    <input id="editor-image-file" type="file" accept="image/*" class="hidden" />
+    <input id="editor-font-file" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+  </div>
+
+  <!-- Motor do Levita (substitui o backend Python; precisa vir antes da interface) -->
+  <script src="motor/base.js"></script>
+  <script src="motor/fs.js"></script>
+  <script src="motor/fuzz.js"></script>
+  <script src="motor/song_storage.js"></script>
+  <script src="motor/compact_lyrics.js"></script>
+  <script src="motor/louvor_search.js"></script>
+  <script src="motor/sinais.js"></script>
+  <script src="motor/janelas.js"></script>
+  <script src="motor/api.js"></script>
+  <script src="motor/tauri.js"></script>
+  <script src="motor/ponte.js"></script>
+  <script src="js/shared_utils.js?v=20261216-celular"></script>
+  <script src="js/i18n.js?v=20261216-celular"></script>
+  <script src="js/repetitions.js"></script>
+  <script src="js/projection_renderer.js?v=20261216-celular"></script>
+  <script src="js/system_parameters.js?v=20261216-celular"></script>
+  <script src="js/projection_monitor.js?v=20261216-celular"></script>
+  <script src="projection_templates/slide.js?v=20261216-celular"></script>
+  <script src="js/ui_scale.js?v=20261216-celular"></script>
+  <script src="js/editor_color_wheel.js?v=20261216-celular"></script>
+  <script src="js/editor_louvores.js?v=20261216-celular"></script>
+  <script src="js/editor_zoom.js"></script>
+
+  <div id="editor-color-panel" class="color-wheel-panel hidden" aria-hidden="true" role="dialog" aria-label="Seletor de cor">
+    <div id="editor-color-target-badge" class="color-target-badge">Cor do elemento</div>
+    <div class="color-wheel-header">
+      <button type="button" class="color-wheel-close" data-action="close-editor-color" aria-label="Fechar">x</button>
+    </div>
+    <div class="color-wheel-body">
+      <div class="color-wheel" data-role="editor-color-wheel" tabindex="0" role="slider" aria-label="Roda de matiz"></div>
+      <div class="color-wheel-slider color-wheel-slider--vertical">
+        <input type="range" data-role="editor-color-lightness" min="0" max="100" value="50" aria-label="Luminosidade" />
+        <span class="color-wheel-slider__mid" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="color-wheel-preview">
+      <span id="editor-color-panel-chip" class="color-wheel-chip"></span>
+      <input id="editor-color-panel-hex" type="text" data-role="editor-color-hex" class="color-wheel-hex" value="#FFFFFF" maxlength="7" aria-label="Código Hex" />
+    </div>
+    <div class="color-wheel-palette">
+      <button type="button" class="color-wheel-swatch" data-color="#ffffff" style="background:#ffffff" aria-label="Branco"></button>
+      <button type="button" class="color-wheel-swatch" data-color="#000000" style="background:#000000" aria-label="Preto"></button>
+      <button type="button" class="color-wheel-swatch" data-color="#1e3a5f" style="background:#1e3a5f" aria-label="Azul marinho"></button>
+      <button type="button" class="color-wheel-swatch" data-color="#b31320" style="background:#b31320" aria-label="Carmesim"></button>
+      <button type="button" class="color-wheel-swatch" data-color="#ffe600" style="background:#ffe600" aria-label="Amarelo"></button>
+      <button type="button" class="color-wheel-swatch" data-color="#37ff00" style="background:#37ff00" aria-label="Verde"></button>
+    </div>
+  </div>
+
+  <div id="editor-animation-panel" class="anim-panel hidden" aria-hidden="true" role="dialog" aria-label="Painel de animação">
+    <div class="anim-panel__header">
+      <span>Animação</span>
+      <button type="button" class="anim-panel__close" data-action="close-editor-animation" aria-label="Fechar">×</button>
+    </div>
+    <div class="anim-panel__quick-actions">
+      <button type="button" class="anim-panel__quick-btn" data-quick-action="color" title="Cor do elemento">
+        <i class="ph-bold ph-palette"></i><span>Cor</span>
+      </button>
+      <button type="button" class="anim-panel__quick-btn" data-quick-action="bold" title="Negrito">
+        <strong>B</strong>
+      </button>
+      <button type="button" class="anim-panel__quick-btn" data-quick-action="italic" title="Itálico">
+        <em>I</em>
+      </button>
+      <button type="button" class="anim-panel__quick-btn anim-panel__quick-btn--danger" data-quick-action="delete" title="Excluir elemento">
+        <i class="ph-bold ph-trash"></i>
+      </button>
+    </div>
+    <div class="anim-panel__grid">
+      <button type="button" class="anim-panel__item anim-panel__item--clear" data-anim="none" title="Remover animação">
+        <i class="ph-bold ph-prohibit"></i><span data-i18n="editor.animNone">Nenhuma</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="fade-in" title="Surgir suavemente">
+        <i class="ph-bold ph-sparkle"></i><span>Surgir (Fade)</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="fade-out" title="Sumir suavemente">
+        <i class="ph-bold ph-eye-slash"></i><span>Sumir (Fade)</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="zoom-in" title="Aproximar">
+        <i class="ph-bold ph-magnifying-glass-plus"></i><span>Aproximar</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="zoom-out" title="Afastar">
+        <i class="ph-bold ph-magnifying-glass-minus"></i><span>Afastar</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="slide-up" title="Subir">
+        <i class="ph-bold ph-arrow-up"></i><span>Subir</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="slide-down" title="Descer">
+        <i class="ph-bold ph-arrow-down"></i><span>Descer</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="slide-left" title="Deslizar da direita">
+        <i class="ph-bold ph-arrow-left"></i><span>Esq</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="slide-right" title="Deslizar da esquerda">
+        <i class="ph-bold ph-arrow-right"></i><span>Dir</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="pop" title="Saltar (Pop)">
+        <i class="ph-bold ph-star-four"></i><span>Saltar</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="bounce" title="Quicar">
+        <i class="ph-bold ph-arrow-u-up-left"></i><span>Quicar</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="float" title="Flutuar">
+        <i class="ph-bold ph-cloud"></i><span>Flutuar</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="pulse" title="Pulsar">
+        <i class="ph-bold ph-heartbeat"></i><span>Pulsar</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="wave" title="Onda">
+        <i class="ph-bold ph-wave-sine"></i><span>Onda</span>
+      </button>
+      <button type="button" class="anim-panel__item" data-anim="spin" title="Girar">
+        <i class="ph-bold ph-arrow-clockwise"></i><span>Girar</span>
+      </button>
+    </div>
+  </div>
+</body>
+</html>

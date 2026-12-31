@@ -1,0 +1,22 @@
+{
+  "name": "levita",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Levita - Sistema de Projeção para Igrejas",
+  "author": "devmattschagas (Projeto Levita) <periodicos.chagas@gmail.com>",
+  "license": "LicenseRef-Levita-PolyForm-NC-NoMonetization-1.0",
+  "homepage": "https://github.com/devmattschagas/levita_public",
+  "levitaProvenance": "br.levita.app|Projeto Levita|PolyForm-NC-1.0.0+NoDonations",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev-server.mjs",
+    "preparar": "node tools/preparar-build.mjs",
+    "test:motor": "node tools/testar-motor.mjs",
+    "test:fluxos": "node tools/testar-fluxos.mjs",
+    "test:celular": "node tools/testar-celular.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

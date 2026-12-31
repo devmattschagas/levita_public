@@ -1,0 +1,11 @@
+{
+  "id": "ase",
+  "name": "ASL (English)",
+  "nativeName": "American Sign Language",
+  "iso": "ase",
+  "spokenLanguages": [
+    "en",
+    "en-US"
+  ],
+  "description": "Experimental worship pack with isolated American Sign Language poses. Missing signs appear as text."
+}

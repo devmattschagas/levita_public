@@ -1,0 +1,212 @@
+.touch-action, .touch-lyrics { display: none; }
+.levita-stage-host { touch-action: pinch-zoom; }
+@media (pointer: coarse) {
+  #page-root :is(button,select,input:not([type=checkbox],[type=radio],[type=range])) { min-height:44px }
+  #page-root .levita-stage-host button { min-width:44px }
+}
+@media (max-width:760px), (max-height:500px) and (pointer:coarse) {
+  body,body.sidebar-pinned { --levita-sidebar-offset:0px; --dock:calc(66px + env(safe-area-inset-bottom)); }
+  body .main-content { margin:0; min-width:0; height:calc(100dvh - var(--dock)); }
+  body #main-sidebar {
+    inset:auto 0 0; width:100% !important; height:var(--dock); padding:5px 6px calc(5px + env(safe-area-inset-bottom));
+    display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:3px; box-shadow:none;
+  }
+  #main-sidebar > div:first-child, #main-sidebar .sidebar-divider, #main-sidebar .sidebar-util-btn { display:none }
+  #main-sidebar :is(#nav-pages,#nav-pages-bottom,.mt-auto) { display:contents }
+  #main-sidebar .nav-btn { height:100%; padding:0; flex-direction:column; justify-content:center; gap:4px; min-width:0 }
+  #main-sidebar .nav-btn i { font-size:23px }
+  #main-sidebar .nav-label { opacity:1; font-size:clamp(10.5px,2.9vw,12.5px); letter-spacing:0; text-transform:none; max-width:100% }
+  #page-root :is(.h-full:has(> #projection-container),:is(#view-books,#view-custom) > .flex) { flex-direction:column; position:relative; min-height:0 }
+  #page-root :is(#projection-container,#bible-projection-container,:is(#view-books,#view-custom) > .flex > div.flex-1) { padding:10px; min-height:0 }
+  #projection-container + div, :is(#view-books,#view-custom) .w-px { display:none }
+  #projection-container > :first-child { margin-bottom:10px; z-index:35 }
+  #louvor-search { height:48px; font-size:16px }
+  #louvor-search-results { max-height:55dvh }
+  #projection-container .items-end { gap:6px; padding:0; align-items:center }
+  #projection-container .items-end .gap-3 { gap:5px }
+  #projection-container .items-end button { min-width:44px; min-height:44px; padding:0; justify-content:center; font-size:18px }
+  #projection-container .items-end button span, #projection-container [data-i18n="louvores.slide"] { display:none }
+  #louvor-title, #custom-title { font-size:16px; line-height:1.3; text-overflow:ellipsis; overflow:hidden; white-space:nowrap }
+  #louvor-count { font-size:14px; white-space:nowrap }
+  #projection-container [data-i18n="louvores.nowShowing"] { font-size:10px }
+  #page-root :is(#louvor-preview-frame,.bible-screen) {
+    width:100%; flex:0 1 auto !important; aspect-ratio:16 / 9; max-height:100%; min-height:0;
+    margin:auto 0; padding:0 !important;
+    background:#000; border:2px solid #1e293b; border-radius:12px;
+    box-shadow:0 6px 14px #0f172a21;
+  }
+  :is(#louvor-preview-frame,.bible-screen):has([data-action="open-import-louvores"]) #slide-preview { width:100% !important; height:100% !important; overflow:auto }
+  :is(#louvor-preview-frame,.bible-screen):has(.touch-lyrics:not(:empty)):not(.touch-exact) :is(#slide-preview,.bible-screen__live,.bible-screen__frame) { visibility:hidden }
+  :is(#louvor-preview-frame,.bible-screen):not(.touch-exact) .touch-lyrics:not(:empty) {
+    position:absolute; inset:14px 48px; display:flex; align-items:center; justify-content:safe center;
+    flex-direction:column; white-space:pre-line; text-align:center; color:white; line-height:1.25; font-weight:800;
+    overflow-wrap:anywhere; overflow:auto;
+  }
+  #page-root .levita-stage-host:not(.touch-exact):has(.touch-scroll) { touch-action:pan-y pinch-zoom }
+  .touch-lyrics > div { max-width:100%; flex-shrink:0 }
+  #page-root .touch-scroll { display:block !important }
+  #page-root .touch-exact .touch-scroll { display:none !important }
+  #page-root aside.w-80 { width:100%; padding:0 10px 10px; min-height:0; z-index:21 }
+  #page-root aside.w-80 > :first-child { gap:6px; margin:0; align-items:center }
+  #page-root aside.w-80:not(.touch-expanded) > :not(:first-child) { display:none }
+  #page-root aside.touch-expanded { position:absolute; inset:auto 0 0; height:75%; background:#f1f5f9; padding-top:10px; gap:10px; border-radius:16px 16px 0 0; box-shadow:0 -5px 20px #0003 }
+  #page-root aside.touch-expanded > .mt-6 { display:none }
+  #page-root .touch-action, #page-root aside.w-80 .btn-action {
+    display:flex; min-width:44px; height:58px; width:clamp(44px,13vw,64px); padding:0;
+    align-items:center; justify-content:center; border-radius:13px; flex-direction:column; font-size:11px; font-weight:800;
+  }
+  #page-root .touch-action { color:#17243b; background:white; border:1px solid #cbd5e1; gap:2px }
+  #page-root .touch-action i, #page-root aside .btn-action i { font-size:24px }
+  #page-root #louvor-touch-view[hidden] { display:none }
+  #page-root .touch-action:active { background:#e2e8f0; transform:scale(.96) }
+  #page-root .touch-action[aria-expanded=true] { background:#17243b; color:white }
+  #page-root :is(#louvor-preview-frame,.bible-screen) > .touch-action { position:absolute; right:8px; top:8px; color:white; background:#0f172ab3; border-color:#ffffff50; width:44px; height:44px; min-width:44px; min-height:44px; z-index:6 }
+  #page-root .bible-screen:has(.touch-lyrics:empty) > .touch-action { display:none }
+  /* Faixa deslizante de slides no celular: permite ver os próximos slides e pular direto se se perder. */
+  #page-root #louvor-slide-strip { display:block; height:5.15rem; margin-top:8px; padding:6px; border-radius:12px }
+  #page-root .louvor-slide-list { touch-action:pan-x; -webkit-overflow-scrolling:touch; gap:6px }
+  #page-root .louvor-slide-thumb { flex:0 0 6.5rem; max-width:6.5rem; padding:4px 6px }
+  #page-root #louvor-preview-frame .touch-lyrics { z-index:5 }
+  #page-root .bible-topbar, #page-root .custom-library-header, #page-root .settings-page, #view-custom { padding:10px }
+  #page-root :is(.bible-topbar__main,.bible-topbar__controls,.custom-library-header > div:last-child,.settings-tabs) { display:flex; flex-wrap:wrap; gap:6px; width:100%; height:auto }
+  #page-root :is(.bible-topbar__brand,.bible-search-wrap,.custom-library-header .group) { flex:1 1 100%; min-width:0; width:100% }
+  #page-root :is(.custom-library-header > div:first-child,.bible-topbar__title,.bible-topbar__icon) { display:none }
+  #page-root :is(.bible-topbar__btn,.settings-tab,.custom-library-button) { min-height:44px; flex:auto; padding:6px; font-size:12px }
+  #page-root :is(.bible-topbar__controls,.custom-library-header > div:last-child) { flex-direction:row }
+  #page-root :is(.bible-nav-strip,.bible-path) { overflow-x:auto; white-space:nowrap }
+  #page-root :is(.bible-screen,:is(#view-books,#view-custom) .levita-stage-host) { width:100%; max-height:100% }
+  #page-root #custom-grid { gap:10px }
+  #page-root .settings-card { min-width:0; padding:12px }
+  #page-root .settings-tabs { overflow:auto }
+  #page-root :is(#view-books,#view-custom) .items-end > div { min-width:0 }
+  #global-freeze-banner { gap:6px; padding:5px; font-size:10px }
+  #levita-onboarding > div { max-height:92dvh; overflow:auto }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .touch-expanded { animation: levita-sheet .18s ease-out }
+  .touch-action { transition: transform .15s, background .15s }
+  @keyframes levita-sheet { from { opacity:.5; transform:translateY(20px) } }
+}
+@media (max-width:760px) {
+  #page-root #books-grid:has(.bible-card) { grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:9px }
+  #page-root #books-grid .bible-card { width:100%; aspect-ratio:1.22; min-height:88px }
+  #page-root .bible-topbar__main,#page-root .bible-nav-strip { padding:4px }
+  #page-root .bible-topbar:has(+ #bible-viewport #view-books .bible-screen) .bible-topbar__main { display:none }
+  #page-root #bible-projection-container > div { margin:0 }
+  #page-root .bible-screen.touch-exact { flex:0 1 auto !important; aspect-ratio:16 / 9 }
+  #page-root .bible-screen .touch-lyrics { z-index:5 }
+  #page-root .bible-screen .touch-action { z-index:6 }
+  #page-root #louvor-search { font-size:14px; padding-left:12px }
+  #page-root .bible-screen .touch-lyrics:not(:empty) { text-transform:none }
+}
+
+/* No tablet, o toque em uma aba não deve deixar o menu sobre o palco. */
+@media (min-width:761px) and (hover:none) and (min-height:501px) {
+  body:not(.sidebar-pinned) #main-sidebar:not(.sidebar--pinned):hover { width:var(--levita-sidebar-collapsed-width); box-shadow:none }
+  body:not(.sidebar-pinned) #main-sidebar:not(.sidebar--pinned):hover .nav-label { opacity:0 }
+}
+@media (max-height:500px) and (pointer:coarse) and (orientation:landscape) {
+  body #main-sidebar { width:76px !important; height:100dvh; grid-template-columns:1fr; grid-template-rows:repeat(4,1fr) }
+  #main-sidebar .nav-label { font-size:9px }
+  body .main-content { margin-left:76px; height:100dvh }
+  #page-root #projection-container { padding:6px; flex-direction:row; gap:8px }
+  #projection-container > :first-child { position:absolute; top:6px; left:6px; width:42% }
+  #projection-container > :last-child > .items-end { margin-left:44%; min-height:48px }
+  #projection-container .items-end button { min-width:38px }
+  #projection-container .items-end [data-i18n="louvores.nowShowing"] { display:none }
+  #page-root .touch-lyrics { inset:8px 14% !important }
+  #page-root aside.w-80 > :first-child { justify-content:center }
+  #page-root #louvor-preview-frame .touch-lyrics:not(:empty) { font-size:clamp(18px,4.8vh,28px) }
+}
+
+/* ==========================================================================
+ * Celular em pé — ajustes pedidos na validação de 16/12/2026
+ * ========================================================================== */
+@media (max-width:760px) {
+  /* Louvores: respiro entre a busca e a linha do título; a barra de baixo usa o
+     mesmo fundo da página (antes era uma faixa de outro cinza) e tem respiro acima. */
+  #projection-container > .flex-1 > :first-child { margin-top:4px; margin-bottom:10px; align-items:center }
+  #page-root #projection-container { padding-top:14px }
+  #projection-container > .relative { margin-bottom:12px }
+  #page-root aside.w-80:not(.touch-expanded) { background:transparent; padding-top:12px }
+  #page-root aside.w-80 > :first-child { justify-content:stretch }
+  #page-root aside.w-80 #btn-project { flex:1 1 auto; width:auto }
+
+  /* Bíblia: no máximo 3 livros por linha, com nomes inteiros (a regra da página
+     usava 14vw com !important e dava 5 colunas de 64 px no celular). */
+  #page-root #books-grid.bible-grid {
+    grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)) !important;
+    gap:10px !important; padding:12px;
+  }
+  /* Mesma proporção em pé do computador (3:4): maiores por inteiro, não só mais largos. */
+  #page-root #books-grid .bible-card { aspect-ratio:3 / 4 !important; min-height:0; padding:10px 6px !important; border-radius:14px }
+  #page-root #books-grid .bible-card h3 {
+    font-size:14px !important; line-height:1.15; text-align:center;
+    overflow-wrap:anywhere; hyphens:auto; position:relative; z-index:1;
+  }
+  #page-root #books-grid .bible-card i { font-size:30px !important }
+  #page-root #books-grid .bible-card .book-code-bg { font-size:58px !important }
+  #page-root :is(#chapters-grid,#verses-grid) { grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)) !important; gap:10px !important; padding:12px }
+
+  /* Bíblia: uma linha só — busca, tradução e importar, da mesma altura. O "Início"
+     sai: o "Biblioteca" da trilha logo abaixo já volta ao começo. */
+  #page-root .bible-topbar { padding:10px 10px 4px }
+  #page-root .bible-topbar .bible-topbar__main.bible-topbar__main { display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; align-items:center; gap:6px; padding:0 }
+  #page-root .bible-topbar .bible-topbar__brand { display:contents }
+  #page-root .bible-topbar .bible-translation-wrap { grid-column:2; grid-row:1 }
+  #page-root .bible-topbar .bible-translation-select { height:46px; min-width:78px; padding:0 26px 0 12px; font-size:14px; font-weight:800; border-radius:12px }
+  #page-root .bible-topbar .bible-topbar__controls.bible-topbar__controls { display:contents }
+  #page-root .bible-topbar .bible-search-wrap { grid-column:1; grid-row:1; width:auto; min-width:0 }
+  #page-root .bible-topbar .bible-search-input { height:46px; font-size:15px; border-radius:12px }
+  #page-root .bible-topbar .bible-topbar__btn[data-action=reset-bible] { display:none }
+  #page-root .bible-topbar #bible-passages { grid-column:3 }
+  #page-root .bible-topbar #bible-import-quick { grid-column:4 }
+  #page-root .bible-topbar :is(#bible-passages,#bible-import-quick) { grid-row:1; width:46px; height:46px; min-height:46px; padding:0; flex:none; justify-content:center; border-radius:12px; font-size:20px }
+  #page-root .bible-topbar :is(#bible-passages,#bible-import-quick) span { display:none }
+  #page-root .bible-nav-strip { background:transparent; border:0; padding:6px 0 0 }
+  #page-root .bible-path { padding:0; font-size:13px; flex-wrap:nowrap; gap:2px }
+  #page-root .bible-path__item { padding:6px 8px; font-size:13px; white-space:nowrap }
+  #page-root .bible-path__sep { flex:none }
+  /* Setas de capítulo: botões grandes no fim da trilha. */
+  #page-root .bible-path__nav { margin-left:auto; padding-left:8px; gap:8px; flex:none }
+  #page-root .bible-path__nav-btn { width:44px; height:44px; font-size:20px; border-radius:14px; border-color:#cbd5e1; color:#990000; box-shadow:0 1px 2px rgba(15,23,42,.08) }
+  #page-root .bible-path__nav-btn:active { background:#fef2f2; transform:scale(.95) }
+  /* Na tela inicial a trilha só teria "Biblioteca": some até haver um livro aberto. */
+  #page-root .bible-nav-strip:not(:has(.bible-path__sep)) { display:none }
+
+  /* Personalizado: busca em cima; abaixo, quatro botões iguais com ícone e rótulo. */
+  #page-root .custom-library-header { padding:10px; gap:8px }
+  #page-root .custom-library-header > div:last-child { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; width:100% }
+  #page-root .custom-library-header .group { grid-column:1 / -1; width:100% }
+  #page-root .custom-library-header #custom-search { height:48px; font-size:15px }
+  #page-root .custom-library-header :is(button[data-action=custom-home], .custom-library-button) {
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    height:58px; min-height:58px; padding:4px 2px; border-radius:13px; width:100%;
+    font-size:10.5px; line-height:1.1; font-weight:800; text-transform:none; letter-spacing:0; text-align:center;
+    white-space:normal; overflow:hidden; overflow-wrap:anywhere;
+  }
+  #page-root .custom-library-header :is(button[data-action=custom-home], .custom-library-button) span { display:block; max-width:100% }
+  #page-root .custom-library-header button[data-action=custom-home] { background:white; border:1px solid #cbd5e1; color:#17243b }
+  #page-root .custom-library-header :is(button[data-action=custom-home], .custom-library-button) i { font-size:22px }
+  #page-root #view-custom { padding:10px }
+  #page-root #custom-grid { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)) }
+
+  /* Ajustes: abas numa linha só, três partes iguais com ícone em cima do nome. */
+  #page-root .settings-page .settings-tabs.settings-tabs { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px; padding:4px; width:100%; overflow:visible }
+  #page-root .settings-tab {
+    flex-direction:column; justify-content:center; gap:3px; min-height:58px; padding:6px 4px;
+    font-size:11.5px; line-height:1.15; text-align:center; white-space:normal;
+  }
+  #page-root .settings-tab i { font-size:20px }
+}
+
+@media (max-width:760px) and (orientation:portrait) {
+  /* Monitor uniforme 16:9 com moldura preta em Louvores e Bíblia (texto e slide). */
+  #page-root :is(#louvor-preview-frame,.bible-screen),
+  #page-root #louvor-preview-frame.touch-exact,
+  #page-root .bible-screen.touch-exact {
+    flex:0 1 auto !important; width:100%; aspect-ratio:16 / 9;
+    margin:auto 0; padding:0 !important; background:#000;
+    border:2px solid #1e293b; border-radius:12px;
+  }
+}

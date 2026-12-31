@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "token": "IGLESIA",
+  "durationMs": 900,
+  "expression": "peace",
+  "frames": [
+    {
+      "t": 0.0,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.31,
+        0.5
+      ],
+      "rElbow": [
+        0.69,
+        0.5
+      ],
+      "lWrist": [
+        0.44,
+        0.46
+      ],
+      "rWrist": [
+        0.56,
+        0.46
+      ],
+      "lHandShape": "flat",
+      "rHandShape": "flat"
+    },
+    {
+      "t": 0.5,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.3,
+        0.46
+      ],
+      "rElbow": [
+        0.7,
+        0.46
+      ],
+      "lWrist": [
+        0.48,
+        0.35
+      ],
+      "rWrist": [
+        0.52,
+        0.35
+      ],
+      "lHandShape": "flat",
+      "rHandShape": "flat"
+    },
+    {
+      "t": 1.0,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.31,
+        0.48
+      ],
+      "rElbow": [
+        0.69,
+        0.48
+      ],
+      "lWrist": [
+        0.47,
+        0.38
+      ],
+      "rWrist": [
+        0.53,
+        0.38
+      ],
+      "lHandShape": "open",
+      "rHandShape": "open"
+    }
+  ]
+}

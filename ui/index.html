@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=overlays-content" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Levita - Sistema de Projeção</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" />
+  <link rel="stylesheet" href="./tailwind.min.css?v=20261216-celular">
+  <link rel="stylesheet" href="phosphor/bold/style.css?v=20261216-celular">
+  <link rel="stylesheet" href="styles.css?v=20261216-celular" />
+  <link rel="stylesheet" id="page-style-link" href="data:text/css," />
+  <link rel="stylesheet" id="template-theme-link" href="data:text/css," />
+  <link rel="stylesheet" href="touch.css" />
+  <link rel="stylesheet" href="projection_session.css" />
+  <link rel="stylesheet" id="user-custom-css-link" href="data:text/css," />
+</head>
+<body class="h-screen overflow-hidden bg-brand-bg">
+  <!-- SIDEBAR (recolhida em rem/vw, expande suavemente no hover por cima do conteúdo sem deslocar o palco) -->
+  <nav id="main-sidebar" class="fixed left-0 top-0 h-full bg-brand-sidebar flex flex-col py-4 shrink-0 shadow-2xl">
+    <div class="px-5 mb-10 flex items-center gap-4">
+      <i class="ph-bold ph-leaf text-2xl text-brand-crimson shrink-0"></i>
+      <span class="nav-label text-lg font-black tracking-[0.2em] text-white uppercase" data-i18n="app.brand">Levita</span>
+    </div>
+    <div id="nav-pages" class="flex flex-col w-full gap-1 px-2"></div>
+
+    <div class="mt-auto px-2 w-full flex flex-col gap-1">
+      <div id="nav-pages-bottom" class="flex flex-col w-full gap-1"></div>
+      <div class="sidebar-divider h-px bg-white/10 my-2 mx-2"></div>
+      <button type="button" id="sidebar-guide-btn" class="sidebar-util-btn" data-i18n-title="app.quickGuide" data-i18n-aria-label="app.quickGuide">
+        <i class="ph-bold ph-question text-xl shrink-0"></i>
+        <span class="nav-label text-xs font-bold uppercase tracking-widest" data-i18n="app.quickGuide">Guia rápido</span>
+      </button>
+      <button type="button" id="sidebar-pin-btn" class="sidebar-util-btn" data-i18n-title="app.pinSidebar" data-i18n-aria-label="app.pinSidebar">
+        <i class="ph-bold ph-push-pin text-xl shrink-0"></i>
+        <span class="nav-label text-xs font-bold uppercase tracking-widest" data-i18n="app.pinSidebar">Fixar menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTAINER PRINCIPAL -->
+  <main class="main-content flex-1 relative overflow-hidden h-full flex flex-col">
+    <div id="global-freeze-banner" class="hidden shrink-0 bg-red-700 text-white px-6 py-2.5 flex items-center justify-between gap-4 shadow-md z-40">
+      <div class="flex items-center gap-3 text-sm font-black tracking-wide uppercase">
+        <i class="ph-bold ph-snowflake text-lg"></i>
+        <span data-i18n="app.projectionFrozenBanner">PROJEÇÃO CONGELADA — A tela do projetor não será atualizada até descongelar</span>
+      </div>
+      <button type="button" id="global-unfreeze-btn" class="px-4 py-1.5 rounded-lg bg-white text-red-700 text-xs font-black uppercase tracking-widest hover:bg-red-50 transition-colors" data-i18n="app.unfreezeAction">
+        Descongelar
+      </button>
+    </div>
+    <div id="projection-source" hidden>
+      <span role="status"></span>
+      <button type="button" id="projection-transfer" hidden></button>
+      <button type="button" id="projection-stop">Parar projeção</button>
+    </div>
+    <div id="page-root" class="flex-1 min-h-0 w-full"></div>
+  </main>
+
+  <!-- Motor do Levita (substitui o backend Python; precisa vir antes da interface) -->
+  <script src="motor/base.js"></script>
+  <script src="motor/fs.js"></script>
+  <script src="motor/fuzz.js"></script>
+  <script src="motor/zip.js"></script>
+  <script src="motor/song_storage.js"></script>
+  <script src="motor/compact_lyrics.js"></script>
+  <script src="motor/louvor_search.js"></script>
+  <script src="motor/biblia.js"></script>
+  <script src="motor/sinais.js"></script>
+  <script src="motor/janelas.js"></script>
+  <script src="motor/api.js"></script>
+  <script src="motor/tauri.js"></script>
+  <script src="motor/ponte.js"></script>
+  <script src="js/shared_utils.js?v=20261216-celular"></script>
+  <script src="js/i18n.js?v=20261216-celular"></script>
+  <!-- sign_pack_engine, accessibility_engine, levita_plus_* e bible.js carregam sob demanda em app.js -->
+  <script src="js/sign_pose_editor.js?v=20261216-celular" defer></script>
+  <script src="js/repetitions.js"></script>
+  <script src="js/projection_renderer.js?v=20261216-celular"></script>
+  <script src="js/system_parameters.js?v=20261216-celular"></script>
+  <script src="js/projection_monitor.js?v=20261216-celular"></script>
+  <script src="js/louvor_reader.js?v=20261216-celular"></script>
+  <script src="projection_templates/slide.js?v=20261216-celular"></script>
+  <script src="projection_templates/levita.js?v=20261216-celular"></script>
+  <script src="js/ui_scale.js?v=20261216-celular"></script>
+  <script src="js/touch.js"></script>
+  <script src="js/projection_session.js"></script>
+  <script src="js/app.js?v=20261216-celular"></script>
+</body>
+</html>

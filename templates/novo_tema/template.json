@@ -1,0 +1,673 @@
+{
+  "id": "novo_tema",
+  "name": "ICM Eventos",
+  "description": "",
+  "preview": "",
+  "order": 3,
+  "css": "theme.css",
+  "previewColors": {
+    "bgMid": "#1e3a5f",
+    "bandStart": "#7f0d0d",
+    "bandText": "#ffeea3",
+    "text": "#f8fafc",
+    "bgStart": "#1e3a5f",
+    "bgEnd": "#1e3a5f"
+  },
+  "louvorSlides": [
+    {
+      "name": "",
+      "background": null,
+      "transition": {
+        "type": "none",
+        "durationMs": 350
+      },
+      "timing": null,
+      "objects": [
+        {
+          "id": "id_2c7hupiy",
+          "name": "Imagem",
+          "type": "image",
+          "image": "images/ca988efde27c3b32.png",
+          "crop": {
+            "l": 0,
+            "t": 0,
+            "r": 0,
+            "b": 0
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "cx": 1280,
+            "cy": 720,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "animation": {
+            "id": "anim_vtl7pc",
+            "type": "none",
+            "category": "entrance",
+            "trigger": "on-enter",
+            "order": 2,
+            "durationMs": 500,
+            "delayMs": 0,
+            "easing": "ease-out",
+            "loop": false,
+            "autoReverse": false,
+            "amplitude": 40,
+            "cycles": 2,
+            "path": ""
+          },
+          "animations": [],
+          "meta": null,
+          "z": 1
+        },
+        {
+          "id": "id_vvnxw5c2",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 374,
+            "y": 34,
+            "cx": 891,
+            "cy": 72,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "LOUVOR",
+            "paragraphs": [
+              {
+                "text": "LOUVOR",
+                "align": "ctr",
+                "runs": [
+                  {
+                    "text": "LOUVOR",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Inter",
+                      "bold": false,
+                      "color": {
+                        "type": "solid",
+                        "color": "#ffeea3",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "bandText",
+            "textRole": "title",
+            "uppercase": true
+          },
+          "animation": {
+            "id": "anim_iep6ol",
+            "type": "none",
+            "category": "entrance",
+            "trigger": "on-enter",
+            "order": 3,
+            "durationMs": 500,
+            "delayMs": 0,
+            "easing": "ease-out",
+            "loop": false,
+            "autoReverse": false,
+            "amplitude": 40,
+            "cycles": 2,
+            "path": ""
+          },
+          "animations": [],
+          "z": 2
+        },
+        {
+          "id": "id_nae5frnh",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 128,
+            "y": 141,
+            "cx": 1024,
+            "cy": 495,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "Título / Capa",
+            "paragraphs": [
+              {
+                "text": "Título / Capa",
+                "align": "l",
+                "runs": [
+                  {
+                    "text": "Título / Capa",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Inter",
+                      "color": {
+                        "type": "solid",
+                        "color": "#f8fafc",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "text",
+            "textRole": "lyrics",
+            "uppercase": true
+          },
+          "animation": {
+            "id": "anim_ggucqy",
+            "type": "none",
+            "category": "entrance",
+            "trigger": "on-enter",
+            "order": 3,
+            "durationMs": 500,
+            "delayMs": 0,
+            "easing": "ease-out",
+            "loop": false,
+            "autoReverse": false,
+            "amplitude": 40,
+            "cycles": 2,
+            "path": ""
+          },
+          "animations": [],
+          "z": 2
+        }
+      ],
+      "plainText": "LOUVOR\nTítulo / Capa",
+      "themeRole": "louvor-title"
+    },
+    {
+      "name": "",
+      "background": null,
+      "transition": {
+        "type": "none",
+        "durationMs": 350
+      },
+      "timing": null,
+      "objects": [
+        {
+          "id": "id_p8ekwcmw",
+          "name": "Imagem",
+          "type": "image",
+          "image": "images/14fb8bb3770f5351.png",
+          "crop": {
+            "l": 0,
+            "t": 0,
+            "r": 0,
+            "b": 0
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "cx": 1280,
+            "cy": 720,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "animation": {
+            "id": "anim_xgu9w0",
+            "type": "none",
+            "category": "entrance",
+            "trigger": "on-enter",
+            "order": 1,
+            "durationMs": 500,
+            "delayMs": 0,
+            "easing": "ease-out",
+            "loop": false,
+            "autoReverse": false,
+            "amplitude": 40,
+            "cycles": 2,
+            "path": ""
+          },
+          "animations": [],
+          "meta": null,
+          "z": 0
+        },
+        {
+          "id": "id_qasmvh85",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 128,
+            "y": 144,
+            "cx": 1024,
+            "cy": 432,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "Digite a letra do louvor aqui.",
+            "paragraphs": [
+              {
+                "text": "Digite a letra do louvor aqui.",
+                "align": "l",
+                "runs": [
+                  {
+                    "text": "Digite a letra do louvor aqui.",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Inter",
+                      "color": {
+                        "type": "solid",
+                        "color": "#f8fafc",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "text",
+            "textRole": "lyrics",
+            "uppercase": true
+          },
+          "animation": {
+            "id": "anim_c93h9g",
+            "type": "none",
+            "category": "entrance",
+            "trigger": "on-enter",
+            "order": 3,
+            "durationMs": 500,
+            "delayMs": 0,
+            "easing": "ease-out",
+            "loop": false,
+            "autoReverse": false,
+            "amplitude": 40,
+            "cycles": 2,
+            "path": ""
+          },
+          "animations": [],
+          "z": 2
+        }
+      ],
+      "plainText": "Digite a letra do louvor aqui.",
+      "themeRole": "louvor-lyrics"
+    },
+    {
+      "name": "",
+      "background": null,
+      "transition": {
+        "type": "none",
+        "durationMs": 350
+      },
+      "timing": null,
+      "objects": [
+        {
+          "id": "id_b2px7ojx",
+          "name": "Imagem",
+          "type": "image",
+          "image": "images/14fb8bb3770f5351.png",
+          "crop": {
+            "l": 0,
+            "t": 0,
+            "r": 0,
+            "b": 0
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "cx": 1280,
+            "cy": 720,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "animation": {
+            "id": "anim_cq6twy",
+            "type": "none",
+            "category": "entrance",
+            "trigger": "on-enter",
+            "order": 1,
+            "durationMs": 500,
+            "delayMs": 0,
+            "easing": "ease-out",
+            "loop": false,
+            "autoReverse": false,
+            "amplitude": 40,
+            "cycles": 2,
+            "path": ""
+          },
+          "animations": [],
+          "meta": null,
+          "z": 0
+        },
+        {
+          "id": "id_6idf4bl7",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 128,
+            "y": 167,
+            "cx": 1024,
+            "cy": 432,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "Encerramento / verso final.",
+            "paragraphs": [
+              {
+                "text": "Encerramento / verso final.",
+                "align": "l",
+                "runs": [
+                  {
+                    "text": "E",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Inter",
+                      "color": {
+                        "type": "solid",
+                        "color": "#f8fafc",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  },
+                  {
+                    "text": "ncerramento / verso final.",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Inter",
+                      "color": {
+                        "type": "solid",
+                        "color": "#f8fafc",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "text",
+            "textRole": "lyrics",
+            "uppercase": true
+          },
+          "animation": {
+            "id": "anim_qatmky",
+            "type": "none",
+            "category": "entrance",
+            "trigger": "on-enter",
+            "order": 3,
+            "durationMs": 500,
+            "delayMs": 0,
+            "easing": "ease-out",
+            "loop": false,
+            "autoReverse": false,
+            "amplitude": 40,
+            "cycles": 2,
+            "path": ""
+          },
+          "animations": [],
+          "z": 2
+        }
+      ],
+      "plainText": "Encerramento / verso final.",
+      "themeRole": "louvor-final"
+    }
+  ],
+  "bibliaSlides": [
+    {
+      "name": "",
+      "background": null,
+      "transition": null,
+      "timing": null,
+      "objects": [
+        {
+          "id": "id_6768jo4d",
+          "name": "Imagem",
+          "type": "image",
+          "image": "images/fa4c6e4cd747ebb6.png",
+          "crop": {
+            "l": 0,
+            "t": 0,
+            "r": 0,
+            "b": 0
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "cx": 1280,
+            "cy": 720,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "animation": "none",
+          "meta": null,
+          "z": 0
+        },
+        {
+          "id": "id_trtcur3v",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 0,
+            "y": 43,
+            "cx": 1280,
+            "cy": 82,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "SALMO 121:1",
+            "paragraphs": [
+              {
+                "text": "SALMO 121:1",
+                "align": "ctr",
+                "runs": [
+                  {
+                    "text": "SALM",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Inter",
+                      "bold": true,
+                      "color": {
+                        "type": "solid",
+                        "color": "#ffeea3",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  },
+                  {
+                    "text": "O 121:1",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Inter",
+                      "bold": true,
+                      "color": {
+                        "type": "solid",
+                        "color": "#ffeea3",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "bandText",
+            "textRole": "title",
+            "uppercase": true
+          },
+          "animation": "none",
+          "z": 2
+        },
+        {
+          "id": "id_zupeivol",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 128,
+            "y": 165,
+            "cx": 1024,
+            "cy": 432,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "“Elevo os meus olhos para os montes; de onde me vem o socorro?”",
+            "paragraphs": [
+              {
+                "text": "“Elevo os meus olhos para os montes; de onde me vem o socorro?”",
+                "align": "ctr",
+                "runs": [
+                  {
+                    "text": "“Elevo os meus olhos para os montes; de onde me vem o socorro?”",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Inter",
+                      "italic": true,
+                      "color": {
+                        "type": "solid",
+                        "color": "#f8fafc",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "text",
+            "textRole": "verse"
+          },
+          "animation": "none",
+          "z": 2
+        }
+      ],
+      "plainText": "SALMO 121:1\n“Elevo os meus olhos para os montes; de onde me vem o socorro?”",
+      "themeRole": "biblia"
+    }
+  ],
+  "louvorBgImage": "images/14fb8bb3770f5351.png",
+  "bibliaBgImage": "images/fa4c6e4cd747ebb6.png"
+}

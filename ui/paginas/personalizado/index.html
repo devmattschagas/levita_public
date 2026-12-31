@@ -1,0 +1,68 @@
+<div class="h-full flex flex-col relative">
+  <div class="custom-library-header bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-8 py-3 shrink-0 z-[10] shadow-sm">
+    <div class="flex items-center gap-6">
+      <h2 class="text-xl font-black text-slate-800 tracking-tight uppercase" data-i18n="nav.personalizado">PERSONALIZADO</h2>
+      <div class="h-6 w-px bg-slate-200"></div>
+      <div class="flex gap-2 text-sm font-black text-brand-crimson uppercase tracking-widest">
+        <span data-i18n="personalizado.library">Biblioteca</span>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="relative group w-48">
+        <input id="custom-search" type="search" aria-label="Buscar apresentação" data-i18n-aria-label="personalizado.searchPlaceholder" placeholder="Buscar apresentação…" data-i18n-placeholder="personalizado.searchPlaceholder" class="w-full h-10 bg-slate-50 border border-slate-300 rounded-lg px-4 pr-10 text-sm font-semibold outline-none focus:bg-white focus:border-brand-crimson transition-all" />
+        <i class="ph-bold ph-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+      </div>
+      <button type="button" data-action="custom-home" class="text-sm font-black text-slate-400 hover:text-brand-crimson flex items-center gap-2 transition-colors uppercase">
+        <i class="ph-bold ph-house" aria-hidden="true"></i> <span data-i18n="personalizado.home">Início</span>
+      </button>
+      <button type="button" data-action="open-editor" class="custom-library-button" disabled><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i> <span data-i18n="personalizado.openEditorBtn">Abrir editor</span></button>
+      <button type="button" data-action="import-pptx" class="custom-library-button"><i class="ph-bold ph-upload-simple" aria-hidden="true"></i> <span data-i18n="personalizado.importPptx">Importar PowerPoint</span></button>
+      <button type="button" data-action="new-presentation" class="custom-library-button custom-library-button--primary"><i class="ph-bold ph-plus" aria-hidden="true"></i> <span data-i18n="personalizado.newPresentation">Nova apresentação</span></button>
+    </div>
+  </div>
+
+  <p id="custom-creation-status" class="custom-creation-status" role="status"></p>
+  <div id="custom-viewport" class="flex-1 relative overflow-hidden bg-slate-50">
+    <div id="view-custom" class="absolute inset-0 overflow-y-auto no-scrollbar z-10 px-8 py-6">
+      <div id="custom-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+
+    <div id="content-reader" class="hidden">
+      <div class="h-full w-full flex bg-slate-50">
+        <div class="flex-1 flex flex-col p-6 overflow-hidden">
+          <div class="flex justify-between items-end mb-2 px-1">
+            <div class="flex flex-col">
+              <span class="text-sm font-black text-brand-crimson uppercase tracking-[0.2em] mb-0.5" data-i18n="nav.personalizado">Personalizado</span>
+              <h2 id="custom-title" class="text-2xl font-black text-slate-800 tracking-tight" data-i18n="personalizado.presentationDefault">Apresentação</h2>
+              <span id="custom-count" class="text-sm font-black text-slate-400 uppercase tracking-widest" data-i18n="personalizado.zeroSlides">0 slides</span>
+            </div>
+            <div class="flex shrink-0 items-center gap-3">
+              <div id="custom-live-badge" class="bg-brand-crimson px-2 py-0.5 rounded text-sm font-black text-white uppercase tracking-[0.2em] opacity-0 transition-opacity duration-300" data-i18n="common.outputLive">AO VIVO</div>
+            </div>
+          </div>
+          <div class="flex-1 bg-black rounded-2xl border-4 border-slate-900 shadow-xl overflow-hidden levita-stage-host">
+            <div id="custom-slide-preview" class="w-full h-full louvor-stage"></div>
+          </div>
+        </div>
+
+        <div class="w-px bg-slate-300 h-[90%] my-auto shrink-0"></div>
+
+        <aside class="w-80 flex flex-col p-6 shrink-0 bg-slate-100/50">
+          <div class="flex gap-2 mb-6">
+            <button type="button" data-action="toggle-custom-project" class="btn-action flex-1 h-16 bg-brand-crimson text-white rounded-xl font-black text-xs flex flex-col items-center justify-center gap-1 tracking-widest transition-all">
+              <i class="ph-bold ph-broadcast text-2xl"></i> <span data-i18n="common.project">PROJETAR</span>
+            </button>
+            <button type="button" data-action="toggle-freeze" class="btn-action w-16 h-16 bg-slate-800 text-sky-400 rounded-xl flex items-center justify-center border-b-4 border-slate-900" data-i18n-aria-label="common.freeze" aria-label="Congelar">
+              <i class="ph-bold ph-snowflake text-2xl"></i>
+            </button>
+          </div>
+
+          <div class="flex-1 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col shadow-sm">
+            <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100"><span class="text-sm font-black text-slate-500 uppercase" data-i18n="personalizado.slidesHeading">Slides</span></div>
+            <div id="custom-slide-list" class="flex-1 overflow-y-auto no-scrollbar p-2 space-y-1"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>

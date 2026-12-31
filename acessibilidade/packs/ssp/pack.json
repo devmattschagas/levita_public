@@ -1,0 +1,11 @@
+{
+  "id": "ssp",
+  "name": "LSE (Español)",
+  "nativeName": "Lengua de Signos Española",
+  "iso": "ssp",
+  "spokenLanguages": [
+    "es",
+    "es-ES"
+  ],
+  "description": "Paquete experimental de poses aisladas de lengua de signos española. Los tramos sin signo se muestran como texto."
+}

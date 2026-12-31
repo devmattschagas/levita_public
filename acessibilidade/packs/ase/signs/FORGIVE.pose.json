@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "token": "FORGIVE",
+  "durationMs": 900,
+  "expression": "peace",
+  "frames": [
+    {
+      "t": 0.0,
+      "head": [
+        0.5,
+        0.2
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.32,
+        0.51
+      ],
+      "rElbow": [
+        0.68,
+        0.5
+      ],
+      "lWrist": [
+        0.45,
+        0.48
+      ],
+      "rWrist": [
+        0.5,
+        0.46
+      ],
+      "lHandShape": "flat",
+      "rHandShape": "flat"
+    },
+    {
+      "t": 0.5,
+      "head": [
+        0.5,
+        0.2
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.32,
+        0.51
+      ],
+      "rElbow": [
+        0.66,
+        0.5
+      ],
+      "lWrist": [
+        0.45,
+        0.48
+      ],
+      "rWrist": [
+        0.44,
+        0.44
+      ],
+      "lHandShape": "flat",
+      "rHandShape": "open"
+    },
+    {
+      "t": 1.0,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.32,
+        0.51
+      ],
+      "rElbow": [
+        0.68,
+        0.51
+      ],
+      "lWrist": [
+        0.43,
+        0.5
+      ],
+      "rWrist": [
+        0.54,
+        0.47
+      ],
+      "lHandShape": "open",
+      "rHandShape": "open"
+    }
+  ]
+}

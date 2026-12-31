@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levita — Sistema de Projeção para Igrejas (v1.0.0)</title>
+  <meta name="description" content="Sistema de projeção leve, intuitivo, portátil, acessível e gratuito para igrejas." />
+  <meta name="levita-origin" content="br.levita.app · Projeto Levita · PolyForm-NC-1.0.0+NoDonations" />
+  <link rel="icon" type="image/png" href="assets/icone.png" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --crimson: #990000;
+      --crimson-dark: #7a0000;
+      --navy: #0f172a;
+      --ok-bg: #f0fdf4;
+      --ok-ink: #166534;
+      --ok-line: #bbf7d0;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --warn-line: #fde68a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      color: var(--ink);
+      text-decoration: none;
+      margin-right: auto;
+    }
+    .nav-brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav a.link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+    .nav a.link:hover { color: var(--crimson); background: #fef2f2; }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+    .hero {
+      text-align: center;
+      padding: 36px 20px 32px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+    .hero img {
+      display: block;
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 12px 24px rgba(153, 0, 0, 0.16);
+      margin: 0 auto 14px;
+    }
+    .eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 auto;
+      max-width: 640px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .badge--ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-line); }
+    section { margin-top: 38px; scroll-margin-top: 72px; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      letter-spacing: -0.01em;
+      border-left: 5px solid var(--crimson);
+      padding-left: 12px;
+    }
+    h3 { margin: 18px 0 8px; font-size: 1.15rem; }
+    p { margin: 0 0 12px; color: #334155; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    figure {
+      margin: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #0f172a;
+    }
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { margin: 0; font-size: 1.18rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; flex: 1; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn--primary { background: var(--crimson); color: #fff; }
+    .btn--primary:hover { background: var(--crimson-dark); }
+    .btn--dark { background: var(--navy); color: #fff; }
+    .btn--dark:hover { background: #1e293b; }
+    .btn--ghost { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); }
+    .btn--ghost:hover { background: #e2e8f0; }
+    .steps { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 4px 18px;
+    }
+    summary {
+      cursor: pointer;
+      padding: 14px 0;
+      font-weight: 800;
+      font-size: 1.05rem;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    details ol, details ul {
+      margin: 0 0 16px;
+      color: #334155;
+      font-size: 0.98rem;
+      padding-left: 22px;
+    }
+    details li { margin-bottom: 8px; }
+    .callout {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--warn-ink);
+      font-size: 0.96rem;
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    th { background: #f8fafc; color: var(--ink); font-weight: 800; }
+    code {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    .quote-soft {
+      margin: 14px 0;
+      padding: 16px 18px;
+      border-left: 4px solid var(--crimson);
+      background: #fef2f2;
+      border-radius: 0 14px 14px 0;
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+    .verse-banner {
+      margin-top: 28px;
+      padding: 32px 22px;
+      border-radius: 22px;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .verse-banner blockquote {
+      margin: 0;
+      font-size: clamp(1.4rem, 3.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #fef08a;
+    }
+    .verse-banner .verse-ref {
+      margin: 8px 0 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+    .verse-banner .author-meta {
+      margin: 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #e2e8f0;
+    }
+    .verse-banner .author-meta a {
+      color: #fde68a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--crimson); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Navegação das seções">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#topo"><img src="assets/icone.png" alt="" />Levita</a>
+      <a class="link" href="#oque-e">O que é</a>
+      <a class="link" href="#instalar">Instalar</a>
+      <a class="link" href="#manual">Como usar</a>
+      <a class="link" href="#customizar">Customizar</a>
+      <a class="link" href="#licenca">Licença</a>
+      <a class="link" href="#termos">Privacidade</a>
+      <a class="link" href="#contato">Contato</a>
+    </div>
+  </nav>
+
+  <main class="wrap" id="topo">
+    <header class="hero">
+      <img src="assets/icone.png" alt="Logo do Levita" />
+      <span class="eyebrow">Sistema de Projeção para Igrejas</span>
+      <h1>Levita</h1>
+      <p class="subtitle">
+        Leve, intuitivo, portátil, acessível e <strong>100% gratuito</strong> — funciona até sem internet!
+      </p>
+      <div class="badges">
+        <span class="badge badge--ok">Versão oficial 1.0.0</span>
+        <span class="badge badge--ok">Sem anúncios e sem rastreamento</span>
+        <span class="badge">Windows • Linux • Android</span>
+        <span class="badge">Funciona offline</span>
+      </div>
+    </header>
+
+    <!-- 1ª SEÇÃO -->
+    <section id="oque-e">
+      <h2>1. O que é o Levita?</h2>
+      <div class="panel">
+        <p>
+          O Levita é um sistema de projeção com foco em igrejas, a fim de facilitar a vida dos irmãos que apresentam dificuldade em projeção. O foco do Levita é ser leve, intuitivo e portátil. Ele foi baseado na minha experiência como membro responsável pela projeção, onde vi igrejas que dispunham de poucos recursos e tinham dificuldade de operar.
+        </p>
+        <p>
+          O Levita também foi feito com foco em acessibilidade e legibilidade, a fim de transmitir uma experiência positiva e confortável. Ele também foi feito com o foco de ser legível e customizável, irmãos podem implementar melhorias livremente pois seu objetivo é que ele seja um bem comum aos irmãos, uma bênção para que irmãos capacitados possam contribuir com base em suas próprias realidades e experiências, atuando de maneira descentralizada e uniforme.
+        </p>
+        <p>
+          As linguagens usadas para desenvolvimento do Levita foram <strong>JavaScript (ES2022+)</strong>, <strong>HTML5</strong>, <strong>CSS3 / Tailwind CSS</strong>, <strong>Rust</strong> (com <strong>Tauri v2</strong> para computador e Android) e <strong>Kotlin</strong> (para segunda tela HDMI no Android), além de <strong>Node.js</strong> e <strong>Python</strong> nas ferramentas e testes.
+        </p>
+        <p>
+          O Levita foi um sistema idealizado com carinho para os irmãos ao longo de dois anos em que eu estive desenvolvendo ele em meu computador, com o mesmo propósito e o mesmo visual, buscando sempre ser o mais leve e eficiente, além de procurar transmitir recursos que hoje em dia não se encontram em outros programas de projeção. Como criador, meu próximo objetivo é incluir/finalizar os recursos de acessibilidade, para que nossos irmãos surdos possam ver os louvores em Libras e em igrejas que não tenham irmãos treinados em Libras eles consigam se sentir um pouco incluídos, enquanto os irmãos aprendem juntamente da projeção.
+        </p>
+        <p>
+          Sei que meu trabalho não foi em vão no Senhor, mas desejo que ele não tenha sido em vão para os irmãos também, e que possam estar divulgando, participando e encontrando utilidade. <strong>A Paz do Senhor Jesus, Amém!</strong>
+        </p>
+        <figure style="margin-top:16px;">
+          <img src="assets/tela_principal.png" alt="Tela principal do Levita" />
+          <figcaption>Tela principal do Levita: pesquisa rápida, fila do culto, prévia 16:9 e botão Projetar.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2ª SEÇÃO -->
+    <section id="instalar">
+      <h2>2. Como Instalar no seu Aparelho</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Windows (PC / Notebook)</h3>
+          <p>Para Windows 10 ou 11. Recomendado para projetores ligados via cabo HDMI.</p>
+          <a class="btn btn--primary" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_x64-setup.exe">
+            Instalar para o Windows
+          </a>
+        </article>
+        <article class="card">
+          <h3>Linux (PC / Notebook)</h3>
+          <p>Escolha <code>.deb</code> (Ubuntu/Debian) ou <code>.AppImage</code> (portátil).</p>
+          <a class="btn btn--ghost" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_amd64.deb">
+            Instalar para o Linux (.deb)
+          </a>
+          <a class="btn btn--ghost" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_amd64.AppImage">
+            Instalar para o Linux (.AppImage)
+          </a>
+        </article>
+        <article class="card">
+          <h3>Android (Celular / Tablet)</h3>
+          <p>Para editar louvores, conferir letras ou projetar pelo celular ou tablet.</p>
+          <a class="btn btn--dark" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_v1.0.0_android.apk">
+            Instalar para o Android
+          </a>
+        </article>
+      </div>
+
+      <div class="steps">
+        <details open>
+          <summary>Passo a passo no Windows (com dica da tela azul)</summary>
+          <ol>
+            <li>Clique em <strong>Instalar para o Windows</strong> e aguarde o arquivo <code>Levita_1.0.0_x64-setup.exe</code> terminar de baixar.</li>
+            <li>Abra o arquivo na pasta <strong>Downloads</strong>.</li>
+            <li>Se aparecer <em>"O Windows protegeu o seu computador"</em>, clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>.</li>
+            <li>Escolha <strong>Apenas para mim</strong> ou <strong>Para todos os usuários</strong> e clique em <strong>Avançar</strong> até finalizar.</li>
+            <li>Na primeira abertura, aguarde a barra terminar de preparar os dados do Levita.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Passo a passo no Android (celular ou tablet)</summary>
+          <ol>
+            <li>Toque em <strong>Instalar para o Android</strong> e aguarde o download de <code>Levita_v1.0.0_android.apk</code>.</li>
+            <li>Toque no arquivo baixado. Se o sistema pedir permissão, toque em <strong>Configurações</strong> → ative <strong>Permitir desta fonte</strong> → volte e toque em <strong>Instalar</strong>.</li>
+            <li>Se o Google Play Protect perguntar, toque em <strong>Mais detalhes</strong> → <strong>Instalar mesmo assim</strong>.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Passo a passo no Linux</summary>
+          <ul>
+            <li><strong>.deb (Ubuntu/Debian):</strong> execute <code>sudo dpkg -i Levita_1.0.0_amd64.deb</code>.</li>
+            <li><strong>.AppImage:</strong> execute <code>chmod +x Levita_1.0.0_amd64.AppImage</code> e abra o arquivo.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="shot-grid">
+        <figure>
+          <img src="assets/importar_louvores.png" alt="Importar louvores e partituras no Levita" />
+          <figcaption>Tela de importação: formatos abertos (.pptx, .odp, .pdf, .musicxml, .mxl, .abc).</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/celular_fundo.png" alt="Levita no celular com botões grandes" />
+          <figcaption>No celular e tablet: botões grandes, leitura confortável e fácil de tocar por padrão.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3ª SEÇÃO -->
+    <section id="manual">
+      <h2>3. Instruções de como usar o Levita</h2>
+      <div class="panel">
+        <ol>
+          <li><strong>Pesquisar e montar a fila:</strong> digite o número, título ou trecho da letra na busca superior e adicione à <strong>Fila</strong> do culto.</li>
+          <li><strong>Projetar no telão:</strong> clique no botão vermelho <strong>Projetar</strong> e avance ou volte os slides com as setas do teclado (ou toques laterais no celular).</li>
+          <li><strong>Criar novo louvor sem dúvida:</strong> no editor, clique em <strong>Novo louvor</strong>, escreva o título <em>(não vira letra)</em>, escolha o fundo inicial e cole a letra separando cada slide com <strong>1 linha em branco</strong>.</li>
+          <li><strong>Entender cada caixa de texto:</strong> toda caixa no editor exibe uma etiqueta discreta — <code>TÍTULO</code> (âmbar), <code>LETRA</code> (azul) ou <code>MARCADOR</code> (vermelho) — invisível no telão!</li>
+          <li><strong>Trocar fundo de vários louvores de uma vez:</strong> clique em <strong>Fundo</strong> na barra superior, escolha um template, cor ou imagem e clique em <strong>Neste slide</strong>, <strong>Todos os slides deste louvor</strong> ou <strong>Toda a coleção</strong>.</li>
+          <li><strong>Bíblia e Personalizado:</strong> use o menu lateral esquerdo para abrir a Bíblia ou apresentações de avisos sem encerrar a projeção.</li>
+          <li><strong>No celular:</strong> use o zoom real (100%–300%), o botão <strong>Mover tela</strong> e <strong>Mais espaço</strong> para editar com conforto.</li>
+        </ol>
+        <div class="shot-grid">
+          <figure>
+            <img src="assets/editor_louvores.png" alt="Editor de louvores com etiquetas TÍTULO e LETRA" />
+            <figcaption>Editor de Louvores: etiquetas TÍTULO e LETRA, zoom real e barra superior completa.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/editor_fundo.png" alt="Modal Fundo e Template em lote" />
+            <figcaption>Botão Fundo: escolha templates prontos e aplique em 1 slide, no louvor ou na coleção toda.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/editor_novo_louvor.png" alt="Modal guiado Novo louvor" />
+            <figcaption>Novo louvor guiado: título separado, fundo inicial e letra opcional já dividida em slides.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4ª SEÇÃO -->
+    <section id="customizar">
+      <h2>4. Como customizar o Levita</h2>
+      <div class="panel">
+        <p>
+          O Levita separa o programa dos seus dados para que atualizações nunca apaguem seus louvores nem seus temas:
+        </p>
+        <table>
+          <thead>
+            <tr><th>O quê</th><th>Onde fica</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Dados no Windows</strong></td><td><code>%LOCALAPPDATA%\br.levita.app\dados\</code></td></tr>
+            <tr><td><strong>Dados no Linux</strong></td><td><code>~/.local/share/br.levita.app/dados/</code></td></tr>
+            <tr><td><strong>Temas e fundos</strong></td><td><code>templates/</code> (cada pasta tem <code>template.json</code>, <code>theme.css</code> e <code>images/</code>)</td></tr>
+            <tr><td><strong>Visual da interface</strong></td><td><code>config/custom.css</code> (cores, fontes e personalizações próprias)</td></tr>
+            <tr><td><strong>Idiomas</strong></td><td><code>locales/</code> (<code>pt-BR.json</code>, <code>en.json</code>, <code>es.json</code>, <code>ru.json</code>)</td></tr>
+          </tbody>
+        </table>
+        <h3>Para desenvolvedores que desejam contribuir</h3>
+        <ul>
+          <li><code>ui/</code> — telas principais, editores e projeção (<code>ui/projection.html</code>).</li>
+          <li><code>ui/motor/</code> — motor offline (arquivos, busca, importadores abertos, Bíblia e sinais).</li>
+          <li><code>ui/paginas/</code> — módulos de seção (<code>louvores/</code>, <code>biblia/</code>, <code>personalizado/</code>, <code>configuracoes/</code>).</li>
+          <li><code>src-tauri/</code> — integração nativa Rust / Tauri v2 e Android (<code>src-tauri/android/</code>).</li>
+          <li>Testes locais: <code>npm run test:motor</code>, <code>npm run test:fluxos</code> e <code>npm run test:celular</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5ª SEÇÃO -->
+    <section id="licenca">
+      <h2>5. Licença, Autoria e Proteção contra Monetização</h2>
+      <div class="panel">
+        <p>
+          Essas licenças foram colocadas com o objetivo de limitar certos usos que considero incorretos para o Levita, pois ele é um bem que eu considero público/da Igreja, mas ainda assim é necessário ter alguém responsável e nisso eu assumo a responsabilidade de cobrar para que irmãos não venham a lucrar injustamente com algo que pertence à comunidade, pois não desenvolvi o Levita visando uma compensação financeira de nenhuma forma, pois acredito que:
+        </p>
+        <div class="quote-soft">“De graça recebestes, de graça dai.” — Mateus 10:8</div>
+        <p>
+          O Senhor me deu conhecimento, e eu me vi impelido a usar esse conhecimento a favor da Igreja, e não quero que esse conhecimento seja usado para beneficiar a outrem e excluir a Igreja.
+        </p>
+        <ul>
+          <li><strong>Licença:</strong> <code>PolyForm Noncommercial 1.0.0</code> + <strong>Aditivo Complementar Anti-Monetização</strong> (Lei nº 9.609/1998 e Lei nº 9.610/1998).</li>
+          <li><strong>Permitido:</strong> uso gratuito em igrejas, ministérios e uso pessoal; estudo, adaptação e redistribuição gratuita mantendo avisos e créditos.</li>
+          <li><strong>Proibido:</strong> vendas, assinaturas, licenças pagas, SaaS pago <strong>e doações, vaquinhas, Pix, crowdfunding ou patrocínios</strong> em qualquer cópia ou obra derivada sem autorização por escrito do autor.</li>
+          <li><strong>Proveniência transparente:</strong> sem telemetria oculta; consulte <code>LICENSE</code>, <code>PROVENANCE.md</code> e <code>THIRD_PARTY_NOTICES.md</code> no repositório.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6ª SEÇÃO -->
+    <section id="termos">
+      <h2>6. Termos de Uso e Privacidade</h2>
+      <div class="panel">
+        <ul>
+          <li><strong>Sem garantias (AS IS):</strong> o software é fornecido gratuitamente "no estado em que se encontra". Mantenha sempre backup dos arquivos da sua igreja antes de cultos e eventos.</li>
+          <li><strong>Privacidade e LGPD (Lei nº 13.709/2018):</strong> o Levita opera localmente no seu dispositivo, não exibe anúncios, não coleta dados pessoais e não envia informações ocultas para servidores externos.</li>
+          <li><strong>Conteúdo importado pelo usuário:</strong> letras, hinários, traduções da Bíblia, vídeos e faixas de Libras importadas por cada usuário permanecem sob responsabilidade de quem as importa e dos direitos de seus respectivos titulares.</li>
+          <li><strong>Proteção contra uso comercial:</strong> o descumprimento da proibição de vendas ou monetização por doações sujeita o infrator às medidas previstas na legislação de direitos autorais e software.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7ª SEÇÃO -->
+    <section id="contato" class="verse-banner" aria-label="Informações para Contato">
+      <h2 style="border:0;padding:0;color:#fff;font-size:1.25rem;margin-bottom:14px;">7. Informações para Contato</h2>
+      <blockquote>“De graça recebestes, de graça dai.”</blockquote>
+      <p class="verse-ref">Mateus 10:8</p>
+      <p class="author-meta">
+        <strong>Autor responsável pelo projeto:</strong> Matheus das Chagas Santos<br />
+        <strong>Contato:</strong> <a href="mailto:santos.matheuschagas@gmail.com">santos.matheuschagas@gmail.com</a><br />
+        <strong>Igreja:</strong> Igreja Cristã Maranata - Araçás 2<br />
+        <strong>Pastor Responsável pela Igreja:</strong> Reinaldo Reis<br />
+        <em>Estou à disposição para responder ao presbitério.</em>
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Levita — Sistema de Projeção para Igrejas (v1.0.0)</strong> · Copyright © 2025–2026 Matheus das Chagas Santos (devmattschagas / Projeto Levita)<br />
+        <a href="https://github.com/devmattschagas/levita_public/blob/main/LICENSE">Licença</a> ·
+        <a href="https://github.com/devmattschagas/levita_public/blob/main/PROVENANCE.md">Proveniência</a> ·
+        <a href="https://github.com/devmattschagas/levita_public/blob/main/THIRD_PARTY_NOTICES.md">Avisos de Terceiros</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

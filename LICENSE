@@ -1,0 +1,60 @@
+SPDX-License-Identifier: LicenseRef-Levita-PolyForm-NC-NoMonetization-1.0
+
+Levita — Sistema de Projeção para Igrejas
+Copyright (c) 2025-2026 devmattschagas (Projeto Levita)
+
+Este projeto é distribuído sob a licença **PolyForm Noncommercial License 1.0.0**,
+acrescida do **Aditivo Complementar Anti-Monetização** abaixo (válido com base na
+Lei nº 9.609/1998 — Lei do Software — e na Lei nº 9.610/1998 — Lei de Direitos
+Autorais — do Brasil, bem como tratados internacionais aplicáveis).
+
+Texto canônico oficial da base PolyForm Noncommercial 1.0.0:
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+================================================================================
+RESUMO PRÁTICO (não substitui o texto oficial da licença nem o aditivo abaixo)
+================================================================================
+- Uso 100% gratuito permitido para igrejas, ministérios, escolas, uso pessoal e
+  projetos estritamente sem fins lucrativos.
+- Estudo, tradução, adaptação e redistribuição gratuita do código-fonte são
+  permitidos, desde que mantidos integralmente os avisos de autoria, procedência
+  e esta licença.
+- Uso comercial, venda, assinatura, licença paga, hospedagem/SaaS pago ou
+  obtenção de vantagens financeiras — **incluindo doações, vaquinhas,
+  financiamento coletivo (crowdfunding), Pix ou patrocínios** — vinculados ao
+  Levita ou a qualquer obra derivada/modificada NÃO são permitidos sem
+  autorização prévia e expressa por escrito do titular dos direitos autorais.
+- O software é fornecido "no estado em que se encontra" (AS IS), sem garantias
+  de qualquer tipo.
+
+================================================================================
+ADITIVO COMPLEMENTAR ANTI-MONETIZAÇÃO E ATRIBUIÇÃO DE AUTORIA
+================================================================================
+1. Vedação a Vantagem Financeira Direta ou Indireta:
+   É expressamente proibido a qualquer terceiro — pessoa física ou jurídica —
+   vender, alugar, cobrar taxa de uso, licença, suporte obrigatório pago,
+   assinatura, serviço hospedado (SaaS), **bem como solicitar, receber ou
+   condicionar doações, apoios financeiros, financiamento coletivo, Pix,
+   patrocínios ou qualquer outra forma de monetização** em relação ao software
+   Levita (original, modificado, reempacotado ou com identidade visual alterada)
+   ou a qualquer software que utilize o código-fonte, estrutura, motor ou
+   componentes autorais do Levita como base, sem autorização prévia e por
+   escrito de devmattschagas (Projeto Levita).
+
+2. Preservação de Autoria e Avisos:
+   Qualquer cópia, adaptação ou redistribuição gratuita permitida deve manter
+   visíveis os avisos originais de direitos autorais, o arquivo LICENSE, o
+   arquivo THIRD_PARTY_NOTICES.md e os registros de procedência definidos em
+   PROVENANCE.md.
+
+3. Identidade Visual e Nome:
+   Esta licença não concede direito de uso do nome "Levita" ou de seus ícones
+   oficiais para induzir usuários a erro quanto à origem oficial do software ou
+   para sugerir endosso pelo autor original.
+
+4. Conteúdo de Terceiros:
+   Esta licença cobre exclusivamente o código-fonte, temas padrão, traduções
+   (`locales/`) e arquivos autorais de interface do Levita. Coletâneas de
+   louvores, letras, traduções da Bíblia, vídeos de fundo e faixas de língua
+   de sinais importadas pelo usuário permanecem sujeitas aos direitos autorais
+   de seus respectivos autores, igrejas e editoras (veja THIRD_PARTY_NOTICES.md).

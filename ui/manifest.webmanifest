@@ -1,0 +1,18 @@
+{
+  "name": "Levita - Sistema de Projeção",
+  "short_name": "Levita",
+  "description": "Sistema leve, acessível e customizável de projeção de louvores, Bíblia e apresentações para igrejas.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "levita_origin": "br.levita.app · Projeto Levita · PolyForm-NC-1.0.0+NoDonations",
+  "icons": [
+    {
+      "src": "levita_icone.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

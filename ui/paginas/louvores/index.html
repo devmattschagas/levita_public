@@ -1,0 +1,80 @@
+<div class="h-full flex">
+  <!-- Coluna Esquerda: Monitor Principal (proporções fiéis à v0.7) -->
+  <div id="projection-container" class="flex-1 flex flex-col p-6 overflow-hidden">
+    <div class="relative mb-6 shrink-0">
+      <input id="louvor-search" type="text" placeholder="Pesquisar louvor..." data-i18n-placeholder="louvores.searchPlaceholder" class="w-full h-12 bg-white border border-slate-300 rounded-lg px-4 pr-12 text-sm font-semibold shadow-sm outline-none focus:border-brand-crimson transition-all" />
+      <button type="button" id="louvor-search-btn" class="absolute right-0 top-0 bottom-0 px-4 text-slate-400 border-l border-slate-200 transition-colors hover:text-brand-crimson" data-i18n-aria-label="common.search" aria-label="Pesquisar">
+        <i class="ph-bold ph-magnifying-glass text-lg"></i>
+      </button>
+      <div id="louvor-search-results" class="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-xl shadow-xl max-h-72 overflow-y-auto hidden z-10"></div>
+    </div>
+
+    <div class="flex-1 flex flex-col min-h-0">
+      <div class="flex justify-between items-end mb-2 px-1 gap-4">
+        <div class="flex flex-col min-w-0">
+          <span class="text-sm font-black text-brand-crimson uppercase tracking-[0.2em] mb-0.5" data-i18n="louvores.nowShowing">Em Exibição</span>
+          <h2 id="louvor-title" class="text-2xl font-black text-slate-800 tracking-tight truncate">Aclame ao Senhor</h2>
+          <span id="louvor-accessibility-warning" class="hidden mt-1 text-sm font-bold text-amber-600 uppercase tracking-widest"></span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" id="louvor-edit-current-btn" data-action="edit-current-slide" class="relative rounded-xl border border-slate-300 bg-white text-slate-700 hover:border-brand-crimson hover:text-brand-crimson disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center justify-center shadow-sm transition-colors" aria-label="Editar slide" disabled>
+            <i class="ph-bold ph-pencil-simple" aria-hidden="true"></i>
+            <span class="louvor-icon-tooltip" aria-hidden="true">Editar slide</span>
+          </button>
+          <button type="button" id="louvor-quick-sign-toggle" class="hidden h-9 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 hover:border-brand-crimson hover:text-brand-crimson text-xs font-black uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors" data-i18n-title="louvores.signLangQuickToggle">
+            <i class="ph-bold ph-hand-waving text-base"></i>
+            <span data-i18n="louvores.signLangQuickToggle">Língua de Sinais</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-slate-400 tracking-widest uppercase" data-i18n="louvores.slide">Slide</span>
+            <span id="louvor-count" class="text-lg font-black text-brand-crimson leading-none">01 / 08</span>
+          </div>
+        </div>
+      </div>
+      <div id="louvor-preview-frame" class="levita-stage-host flex-1 bg-black rounded-xl border-4 border-slate-800 shadow-2xl flex items-center justify-center p-2 relative overflow-hidden">
+        <div id="slide-preview" class="louvor-stage"></div>
+        <button type="button" id="louvor-anim-step-badge" class="hidden absolute bottom-4 left-4 z-10 rounded-lg border border-white/20 bg-slate-900/90 px-3 py-2 text-sm font-bold text-white hover:bg-brand-crimson">
+          <i class="ph-bold ph-caret-right" aria-hidden="true"></i>
+          <span id="louvor-anim-step-label"></span>
+        </button>
+        <div id="live-badge" class="absolute bottom-4 right-4 bg-brand-crimson px-3 py-1 rounded text-sm font-black text-white uppercase tracking-[0.2em] opacity-0 shadow-lg border border-white/20" data-i18n="common.outputLive">AO VIVO</div>
+      </div>
+      <div id="louvor-slide-strip" class="louvor-slide-strip mt-3 shrink-0" aria-label="Slides do louvor">
+        <div id="louvor-slide-list" class="louvor-slide-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divisor Vertical -->
+  <div class="w-px bg-slate-300 h-[90%] my-auto shrink-0"></div>
+
+  <!-- Coluna Direita: Controles e Fila -->
+  <aside class="w-80 flex flex-col p-6 shrink-0 bg-slate-100/50">
+    <div class="flex gap-2 mb-6">
+      <button id="btn-project" class="btn-action flex-1 h-16 bg-brand-crimson text-white rounded-xl font-black text-xs flex flex-col items-center justify-center gap-1 tracking-widest transition-all">
+        <i class="ph-bold ph-broadcast text-2xl"></i>
+        <span data-i18n="common.project">PROJETAR</span>
+      </button>
+      <button data-action="toggle-freeze" class="btn-action w-16 h-16 bg-slate-800 text-sky-400 rounded-xl flex items-center justify-center border-b-4 border-slate-900" data-i18n-aria-label="common.freeze" aria-label="Congelar">
+        <i class="ph-bold ph-snowflake text-2xl"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col shadow-sm min-h-0">
+      <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+        <span class="text-sm font-black text-slate-500 uppercase tracking-widest" data-i18n="louvores.queue">Fila</span>
+        <button type="button" id="queue-clear" class="queue-clear-btn text-slate-400 hover:text-brand-crimson" data-i18n-aria-label="louvores.clearQueue" data-i18n-title="louvores.clearQueue" aria-label="Limpar fila" title="Limpar fila">
+          <i class="ph-bold ph-trash text-xl" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="louvor-queue" class="flex-1 overflow-y-auto"></div>
+    </div>
+
+    <div class="mt-6 shrink-0">
+      <span class="text-sm font-black text-slate-400 uppercase tracking-widest mb-1.5 block" data-i18n="louvores.nextPreview">Próximo</span>
+      <div class="w-full aspect-video bg-slate-900 rounded-xl border-2 border-slate-700 flex items-center justify-center p-4 overflow-hidden">
+        <p id="next-preview"></p>
+      </div>
+    </div>
+  </aside>
+</div>

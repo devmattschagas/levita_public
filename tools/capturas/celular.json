@@ -1,0 +1,242 @@
+{
+  "tamanho": "393x851",
+  "init": [
+    "try { localStorage.setItem('levita_onboarded', '2'); } catch (e) {}"
+  ],
+  "passos": [
+    {
+      "abrir": "/ui/index.html",
+      "espera": 4000
+    },
+    {
+      "esperarPor": "[data-page-id=louvores]",
+      "espera": 3000
+    },
+    {
+      "foto": "01-louvores-vazio"
+    },
+    {
+      "js": "const i = document.querySelector('#louvor-search'); i.value = 'meu deus'; i.dispatchEvent(new Event('input', { bubbles: true })); return 'busca';",
+      "espera": 3000
+    },
+    {
+      "foto": "02-louvores-busca"
+    },
+    {
+      "tocar": "#louvor-search-results button[data-action=add-queue]",
+      "espera": 3500
+    },
+    {
+      "foto": "03-louvores-letra"
+    },
+    {
+      "js": "const s = document.querySelector('#louvor-preview-frame'); const b = s.getBoundingClientRect(); return { palco: [Math.round(b.width), Math.round(b.height)], fonte: document.querySelector('.touch-lyrics')?.style.fontSize, botoes: [...document.querySelectorAll('#projection-container button')].filter(x => x.offsetParent).map(x => (x.getAttribute('aria-label') || x.title || x.textContent.trim()).slice(0, 30) + ' ' + Math.round(x.getBoundingClientRect().width) + 'x' + Math.round(x.getBoundingClientRect().height)) };"
+    },
+    {
+      "tocar": "#louvor-touch-view",
+      "espera": 1500
+    },
+    {
+      "foto": "04-louvores-projecao"
+    },
+    {
+      "js": "const s = document.querySelector('#louvor-preview-frame'); const b = s.getBoundingClientRect(); return { palco: [Math.round(b.width), Math.round(b.height)], exato: s.classList.contains('touch-exact') };"
+    },
+    {
+      "tocar": "#louvor-touch-view",
+      "espera": 1500
+    },
+    {
+      "foto": "05-louvores-volta-letra"
+    },
+    {
+      "js": "const s = document.querySelector('#louvor-preview-frame'); const b = s.getBoundingClientRect(); return { palco: [Math.round(b.width), Math.round(b.height)], fonte: document.querySelector('.touch-lyrics')?.style.fontSize };"
+    },
+    {
+      "tocarXY": [
+        350,
+        480
+      ],
+      "espera": 120
+    },
+    {
+      "foto": "06-toque-direita-120ms"
+    },
+    {
+      "esperar": 1200
+    },
+    {
+      "foto": "07-toque-direita-depois"
+    },
+    {
+      "tocarXY": [
+        40,
+        480
+      ],
+      "espera": 150
+    },
+    {
+      "foto": "07b-toque-esquerda-150ms"
+    },
+    {
+      "js": "const b = [...document.querySelectorAll('aside .touch-action')].find(x => x.querySelector('.ph-list-bullets')); b?.click(); return Boolean(b);",
+      "espera": 1500
+    },
+    {
+      "foto": "08-louvores-fila"
+    },
+    {
+      "abrir": "/ui/index.html",
+      "espera": 4000
+    },
+    {
+      "tocar": "[data-page-id=biblia]",
+      "espera": 4000
+    },
+    {
+      "foto": "10-biblia"
+    },
+    {
+      "js": "const q = (s) => document.querySelector(s); const cs = (s) => { const e = q(s); if (!e) return null; const c = getComputedStyle(e); return c.display + ' ' + c.gridTemplateColumns + ' ' + Math.round(e.getBoundingClientRect().width); }; return { main: cs('.bible-topbar__main'), brand: cs('.bible-topbar__brand'), controls: cs('.bible-topbar__controls'), sheets: [...document.styleSheets].map(s => (s.href || 'inline').split('/').pop().split('?')[0]) };"
+    },
+    {
+      "js": "const c = [...document.querySelectorAll('#books-grid .bible-card')].slice(0, 3).map(x => Math.round(x.getBoundingClientRect().width) + 'x' + Math.round(x.getBoundingClientRect().height)); return { cards: c, colunas: getComputedStyle(document.querySelector('#books-grid')).gridTemplateColumns };"
+    },
+    {
+      "tocar": "#books-grid .bible-card",
+      "espera": 2500
+    },
+    {
+      "foto": "11-biblia-capitulos"
+    },
+    {
+      "tocar": "#chapters-grid button, #chapters-grid .chapter-card, #chapters-grid > *",
+      "espera": 2500
+    },
+    {
+      "foto": "11b-biblia-capitulo-aberto"
+    },
+    {
+      "js": "const b=[...document.querySelectorAll('.bible-path__nav-btn')].map(x=>{const r=x.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)+'@'+Math.round(r.left)});return b;"
+    },
+    {
+      "tocar": "[data-page-id=personalizado]",
+      "espera": 4000
+    },
+    {
+      "foto": "12-personalizado"
+    },
+    {
+      "tocar": "[data-page-id=configuracoes]",
+      "espera": 4000
+    },
+    {
+      "foto": "13-ajustes"
+    },
+    {
+      "js": "return [...document.querySelectorAll('.settings-tab')].map(t => t.textContent.trim().replace(/\\s+/g, ' '));"
+    },
+    {
+      "js": "const r = document.querySelector('#page-root .settings-page') || document.scrollingElement; r.scrollTop = 900; return r.scrollHeight;",
+      "espera": 800
+    },
+    {
+      "foto": "14-ajustes-rolado"
+    },
+    {
+      "js": "const api = window.pywebview?.api; const R = window.LevitaProjectionRenderer;\nif (!api || !R) return 'sem api/renderer';\nconst out = {};\nconst box = document.createElement('div'); box.id = 'teste-temas';\nbox.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#334155;display:block;padding:8px;overflow:auto';\ndocument.body.append(box);\nfor (const id of ['novo_tema', 'eventos_especiais']) {\n  const res = await api.load_template(id); const theme = res?.theme || null; await window.LevitaThemeContrast?.annotate(theme);\n  out[id] = { tinta: theme?.contrastInk || null };\n  const label = document.createElement('div'); label.textContent = 'Tema: ' + id; label.style.cssText = 'color:#fff;font:700 13px sans-serif'; box.append(label);\n  const mk = () => { const d = document.createElement('div'); d.style.cssText = 'position:relative;width:377px;height:212px;margin:0 0 8px;background:#000;overflow:hidden;border-radius:8px'; box.append(d); return d; };\n  const base = theme?.basePath || theme?.assetBase || '';\n  R.renderProjection({ mode: 'bible', template: 'bible', reference: 'João 3:16', text: 'Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito', themeMeta: theme, assetBase: base }, { container: mk(), preview: true, skipGlobalThemeLink: true, disableAccessibilityOverlay: true });\n  const slide = { slideSize: { cx: 1280, cy: 720, unit: 'px' }, objects: [{ id: 't1', type: 'text', bounds: { x: 100, y: 200, cx: 1080, cy: 320 }, text: { text: 'MEU DEUS, MEU PAI', paragraphs: [{ align: 'ctr', runs: [{ text: 'MEU DEUS, MEU PAI,', style: { color: { type: 'solid', color: '#ffffff' } } }] }, { align: 'ctr', runs: [{ text: 'A TI CLAMO, MEU SENHOR', style: { color: { type: 'solid', color: '#ffffff' } } }] }] } }] };\n  R.renderProjection({ mode: 'levita', template: 'levita', slide, slideIndex: 1, totalSlides: 3, showTitle: false, song: { title: 'Meu Deus, Meu Pai', code: '01' }, themeMeta: theme, assetBase: base, slideSize: { cx: 1280, cy: 720 } }, { container: mk(), preview: true, skipGlobalThemeLink: true, disableAccessibilityOverlay: true });\n}\nawait new Promise((r) => setTimeout(r, 1500));\nout.cores = [...box.querySelectorAll('.louvor-stage__layer')].map((l) => getComputedStyle(l.querySelector('span,p,div') || l).color).slice(0, 8);\nreturn out;",
+      "espera": 800
+    },
+    {
+      "foto": "15-temas-icm-eventos-e-padrao"
+    },
+    {
+      "js": "document.getElementById('teste-temas')?.remove(); return true;"
+    },
+    {
+      "abrir": "/ui/index.html",
+      "espera": 4000
+    },
+    {
+      "tocar": "[data-page-id=louvores]",
+      "espera": 3000
+    },
+    {
+      "js": "const i = document.querySelector('#louvor-search'); i.value = 'meu deus'; i.dispatchEvent(new Event('input', { bubbles: true })); return 'busca';",
+      "espera": 3000
+    },
+    {
+      "tocar": "#louvor-search-results button[data-action=add-queue]",
+      "espera": 3000
+    },
+    {
+      "tocar": "#louvor-edit-current-btn",
+      "espera": 8000
+    },
+    {
+      "foto": "20-editor"
+    },
+    {
+      "js": "const f = document.querySelector('dialog[open] iframe'); const d = f?.contentDocument; if (!d) return null; const pick = (sel) => [...d.querySelectorAll(sel)].filter(x => x.offsetParent).slice(0, 12).map(x => (x.getAttribute('aria-label') || x.title || x.textContent.trim()).slice(0, 24) + ' ' + Math.round(x.getBoundingClientRect().width) + 'x' + Math.round(x.getBoundingClientRect().height)); return { botoes: pick('button') };"
+    },
+    {
+      "js": "const f = document.querySelector('dialog[open] iframe'); if (!f) return 'sem diálogo'; const d = f.contentDocument; const log = []; window.__focos = log; d.addEventListener('focusin', e => log.push('in:' + (e.target.className || e.target.tagName)), true); d.addEventListener('focusout', e => log.push('out:' + (e.target.className || e.target.tagName)), true); const n = d.querySelector('[data-action=new-song], #new-song-btn'); const b = [...d.querySelectorAll('button')].find(x => /novo louvor/i.test(x.textContent)); const r = (b || n)?.getBoundingClientRect(); return { novoLouvor: r ? [Math.round(r.width), Math.round(r.height)] : null };"
+    },
+    {
+      "duploToque": "dialog[open] iframe >>> .editor-element",
+      "espera": 1200
+    },
+    {
+      "foto": "21-editor-editando"
+    },
+    {
+      "tamanho": "393x500",
+      "espera": 1200
+    },
+    {
+      "foto": "22-editor-com-teclado"
+    },
+    {
+      "js": "const f=document.querySelector('dialog[open] iframe');const d=f?.contentDocument;const ed=d?.querySelector('.editor-inline-rich');if(!ed)return 'sem editor';const rg=d.createRange();const t=d.createTreeWalker(ed,4);let n=t.nextNode();if(!n)return 'sem texto';rg.setStart(n,0);rg.setEnd(n,Math.min(8,n.length));const s=d.getSelection();s.removeAllRanges();s.addRange(rg);return s.toString();",
+      "espera": 500
+    },
+    {
+      "foto": "22b-editor-trecho-selecionado"
+    },
+    {
+      "tocar": "dialog[open] iframe >>> .editor-selection-bar.is-visible [data-sel=color]",
+      "espera": 900
+    },
+    {
+      "foto": "23-editor-roda-de-cores"
+    },
+    {
+      "js": "const f=document.querySelector('dialog[open] iframe');const d=f?.contentDocument;const p=d?.querySelector('#editor-color-panel');if(!p)return null;const c=getComputedStyle(p);const r=p.getBoundingClientRect();return {bg:c.backgroundColor,visivel:p.classList.contains('is-visible'),caixa:[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)],editando:Boolean(d.querySelector('.editor-inline-rich'))};"
+    },
+    {
+      "segurar": [
+        "dialog[open] iframe >>> #editor-color-panel .color-wheel",
+        -60,
+        -20
+      ],
+      "espera": 600
+    },
+    {
+      "foto": "24-editor-lupa"
+    },
+    {
+      "soltar": true,
+      "espera": 600
+    },
+    {
+      "foto": "25-editor-cor-aplicada"
+    },
+    {
+      "js": "const f = document.querySelector('dialog[open] iframe'); const d = f?.contentDocument; return { focos: window.__focos, ativo: d?.activeElement?.className, editando: Boolean(d?.querySelector('.editor-inline-rich')) };"
+    },
+    {
+      "tamanho": "393x851",
+      "espera": 1200
+    }
+  ]
+}

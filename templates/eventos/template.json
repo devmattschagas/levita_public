@@ -1,0 +1,18 @@
+{
+  "id": "eventos",
+  "name": "Eventos Especiais",
+  "description": "Branco, vermelho e dourado",
+  "preview": "VIGILIA",
+  "order": 2,
+  "css": "theme.css",
+  "previewColors": {
+    "bgStart": "#ffffff",
+    "bgMid": "#f4ede3",
+    "bgEnd": "#efe4d7",
+    "border": "#d4b57a",
+    "bandStart": "#8b0f12",
+    "bandEnd": "#b31320",
+    "bandText": "#fff9f2",
+    "text": "#7a0f14"
+  }
+}

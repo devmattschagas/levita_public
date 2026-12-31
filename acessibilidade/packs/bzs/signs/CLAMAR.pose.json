@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "token": "CLAMAR",
+  "durationMs": 900,
+  "expression": "awe",
+  "frames": [
+    {
+      "t": 0.0,
+      "head": [
+        0.5,
+        0.18
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.31,
+        0.45
+      ],
+      "rElbow": [
+        0.69,
+        0.45
+      ],
+      "lWrist": [
+        0.44,
+        0.28
+      ],
+      "rWrist": [
+        0.56,
+        0.28
+      ],
+      "lHandShape": "cup",
+      "rHandShape": "cup"
+    },
+    {
+      "t": 0.5,
+      "head": [
+        0.5,
+        0.17
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.28,
+        0.42
+      ],
+      "rElbow": [
+        0.72,
+        0.42
+      ],
+      "lWrist": [
+        0.4,
+        0.24
+      ],
+      "rWrist": [
+        0.6,
+        0.24
+      ],
+      "lHandShape": "open",
+      "rHandShape": "open"
+    },
+    {
+      "t": 1.0,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.3,
+        0.48
+      ],
+      "rElbow": [
+        0.7,
+        0.48
+      ],
+      "lWrist": [
+        0.39,
+        0.38
+      ],
+      "rWrist": [
+        0.61,
+        0.38
+      ],
+      "lHandShape": "open",
+      "rHandShape": "open"
+    }
+  ]
+}

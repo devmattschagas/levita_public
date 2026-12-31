@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@source "./**/*.{html,js}";
+
+@theme {
+  --color-brand-crimson: #990000;
+  --color-brand-bg: #E5E7EB;
+  --color-brand-sidebar: #1E293B;
+  --color-brand-surface: #F9FAFB;
+  --color-brand-border: #D1D5DB;
+  --color-brand-text: #111827;
+}

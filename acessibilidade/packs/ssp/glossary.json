@@ -1,0 +1,100 @@
+{
+  "phrases": {
+    "espiritu santo": [
+      "ESPIRITU_SANTO"
+    ],
+    "sangre de jesus": [
+      "SANGRE",
+      "JESUS"
+    ],
+    "cordero de dios": [
+      "CORDEIRO",
+      "DIOS"
+    ],
+    "senor jesus": [
+      "SENOR",
+      "JESUS"
+    ],
+    "rey de reyes": [
+      "REY",
+      "DIOS"
+    ],
+    "gloria a dios": [
+      "GLORIA",
+      "DIOS"
+    ],
+    "vida eterna": [
+      "VIDA",
+      "CIELO"
+    ],
+    "alabar al senor": [
+      "ALABAR",
+      "SENOR"
+    ]
+  },
+  "synonyms": {
+    "padre": "DIOS",
+    "cristo": "JESUS",
+    "salvador": "JESUS",
+    "canto": "ALABAR",
+    "cantar": "ALABAR",
+    "alabo": "ALABAR",
+    "adoro": "ADORAR",
+    "adoracion": "ADORAR",
+    "clamo": "CLAMAR",
+    "oro": "ORAR",
+    "oracion": "ORAR",
+    "misericordia": "GRACIA",
+    "bendicion": "GRACIA",
+    "perdona": "PERDON",
+    "salva": "SALVACION",
+    "alma": "CORAZON",
+    "templo": "IGLESIA",
+    "creo": "FE",
+    "reina": "REY",
+    "santos": "SANTO",
+    "santa": "SANTO",
+    "amo": "AMOR",
+    "ceus": "CIELO"
+  },
+  "stopwords": [
+    "el",
+    "la",
+    "los",
+    "las",
+    "un",
+    "una",
+    "unos",
+    "unas",
+    "de",
+    "del",
+    "en",
+    "con",
+    "sin",
+    "por",
+    "para",
+    "al",
+    "a",
+    "y",
+    "o",
+    "que",
+    "se",
+    "te",
+    "ti",
+    "me",
+    "mi",
+    "tu",
+    "su",
+    "nuestro",
+    "nuestra",
+    "este",
+    "esta",
+    "ese",
+    "esa",
+    "yo",
+    "nosotros",
+    "vosotros",
+    "ellos",
+    "oh"
+  ]
+}

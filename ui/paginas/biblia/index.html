@@ -1,0 +1,167 @@
+<div class="h-full flex flex-col relative">
+  <header class="bible-topbar shrink-0 z-[10]">
+    <div class="bible-topbar__main">
+      <div class="bible-topbar__brand">
+        <span class="bible-topbar__icon" aria-hidden="true">
+          <i class="ph-bold ph-book-open-text"></i>
+        </span>
+        <h2 class="bible-topbar__title" data-i18n="biblia.title">Bíblia Sagrada</h2>
+        <div class="bible-translation-wrap">
+          <select id="bible-translation" class="bible-translation-select" aria-label="Tradução da Bíblia"></select>
+        </div>
+      </div>
+
+      <div class="bible-topbar__controls">
+        <div class="bible-search-wrap">
+          <i class="ph-bold ph-magnifying-glass bible-search-icon" aria-hidden="true"></i>
+          <input id="bible-search" type="text" placeholder="Buscar livro, capítulo ou versículo..." data-i18n-placeholder="biblia.searchPlaceholder" class="bible-search-input" />
+        </div>
+        <button type="button" id="bible-passages" class="bible-topbar__btn" aria-label="Trechos e séries" title="Selecionar trecho e organizar séries" disabled>
+          <i class="ph-bold ph-bookmarks" aria-hidden="true"></i><span>Trechos</span>
+        </button>
+        <button type="button" data-action="reset-bible" class="bible-topbar__btn">
+          <i class="ph-bold ph-house" aria-hidden="true"></i>
+          <span data-i18n="biblia.home">Início</span>
+        </button>
+        <button type="button" id="bible-import-quick" class="bible-topbar__btn bible-topbar__btn--subtle" title="Importar uma tradução em JSON ou ZIP" data-i18n-title="biblia.importBibleFormats">
+          <i class="ph-bold ph-upload-simple" aria-hidden="true"></i>
+          <span data-i18n="biblia.importBible">Importar Bíblia</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bible-nav-strip">
+      <nav id="bible-path" class="bible-path" aria-label="Navegação da Bíblia">
+        <span data-i18n="biblia.library">Biblioteca</span>
+      </nav>
+    </div>
+  </header>
+
+  <dialog id="passages-dialog" aria-labelledby="passages-title">
+    <header>
+      <h2 id="passages-title">Trechos e séries</h2>
+      <span id="passages-translation"></span>
+      <button type="button" id="passages-close" aria-label="Fechar"><i class="ph-bold ph-x"></i></button>
+    </header>
+    <div class="passages-body">
+      <section>
+        <h3>Selecionar trecho</h3>
+        <label>Livro<select id="passage-book"></select></label>
+        <div class="passage-range">
+          <label>Capítulo<select id="passage-chapter"></select></label>
+          <label>De<select id="passage-from"></select></label>
+          <label>Até<select id="passage-to"></select></label>
+        </div>
+        <textarea id="passage-text" readonly aria-label="Texto do trecho" aria-describedby="passage-hint"></textarea>
+        <p id="passage-hint">Para usar só uma parte, selecione as palavras acima.</p>
+        <strong id="passage-preview" role="status"></strong>
+        <div class="passages-row">
+          <button type="button" id="passage-use">Abrir trecho</button>
+          <button type="button" class="passages-primary" id="passage-add">Salvar na série</button>
+        </div>
+      </section>
+      <section>
+        <h3>Séries salvas</h3>
+        <div class="passages-row">
+          <select id="series-select" aria-label="Série atual"></select>
+          <button type="button" id="series-new">Nova</button>
+          <button type="button" id="series-edit" aria-label="Renomear série" title="Renomear série"><i class="ph-bold ph-pencil-simple"></i></button>
+          <button type="button" id="series-delete" aria-label="Excluir série" title="Excluir série"><i class="ph-bold ph-trash"></i></button>
+        </div>
+        <form id="series-name-form" hidden>
+          <label>Nome da série<input id="series-name" required maxlength="64" autocomplete="off" placeholder="Ex. Aula de seminário" /></label>
+          <div class="passages-row"><button type="button" id="series-cancel">Cancelar</button><button type="submit" class="passages-primary">Salvar</button></div>
+        </form>
+        <div id="series-confirm" hidden>
+          <p>Excluir a série e todos os seus trechos?</p>
+          <div class="passages-row"><button type="button" id="series-keep">Cancelar</button><button type="button" class="passages-primary" id="series-remove">Excluir série</button></div>
+        </div>
+        <ol id="series-items" aria-label="Trechos na ordem de exibição"></ol>
+        <button type="button" class="passages-primary" id="series-play"><i class="ph-bold ph-play"></i> Iniciar série</button>
+      </section>
+    </div>
+    <footer id="passages-status" role="status"></footer>
+  </dialog>
+
+  <div id="bible-viewport" class="flex-1 relative overflow-hidden bg-slate-50">
+    <div id="view-books" class="absolute inset-0 p-0 overflow-y-auto no-scrollbar z-10">
+      <div id="books-grid" class="grid gap-8"></div>
+    </div>
+
+    <div id="content-chapters" class="hidden">
+      <div class="h-full w-full flex flex-col bg-slate-50 p-10 overflow-y-auto">
+        <div class="flex items-center gap-4 mb-8">
+          <h3 class="text-4xl font-black text-slate-800 uppercase tracking-tight target-title">LIVRO</h3>
+          <span class="px-3 py-1 bg-brand-crimson text-white rounded text-xs font-bold uppercase tracking-widest" data-i18n="biblia.chapters">Capítulos</span>
+        </div>
+        <div class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-4" id="chapters-grid"></div>
+      </div>
+    </div>
+
+    <div id="content-verses" class="hidden">
+      <div class="h-full w-full flex flex-col bg-slate-50 p-10 overflow-y-auto">
+        <div class="flex items-center gap-4 mb-8">
+          <h3 class="text-4xl font-black text-slate-800 uppercase tracking-tight target-title">CAPÍTULO</h3>
+          <span class="px-3 py-1 bg-brand-crimson text-white rounded text-xs font-bold uppercase tracking-widest" data-i18n="biblia.verses">Versículos</span>
+        </div>
+        <div class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-3" id="verses-grid"></div>
+      </div>
+    </div>
+
+    <div id="content-reader" class="hidden">
+      <div class="h-full w-full flex bg-brand-bg">
+        <div id="bible-projection-container" class="flex-1 flex flex-col p-6 overflow-hidden">
+          <div class="flex-1 flex flex-col min-h-0 mb-4">
+            <div class="flex justify-between items-end mb-2 px-1">
+              <div class="flex flex-col">
+                <span class="text-sm font-black text-brand-crimson uppercase tracking-[0.2em] mb-0.5" data-i18n="biblia.liveLabel">Bíblia ao vivo</span>
+                <h2 class="text-2xl font-black text-slate-800 tracking-tight target-title">Ref</h2>
+              </div>
+              <div id="bible-live-badge" class="bg-brand-crimson px-2 py-0.5 rounded text-sm font-black text-white uppercase tracking-[0.2em] opacity-0 transition-opacity duration-300" data-i18n="common.outputLive">AO VIVO</div>
+            </div>
+            <div class="passage-controls" hidden>
+              <button type="button" data-action="passage-prev" aria-label="Trecho anterior"><i class="ph-bold ph-caret-left"></i></button>
+              <span role="status"></span>
+              <button type="button" data-action="passage-next" aria-label="Próximo trecho"><i class="ph-bold ph-caret-right"></i></button>
+              <button type="button" data-action="passage-stop" title="Voltar à leitura por versículos">Sair</button>
+            </div>
+            <div class="bible-screen levita-stage-host">
+              <div class="bible-screen__frame">
+                <div id="bible-reference" class="bible-screen__band" data-i18n="biblia.reference">Referência</div>
+                <div class="bible-screen__content">
+                  <p id="bible-verse-text" class="monitor-text">"No princípio criou Deus o céu e a terra."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-px bg-slate-300 h-[90%] my-auto shrink-0"></div>
+
+        <aside class="w-80 flex flex-col p-6 shrink-0 bg-slate-100/50">
+          <div class="flex gap-2 mb-6">
+            <button data-action="toggle-bible-project" class="btn-action flex-1 h-16 bg-brand-crimson text-white rounded-xl font-black text-xs flex flex-col items-center justify-center gap-1 tracking-widest transition-all">
+              <i class="ph-bold ph-broadcast text-2xl"></i> <span data-i18n="common.project">PROJETAR</span>
+            </button>
+            <button data-action="toggle-freeze" class="btn-action w-16 h-16 bg-slate-800 text-sky-400 rounded-xl flex items-center justify-center border-b-4 border-slate-900" data-i18n-aria-label="common.freeze" aria-label="Congelar">
+              <i class="ph-bold ph-snowflake text-2xl"></i>
+            </button>
+          </div>
+          <div class="bible-accessibility-controls hidden mb-4" aria-hidden="true">
+            <button type="button" data-action="toggle-bible-gif-pause" class="btn-bible-accessibility" data-i18n-aria-label="biblia.pauseSignMedia" data-i18n-title="biblia.pauseSignMedia" aria-label="Pausar mídia de acessibilidade" title="Pausar mídia de acessibilidade">
+              <i class="ph-bold ph-pause text-xl"></i>
+            </button>
+            <button type="button" data-action="restart-bible-gif" class="btn-bible-accessibility" data-i18n-aria-label="biblia.restartSignMedia" data-i18n-title="biblia.restartSignMedia" aria-label="Reiniciar mídia de acessibilidade" title="Reiniciar mídia de acessibilidade">
+              <i class="ph-bold ph-arrow-clockwise text-xl"></i>
+            </button>
+          </div>
+
+          <div class="flex-1 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col shadow-sm min-h-0">
+            <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100"><span class="text-sm font-black text-slate-500 uppercase" data-i18n="biblia.navigation">Navegação</span></div>
+            <div id="verses-list" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>

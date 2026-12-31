@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levita - Importar louvores</title>
+  <link rel="stylesheet" href="./tailwind.min.css?v=20261216-celular" />
+  <link rel="stylesheet" href="styles.css?v=20261216-celular" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--levita-ui-font-family, "Inter", sans-serif);
+    }
+  </style>
+</head>
+<body class="import-shell">
+  <div class="h-full w-full flex flex-col">
+    <header class="import-header">
+      <div class="import-header__brand">
+        <div class="import-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h9l5 5v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path>
+            <path d="M9 13h6"></path>
+            <path d="M12 10v6"></path>
+          </svg>
+        </div>
+        <div class="import-title">
+          <h2 class="text-lg font-black text-slate-800" data-i18n="import.title">Importar louvores</h2>
+          <p class="text-sm text-slate-500" data-i18n="import.subtitle">Selecione arquivos (.pptx, .odp, .pdf, .musicxml, .mxl, .abc) em qualquer idioma e escolha como importar.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" id="import-close" class="btn-action h-11 px-6 rounded-full bg-slate-100 text-slate-700 text-xs font-black uppercase tracking-widest" data-i18n="common.close">Fechar</button>
+      </div>
+    </header>
+
+    <main class="flex-1 min-h-0 p-6 overflow-y-auto">
+      <div class="max-w-5xl mx-auto flex flex-col gap-6">
+        <div id="import-notice" class="import-alert import-alert--info hidden"></div>
+        <section class="import-card">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <div class="import-file-pill" data-i18n="import.filesLabel">Arquivos</div>
+              <p class="text-sm text-slate-600 mt-2" data-i18n="import.filesHint">Importe uma ou mais coletâneas (Português, Espanhol, Russo etc.).</p>
+            </div>
+            <button type="button" id="import-select-files" class="btn-action h-11 px-6 rounded-full bg-slate-900 text-white text-xs font-black uppercase tracking-widest" data-i18n="import.selectFiles">Selecionar arquivos</button>
+          </div>
+
+          <div id="import-file-list" class="import-file-list mt-4">
+            <span class="text-sm text-slate-500" data-i18n="import.noFiles">Nenhum arquivo selecionado.</span>
+          </div>
+        </section>
+
+        <section class="import-card">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <div class="import-file-pill" data-i18n="import.modeLabel">Modo</div>
+              <p class="text-sm text-slate-600 mt-2" data-i18n="import.modeHint">Escolha a forma como o arquivo será interpretado.</p>
+            </div>
+          </div>
+          <div class="import-mode-grid">
+            <button type="button" class="import-mode-card" data-mode="coletanea">
+              <div class="import-mode-card__icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 4h18"></path>
+                  <path d="M3 10h18"></path>
+                  <path d="M3 16h18"></path>
+                </svg>
+              </div>
+              <span class="import-mode-card__label" data-i18n="import.modeCollection">Coletânea</span>
+              <span class="import-mode-card__desc" data-i18n="import.modeCollectionDesc">Separa os louvores automaticamente.</span>
+            </button>
+            <button type="button" class="import-mode-card" data-mode="arquivo">
+              <div class="import-mode-card__icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3h7l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                  <path d="M9 13h6"></path>
+                </svg>
+              </div>
+              <span class="import-mode-card__label" data-i18n="import.modeFile">Arquivo</span>
+              <span class="import-mode-card__desc" data-i18n="import.modeFileDesc">Importa o arquivo como um louvor único.</span>
+            </button>
+            <button type="button" class="import-mode-card" data-mode="partitura">
+              <div class="import-mode-card__icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </div>
+              <span class="import-mode-card__label" data-i18n="import.modeSheet">Partitura</span>
+              <span class="import-mode-card__desc" data-i18n="import.modeSheetDesc">Extrai a letra da partitura e gera slides.</span>
+            </button>
+          </div>
+          <p id="import-mode-description" class="text-xs text-slate-500 mt-3"></p>
+        </section>
+
+        <section class="import-card flex flex-col gap-4">
+          <label class="flex items-center gap-2.5 text-sm font-semibold text-slate-600 cursor-pointer select-none">
+            <input type="checkbox" id="import-overwrite" class="pill-checkbox" checked />
+            <span data-i18n="import.replaceExisting">Substituir louvores existentes ao reimportar (recomendado para atualizar slides)</span>
+          </label>
+          <button type="button" id="import-start" class="btn-action h-12 w-full rounded-full bg-brand-crimson text-white text-xs font-black uppercase tracking-widest" data-i18n="import.startImport">Começar importação</button>
+          <div id="import-progress" class="hidden">
+            <div class="flex items-center justify-between text-sm font-black uppercase tracking-widest text-slate-400">
+              <span data-i18n="import.progress">Progresso</span>
+              <span id="import-progress-label">0%</span>
+            </div>
+            <div class="mt-2 h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div id="import-progress-bar" class="h-full bg-brand-crimson" style="width: 0%;"></div>
+            </div>
+            <p id="import-status" class="mt-2 text-xs text-slate-500"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="import-modal" class="hidden fixed inset-0 bg-slate-900/50 flex items-center justify-center p-6">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+      <h3 class="text-lg font-black text-slate-800" data-i18n="import.doneTitle">Importação concluída</h3>
+      <p id="import-modal-message" class="text-sm text-slate-600 mt-3"></p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button type="button" id="import-modal-cancel" class="btn-action h-10 px-4 rounded-lg bg-slate-100 text-slate-700 text-xs font-black uppercase tracking-widest" data-i18n="import.continueImporting">Continuar importando</button>
+        <button type="button" id="import-modal-close" class="btn-action h-10 px-4 rounded-lg bg-brand-crimson text-white text-xs font-black uppercase tracking-widest" data-i18n="import.closeWindow">Fechar janela</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Motor do Levita (substitui o backend Python; precisa vir antes da interface) -->
+  <script src="motor/base.js"></script>
+  <script src="motor/fs.js"></script>
+  <script src="motor/fuzz.js"></script>
+  <script src="motor/zip.js"></script>
+  <script src="js/repetitions.js"></script>
+  <script src="js/projection_renderer.js"></script>
+  <script src="motor/song_storage.js"></script>
+  <script src="motor/compact_lyrics.js"></script>
+  <script src="motor/louvor_search.js"></script>
+  <script src="motor/sinais.js"></script>
+  <script src="motor/janelas.js"></script>
+  <script src="motor/api.js"></script>
+  <script src="motor/tauri.js"></script>
+  <script src="motor/ponte.js"></script>
+  <script src="js/shared_utils.js?v=20261216-celular"></script>
+  <script src="js/i18n.js?v=20261216-celular"></script>
+  <script src="js/system_parameters.js?v=20261216-celular"></script>
+  <script src="js/ui_scale.js?v=20261216-celular"></script>
+  <script src="js/import_louvores.js?v=20261216-celular"></script>
+  <script>if (window.LevitaI18n) window.LevitaI18n.init().catch(() => {});</script>
+</body>
+</html>

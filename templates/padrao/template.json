@@ -1,0 +1,18 @@
+{
+  "id": "padrao",
+  "name": "Padrao",
+  "description": "Azul com vermelho",
+  "preview": "LEVITICO 4:2",
+  "order": 1,
+  "css": "theme.css",
+  "previewColors": {
+    "bgStart": "#1e3a5f",
+    "bgMid": "#10253f",
+    "bgEnd": "#0b1f34",
+    "border": "#0f172a",
+    "bandStart": "#7f0d0d",
+    "bandEnd": "#a31212",
+    "bandText": "#f8fafc",
+    "text": "#f8fafc"
+  }
+}

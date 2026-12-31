@@ -1,0 +1,11 @@
+{
+  "id": "bzs",
+  "name": "Libras (Brasil)",
+  "nativeName": "Língua Brasileira de Sinais",
+  "iso": "bzs",
+  "spokenLanguages": [
+    "pt",
+    "pt-BR"
+  ],
+  "description": "Pacote experimental de poses em Libras. Nos louvores, usa as sequências cadastradas ou o vocabulário disponível ao lado da letra. As poses ainda precisam de revisão linguística."
+}

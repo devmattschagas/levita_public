@@ -1,0 +1,383 @@
+<div class="h-full w-full overflow-y-auto p-6 sm:p-10 settings-page">
+  <div class="max-w-5xl mx-auto flex flex-col gap-6">
+
+    <!-- Cabeçalho e Abas de Configurações (3 abas calmas e ordenadas por uso) -->
+    <div class="settings-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-200">
+      <div>
+        <span class="settings-eyebrow block mb-0.5" data-i18n="config.eyebrow">Configurações do Levita</span>
+        <h2 class="settings-title" data-i18n="nav.configuracoes">Ajustes</h2>
+      </div>
+      <div class="settings-tabs" role="tablist" aria-label="Categorias de ajustes">
+        <button type="button" class="settings-tab is-active" data-settings-tab="projection" role="tab" aria-selected="true">
+          <i class="ph-bold ph-projector-screen-chart text-lg"></i>
+          <span data-i18n="config.tabProjection">Projeção e Louvores</span>
+        </button>
+        <button type="button" class="settings-tab" data-settings-tab="accessibility" role="tab" aria-selected="false">
+          <i class="ph-bold ph-hand-waving text-lg"></i>
+          <span data-i18n="config.tabAccessibility">Língua de Sinais</span>
+        </button>
+        <button type="button" class="settings-tab" data-settings-tab="import" role="tab" aria-selected="false">
+          <i class="ph-bold ph-sliders-horizontal text-lg"></i>
+          <span data-i18n="config.tabImport">Sistema e Idioma</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         ABA 1: PROJEÇÃO E LOUVORES (Padrão — o que mais se usa no culto)
+         =================================================================== -->
+    <div class="settings-panel flex flex-col gap-6" data-settings-panel="projection">
+      <!-- 1. Tema visual da projeção -->
+      <section class="settings-card">
+        <div class="mb-4">
+          <h3 class="settings-section-title" data-i18n="config.themeTitle">Tema visual da projeção</h3>
+          <p class="settings-section-desc" data-i18n="config.themeDesc">Escolha a aparência da tela para o culto, vigília ou evento especial.</p>
+        </div>
+        <div id="theme-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- 2. Como mostrar os louvores (3 cartões claros clicáveis) -->
+      <section class="settings-card">
+        <div class="mb-4">
+          <h3 class="settings-section-title" data-i18n="config.louvorStyleTitle">Como mostrar os louvores</h3>
+          <p class="settings-section-desc" data-i18n="config.louvorStyleDesc">Escolha o jeito mais confortável de exibir a letra na tela da igreja.</p>
+        </div>
+        <div class="louvor-mode-grid" role="group" aria-label="Como mostrar os louvores">
+          <button type="button" class="louvor-mode-card" data-louvor-mode="slide" aria-pressed="false">
+            <span class="louvor-mode-card__head">
+              <span class="louvor-mode-card__icon"><i class="ph-bold ph-slideshow"></i></span>
+              <span class="louvor-mode-card__title" data-i18n="config.louvorModeSlideTitle">Slide Original</span>
+              <span class="louvor-mode-card__check" aria-hidden="true"><i class="ph-bold ph-check"></i></span>
+            </span>
+            <span class="louvor-mode-card__desc" data-i18n="config.louvorModeSlideDesc">Mostra o slide exatamente como foi criado</span>
+          </button>
+
+          <button type="button" class="louvor-mode-card" data-louvor-mode="levita" aria-pressed="false">
+            <span class="louvor-mode-card__head">
+              <span class="louvor-mode-card__icon"><i class="ph-bold ph-text-aa"></i></span>
+              <span class="louvor-mode-card__title" data-i18n="config.louvorModeLevitaTitle">Padrão Levita</span>
+              <span class="louvor-mode-card__check" aria-hidden="true"><i class="ph-bold ph-check"></i></span>
+            </span>
+            <span class="louvor-mode-card__desc" data-i18n="config.louvorModeLevitaDesc">Visual limpo com fundo do tema e letra legível</span>
+          </button>
+
+          <button type="button" class="louvor-mode-card" data-louvor-mode="levita+" aria-pressed="false">
+            <span class="louvor-mode-card__head">
+              <span class="louvor-mode-card__icon"><i class="ph-bold ph-sparkle"></i></span>
+              <span class="louvor-mode-card__title" data-i18n="config.louvorModeLevitaPlusTitle">Levita+</span>
+              <span class="louvor-mode-card__check" aria-hidden="true"><i class="ph-bold ph-check"></i></span>
+            </span>
+            <span class="louvor-mode-card__desc" data-i18n="config.louvorModeLevitaPlusDesc">Frase por frase em estilo karaokê com vídeo</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Onde projetar (Telas) -->
+      <section class="settings-card">
+        <div class="mb-4">
+          <h3 class="settings-section-title" data-i18n="config.displaysTitle">Onde projetar (Telas)</h3>
+          <p class="settings-section-desc" data-i18n="config.displaysDesc">Marque a tela ou projetor onde a igreja vai assistir.</p>
+        </div>
+        <div id="display-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- 4. Louvores (Importar e Editar) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section class="settings-card flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="settings-section-title" data-i18n="config.importLouvoresTitle">Importar louvores</h3>
+            <p class="settings-section-desc" data-i18n="config.importLouvoresDesc">Adicione hinários ou arquivos de slides do computador (.pptx, .odp, .pdf, .musicxml, .mxl, .abc).</p>
+          </div>
+          <div>
+            <button type="button" id="import-louvores" class="btn-action settings-btn-primary" data-i18n="config.importButton">
+              Importar louvores
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-card flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="settings-section-title" data-i18n="config.editorTitle">Editar louvores</h3>
+            <p class="settings-section-desc" data-i18n="config.editorDesc">Crie novos louvores ou ajuste letras, cores e slides existentes.</p>
+          </div>
+          <div>
+            <button type="button" id="open-louvor-editor" class="btn-action settings-btn-secondary" data-i18n="config.openEditorButton">
+              Abrir editor de louvores
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         ABA 2: LÍNGUA DE SINAIS (Revelação progressiva calma)
+         =================================================================== -->
+    <div class="settings-panel hidden flex flex-col gap-6" data-settings-panel="accessibility">
+      <section class="settings-card">
+        <!-- 1. Interruptor Principal -->
+        <div class="flex items-center justify-between gap-4 flex-wrap pb-4 border-b border-slate-200">
+          <div class="flex-1 min-w-[14rem]">
+            <div class="flex items-center gap-2.5">
+              <i class="ph-bold ph-hand-waving text-xl text-brand-crimson"></i>
+              <h3 class="settings-section-title" data-i18n="config.accessibilityTitle">Língua de Sinais na projeção</h3>
+            </div>
+            <p class="settings-section-desc" data-i18n="config.accessibilityDesc">Mostre sinais para irmãos surdos usando pacotes offline, vídeos gravados ou câmera do intérprete.</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <label class="toggle-switch">
+              <input id="accessibility-enable-toggle" type="checkbox" />
+              <span class="toggle-track"></span>
+              <span class="toggle-thumb"></span>
+            </label>
+            <span id="accessibility-enable-label" class="settings-toggle-status" data-i18n="common.disabled">Desativado</span>
+          </div>
+        </div>
+
+        <!-- Nota gentil quando desligado -->
+        <p id="accessibility-off-note" class="settings-off-note mt-4" data-i18n="config.accessibilityOffNote">
+          A Língua de Sinais está desligada no momento. Ligue a chave acima quando quiser exibir o quadro de sinais durante o culto.
+        </p>
+
+        <!-- Pacote offline e editor de sinais (sempre acessível para preparar sinais mesmo antes do culto) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 items-end">
+          <label class="settings-field">
+            <span class="settings-field__label" data-i18n="config.signPackLabel">Língua de sinais (pacote offline)</span>
+            <select id="accessibility-sign-pack" class="select-clean w-full">
+              <option value="bzs">Libras (Brasil)</option>
+            </select>
+            <span id="accessibility-pack-info" class="settings-field__hint" data-i18n="config.signPackInfoEmpty">
+              Pacote offline pronto para funcionar sem internet.
+            </span>
+          </label>
+          <div class="flex flex-col items-start gap-1.5">
+            <button type="button" id="open-sign-editor" class="btn-action settings-btn-secondary">
+              <i class="ph-bold ph-hand-waving" aria-hidden="true"></i>
+              <span data-i18n="signEditor.title">Editor de sinais offline</span>
+            </button>
+            <span id="sign-editor-pack-hint" class="settings-field__hint"></span>
+          </div>
+        </div>
+
+        <!-- 2. Detalhes visíveis apenas quando ativado -->
+        <div id="accessibility-details-wrap" class="hidden flex flex-col gap-6 mt-5">
+          <!-- Idioma e fonte dos sinais -->
+          <div class="settings-subsection">
+            <h4 class="settings-subsection-title" data-i18n="config.accessibilityLangSourceTitle">Idioma e origem dos sinais</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+              <label class="settings-field">
+                <span class="settings-field__label" data-i18n="config.accessibilityModeLabel">De onde vêm os sinais</span>
+                <select id="accessibility-mode" class="select-clean w-full">
+                  <option value="hybrid" data-i18n="config.accessibilityModeHybrid">Automático (câmera, vídeo gravado ou pacote)</option>
+                  <option value="pack" data-i18n="config.accessibilityModePack">Pacote offline por sinais e glosas</option>
+                  <option value="track" data-i18n="config.accessibilityModeTrack">Vídeos ou GIFs gravados por louvor</option>
+                  <option value="camera" data-i18n="config.accessibilityModeCamera">Somente câmera ao vivo do intérprete</option>
+                </select>
+              </label>
+              <div class="flex items-end pb-1">
+                <label class="inline-flex items-center gap-3 cursor-pointer select-none">
+                  <input id="accessibility-gloss-caption" type="checkbox" class="pill-checkbox" checked />
+                  <span class="text-sm font-medium text-slate-700" data-i18n="config.glossCaptionLabel">
+                    Mostrar legenda simples da glosa abaixo dos sinais
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aparência na tela -->
+          <div class="settings-subsection">
+            <h4 class="settings-subsection-title" data-i18n="config.accessibilityAppearanceTitle">Aparência na tela</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
+              <label class="settings-field">
+                <span class="settings-field__label" data-i18n="config.accessibilityPositionLabel">Canto da tela</span>
+                <select id="accessibility-position" class="select-clean w-full">
+                  <option value="bottom-right" data-i18n="config.posBottomRight">Inferior direito</option>
+                  <option value="bottom-left" data-i18n="config.posBottomLeft">Inferior esquerdo</option>
+                  <option value="top-right" data-i18n="config.posTopRight">Superior direito</option>
+                  <option value="top-left" data-i18n="config.posTopLeft">Superior esquerdo</option>
+                </select>
+              </label>
+
+              <label class="settings-field">
+                <span class="settings-field__label" data-i18n="config.accessibilitySizeLabel">Tamanho do quadro</span>
+                <select id="accessibility-size" class="select-clean w-full">
+                  <option value="small" data-i18n="config.sizeSmall">Pequeno</option>
+                  <option value="medium" data-i18n="config.sizeMedium">Médio</option>
+                  <option value="large" data-i18n="config.sizeLarge">Grande</option>
+                </select>
+              </label>
+
+              <label class="settings-field">
+                <span class="settings-field__label" data-i18n="config.accessibilityShapeLabel">Formato da borda</span>
+                <select id="accessibility-shape" class="select-clean w-full">
+                  <option value="rounded" data-i18n="config.shapeRounded">Retangular suave</option>
+                  <option value="circle" data-i18n="config.shapeCircle">Redondo</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câmera do intérprete (escondido suavemente no modo "pack" ou "track") -->
+          <div id="accessibility-camera-section" class="settings-camera-section">
+            <h4 class="settings-subsection-title mb-3" data-i18n="config.cameraSectionTitle">Câmera do intérprete</h4>
+            <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+              <label class="settings-field flex-1">
+                <span class="settings-field__label" data-i18n="config.cameraDeviceLabel">Escolher câmera</span>
+                <select id="accessibility-camera-select" class="select-clean w-full">
+                  <option value="" data-i18n="config.cameraDefault">Câmera padrão do computador</option>
+                </select>
+              </label>
+              <button type="button" id="accessibility-camera-refresh" class="btn-action settings-btn-secondary shrink-0" data-i18n="config.cameraRefresh">
+                Procurar câmeras
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 flex-wrap mt-4">
+              <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                <input id="accessibility-camera-mirror" type="checkbox" class="pill-checkbox" checked />
+                <span class="text-sm font-medium text-slate-700" data-i18n="config.cameraMirrorLabel">Espelhar imagem (como um espelho)</span>
+              </label>
+              <span id="accessibility-camera-status" class="text-xs font-medium text-slate-500"></span>
+            </div>
+
+            <div id="accessibility-camera-preview-wrap" class="hidden w-48 aspect-video bg-slate-900 rounded-xl overflow-hidden border border-slate-300 shadow-inner mt-4">
+              <video id="accessibility-camera-preview" autoplay muted playsinline class="w-full h-full object-cover"></video>
+            </div>
+          </div>
+
+          <!-- Opções avançadas recolhidas por padrão -->
+          <details class="settings-advanced">
+            <summary class="settings-advanced__summary">
+              <span data-i18n="config.accessibilityAdvancedSummary">Opções avançadas: ritmo e segunda tela</span>
+              <i class="ph-bold ph-caret-down settings-advanced__chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="settings-advanced__body grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label class="settings-field">
+                <span class="settings-field__label" data-i18n="config.bpmBaseLabel">Ritmo base (BPM)</span>
+                <input id="accessibility-bpm" type="number" min="30" max="240" step="1" class="settings-input" />
+              </label>
+              <label class="settings-field">
+                <span class="settings-field__label" data-i18n="config.maxRateLabel">Velocidade máxima dos vídeos</span>
+                <input id="accessibility-max-rate" type="number" min="1" max="4" step="0.1" class="settings-input" />
+              </label>
+              <label class="settings-field">
+                <span class="settings-field__label" data-i18n="config.signDisplayLabel">Segunda tela só para sinais (opcional)</span>
+                <select id="sign-display-select" class="select-clean w-full">
+                  <option value="" data-i18n="config.signDisplayNone">Nenhuma (mostrar no cantinho da projeção)</option>
+                </select>
+              </label>
+            </div>
+          </details>
+
+          <!-- Notas gentis -->
+          <div class="flex flex-col gap-1 pt-1">
+            <p id="accessibility-hint" class="settings-note" data-i18n="config.accessibilityHint">
+              Quando ligado, os sinais aparecem nos louvores, na Bíblia e nas apresentações personalizadas.
+            </p>
+            <p class="settings-note" data-i18n="config.accessibilityEditorNote">
+              Você também pode escolher vídeos ou ajustar a glosa de cada slide dentro do Editor de Louvores.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         ABA 3: SISTEMA E IDIOMA (Configure uma vez / uso raro)
+         =================================================================== -->
+    <div class="settings-panel hidden flex flex-col gap-6" data-settings-panel="import">
+      <!-- 1. Letra e animações da Bíblia -->
+      <section class="settings-card">
+        <div class="mb-4">
+          <h3 class="settings-section-title" data-i18n="config.systemParamsTitle">Letra dos louvores e animações da Bíblia</h3>
+          <p class="settings-section-desc" data-i18n="config.systemParamsDesc">Ajuste a fonte usada nos louvores e se a Bíblia abre com transição suave.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <label class="settings-field">
+            <span class="settings-field__label" data-i18n="config.baseFontLabel">Fonte padrão dos louvores</span>
+            <select id="system-louvor-font" class="select-clean w-full">
+              <option value="inter">Inter</option>
+            </select>
+          </label>
+
+          <div class="flex items-center justify-between gap-4 pt-1 md:pt-5">
+            <div class="flex-1 min-w-[11rem]">
+              <div class="text-sm font-semibold text-slate-700" data-i18n="config.bibleAnimationsLabel">Animações da Bíblia</div>
+              <p class="text-xs text-slate-500 mt-0.5" data-i18n="config.bibleAnimationsDesc">
+                Transição leve ao abrir livros e capítulos.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <label class="toggle-switch">
+                <input id="system-bible-animations" type="checkbox" checked />
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </label>
+              <span id="system-bible-animations-label" class="settings-toggle-status">Ativado</span>
+            </div>
+          </div>
+
+          <label class="settings-field">
+            <span class="settings-field__label" data-i18n="config.performanceModeLabel">Desempenho e leveza</span>
+            <select id="system-performance-mode" class="select-clean w-full">
+              <option value="full" data-i18n="config.perfFull">Completo (todos os efeitos visuais)</option>
+              <option value="auto" data-i18n="config.perfAuto">Automático (detecta o aparelho)</option>
+              <option value="lite" data-i18n="config.perfLite">Modo Leve (máxima fluidez em PCs antigos e celulares)</option>
+            </select>
+          </label>
+
+          <div class="settings-field">
+            <span class="settings-field__label" data-i18n="config.accentColorLabel">Cor principal da interface</span>
+            <div class="flex items-center gap-2.5">
+              <input id="system-accent-color" type="color" value="#990000" class="h-10 w-14 rounded-lg border border-slate-300 cursor-pointer bg-white p-1" aria-label="Cor principal da interface" />
+              <button type="button" id="system-accent-reset" class="btn-action settings-btn-quiet text-xs px-3 py-2" data-i18n="config.accentReset">
+                Cor padrão
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="system-parameters-status" class="settings-status" aria-live="polite"></div>
+      </section>
+
+      <!-- 2. Importar Bíblia -->
+      <section class="settings-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex-1">
+          <h3 class="settings-section-title" data-i18n="config.importBibleTitle">Importar Bíblia</h3>
+          <p class="settings-section-desc" data-i18n="config.importBibleDesc">Adicione novas traduções da Bíblia em arquivo JSON ou ZIP.</p>
+          <div id="import-bible-status" class="text-xs font-medium text-slate-500 mt-2 hidden" aria-live="polite"></div>
+        </div>
+        <div class="shrink-0">
+          <button type="button" id="import-bible-btn" class="btn-action settings-btn-secondary" data-i18n="config.importBibleButton">
+            Importar Bíblia
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Idioma do programa -->
+      <section class="settings-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex-1">
+          <h3 class="settings-section-title" data-i18n="config.languageTitle">Idioma do programa</h3>
+          <p class="settings-section-desc" data-i18n="config.languageDesc">Escolha em qual idioma os menus e botões do Levita serão exibidos.</p>
+        </div>
+        <div class="w-full sm:w-64 shrink-0">
+          <select id="ui-locale-select" class="select-clean w-full" aria-label="Idioma"></select>
+        </div>
+      </section>
+
+      <!-- 4. Recarregar interface (discreto no final) -->
+      <section class="settings-card settings-card--subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex-1">
+          <h3 class="settings-section-title text-base" data-i18n="config.refreshUiTitle">Recarregar a tela do programa</h3>
+          <p class="settings-section-desc" data-i18n="config.refreshUiDesc">Use apenas se algum tema ou lista parecer desatualizado após importar arquivos.</p>
+        </div>
+        <div class="shrink-0">
+          <button type="button" id="refresh-ui-button" class="btn-action settings-btn-quiet inline-flex items-center gap-2">
+            <i class="ph-bold ph-arrows-clockwise text-lg"></i>
+            <span data-i18n="config.updateUiButton">Recarregar interface</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+  </div>
+</div>

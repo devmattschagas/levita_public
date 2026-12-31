@@ -1,0 +1,18 @@
+# Gerados
+node_modules/
+build/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/icons/
+
+# Arquivos locais privados
+local-adapters/
+
+# Dados locais de desenvolvimento
+config/
+louvores/.louvor_search_index.json
+**/.staging_*
+*.tmp
+__pycache__/
+Thumbs.db
+desktop.ini

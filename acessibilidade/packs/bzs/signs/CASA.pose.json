@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "token": "CASA",
+  "durationMs": 920,
+  "expression": "peace",
+  "frames": [
+    {
+      "t": 0.0,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.3,
+        0.46
+      ],
+      "rElbow": [
+        0.7,
+        0.46
+      ],
+      "lWrist": [
+        0.41,
+        0.38
+      ],
+      "rWrist": [
+        0.59,
+        0.38
+      ],
+      "lHandShape": "flat",
+      "rHandShape": "flat",
+      "lHandAngle": 38,
+      "rHandAngle": -38
+    },
+    {
+      "t": 0.45,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.32,
+        0.45
+      ],
+      "rElbow": [
+        0.68,
+        0.45
+      ],
+      "lWrist": [
+        0.48,
+        0.29
+      ],
+      "rWrist": [
+        0.52,
+        0.29
+      ],
+      "lHandShape": "flat",
+      "rHandShape": "flat",
+      "lHandAngle": 42,
+      "rHandAngle": -42
+    },
+    {
+      "t": 0.8,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.32,
+        0.47
+      ],
+      "rElbow": [
+        0.68,
+        0.47
+      ],
+      "lWrist": [
+        0.45,
+        0.41
+      ],
+      "rWrist": [
+        0.55,
+        0.41
+      ],
+      "lHandShape": "flat",
+      "rHandShape": "flat",
+      "lHandAngle": 0,
+      "rHandAngle": 0
+    },
+    {
+      "t": 1.0,
+      "head": [
+        0.5,
+        0.19
+      ],
+      "neck": [
+        0.5,
+        0.31
+      ],
+      "lShoulder": [
+        0.36,
+        0.36
+      ],
+      "rShoulder": [
+        0.64,
+        0.36
+      ],
+      "lElbow": [
+        0.32,
+        0.49
+      ],
+      "rElbow": [
+        0.68,
+        0.49
+      ],
+      "lWrist": [
+        0.45,
+        0.45
+      ],
+      "rWrist": [
+        0.55,
+        0.45
+      ],
+      "lHandShape": "flat",
+      "rHandShape": "flat"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+.projecting #live-badge {
+  opacity: 1 !important;
+}
+
+.projecting #btn-project {
+  background-color: #16a34a;
+  box-shadow: 0 0 18px rgba(22, 163, 74, 0.42);
+}
+
+#louvor-search {
+  color: #0f172a;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+#louvor-search:focus {
+  border-color: #990000;
+  box-shadow: 0 0 0 3px rgba(153, 0, 0, 0.14);
+}
+
+#louvor-search-results button,
+#louvor-search-results [role="option"] {
+  min-height: 2.75rem;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+#louvor-edit-current-btn {
+  box-sizing: border-box;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0.625rem;
+}
+
+#louvor-edit-current-btn > i {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+#louvor-edit-current-btn,
+#louvor-quick-sign-toggle,
+#btn-project,
+[data-action="toggle-freeze"] {
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+
+#louvor-edit-current-btn:focus-visible,
+#louvor-quick-sign-toggle:focus-visible,
+#btn-project:focus-visible,
+[data-action="toggle-freeze"]:focus-visible,
+#queue-clear:focus-visible {
+  outline: 2px solid #990000;
+  outline-offset: 2px;
+}
+
+.queue-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0.5rem;
+  border-radius: 0.625rem;
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.queue-clear-btn:hover:not(:disabled) {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+#louvor-edit-current-btn:disabled,
+#queue-clear:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#louvor-edit-current-btn:disabled:hover {
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+#louvor-edit-current-btn:disabled:hover .louvor-icon-tooltip {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#next-preview {
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  color: #f8fafc;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Tooltip do botão de edição rápida de slide */
+.louvor-icon-tooltip {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.5rem;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 0.375rem;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+  z-index: 50;
+}
+
+#louvor-edit-current-btn:hover .louvor-icon-tooltip,
+#louvor-edit-current-btn:focus-visible .louvor-icon-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0.125rem);
+}
+
+/* Indicador FIM no próximo preview */
+.next-preview-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  background-color: #990000;
+  color: #ffffff;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0.875rem rgba(153, 0, 0, 0.45);
+}
+
+/* Strip & Thumbnails de slides no monitor do operador (unidades relativas rem) */
+.louvor-slide-strip {
+  width: 100%;
+  height: 5.25rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.375rem 0.5rem;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.louvor-slide-list {
+  display: flex;
+  gap: 0.5rem;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  align-items: stretch;
+}
+
+.louvor-slide-list::-webkit-scrollbar {
+  height: 0.25rem;
+}
+
+.louvor-slide-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.louvor-slide-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 0.25rem;
+}
+
+.louvor-slide-thumb {
+  flex: 0 0 7.375rem;
+  max-width: 7.375rem;
+  height: 100%;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.3125rem 0.4375rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  user-select: none;
+  content-visibility: auto;
+  contain-intrinsic-size: 7.375rem 4.375rem;
+}
+
+.louvor-slide-thumb:hover {
+  border-color: #cbd5e1;
+  background-color: #f1f5f9;
+}
+
+.louvor-slide-thumb:focus-visible {
+  outline: 2px solid #990000;
+  outline-offset: 1px;
+}
+
+.louvor-slide-thumb--active {
+  border-color: #990000 !important;
+  background-color: #fef2f2 !important;
+  box-shadow: 0 0 0 1px #990000, 0 0.125rem 0.375rem rgba(153, 0, 0, 0.15);
+}
+
+.louvor-slide-thumb__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.25rem;
+  line-height: 1;
+}
+
+.louvor-slide-thumb__num {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 0.05em;
+}
+
+.louvor-slide-thumb--active .louvor-slide-thumb__num {
+  color: #990000;
+}
+
+.louvor-slide-thumb__end {
+  font-size: 0.6rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: #990000;
+  padding: 0.0625rem 0.25rem;
+  border-radius: 0.1875rem;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.louvor-slide-thumb__text {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.25;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.louvor-slide-thumb--active .louvor-slide-thumb__text {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Queue item remove button hover feedback */
+#louvor-queue .queue-sort-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3.25rem;
+}
+
+#louvor-queue [data-action="remove-queue"]:hover,
+#louvor-queue [data-action="remove-queue"]:focus-visible {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Hide redundant per-page freeze banner (global shell banner handles freeze state) */
+#louvor-preview-frame .freeze-banner,
+.freeze-banner {
+  display: none !important;
+  font-size: 0.875rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+}

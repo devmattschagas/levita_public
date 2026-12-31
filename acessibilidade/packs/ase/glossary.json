@@ -1,0 +1,104 @@
+{
+  "phrases": {
+    "holy spirit": [
+      "HOLY_SPIRIT"
+    ],
+    "blood of jesus": [
+      "BLOOD",
+      "JESUS"
+    ],
+    "lamb of god": [
+      "LAMB",
+      "GOD"
+    ],
+    "lord jesus": [
+      "LORD",
+      "JESUS"
+    ],
+    "king of kings": [
+      "KING",
+      "GOD"
+    ],
+    "glory to god": [
+      "GLORY",
+      "GOD"
+    ],
+    "eternal life": [
+      "LIFE",
+      "HEAVEN"
+    ],
+    "praise the lord": [
+      "PRAISE",
+      "LORD"
+    ],
+    "in jesus name": [
+      "JESUS"
+    ]
+  },
+  "synonyms": {
+    "father": "GOD",
+    "almighty": "GOD",
+    "christ": "JESUS",
+    "savior": "JESUS",
+    "messiah": "JESUS",
+    "sing": "PRAISE",
+    "praising": "PRAISE",
+    "adore": "WORSHIP",
+    "worshipping": "WORSHIP",
+    "cry": "CRY_OUT",
+    "praying": "PRAY",
+    "prayer": "PRAY",
+    "mercy": "GRACE",
+    "blessing": "GRACE",
+    "forgive": "FORGIVE",
+    "forgiven": "FORGIVE",
+    "save": "SALVATION",
+    "saved": "SALVATION",
+    "soul": "HEART",
+    "temple": "CHURCH",
+    "believe": "FAITH",
+    "trust": "FAITH",
+    "hosanna": "HALLELUJAH",
+    "reign": "KING"
+  },
+  "stopwords": [
+    "a",
+    "an",
+    "the",
+    "and",
+    "or",
+    "of",
+    "to",
+    "in",
+    "on",
+    "at",
+    "for",
+    "from",
+    "with",
+    "by",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "i",
+    "you",
+    "we",
+    "they",
+    "he",
+    "she",
+    "it",
+    "my",
+    "your",
+    "our",
+    "his",
+    "her",
+    "their",
+    "this",
+    "that",
+    "these",
+    "those",
+    "oh",
+    "o"
+  ]
+}

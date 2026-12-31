@@ -1,0 +1,10 @@
+{
+  "id": "personalizado",
+  "name": "Personalizado",
+  "icon": "ph-layout",
+  "position": "top",
+  "order": 3,
+  "html": "index.html",
+  "script": "page.js",
+  "style": "page.css"
+}

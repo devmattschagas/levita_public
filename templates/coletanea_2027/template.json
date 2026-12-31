@@ -1,0 +1,379 @@
+{
+  "id": "coletanea_2027",
+  "name": "ICM 2027 Oficial",
+  "description": "Tema oficial da projeção 2027",
+  "preview": "",
+  "order": 1,
+  "css": "theme.css",
+  "previewColors": {
+    "bgStart": "#2a4e5a",
+    "bgMid": "#24434e",
+    "bgEnd": "#1b333c",
+    "border": "#15262d",
+    "bandStart": "#4a5e63",
+    "bandEnd": "#5d7176",
+    "bandText": "#dccc67",
+    "text": "#ffffff"
+  },
+  "louvorSlides": [
+    {
+      "name": "",
+      "background": null,
+      "transition": null,
+      "timing": null,
+      "objects": [
+        {
+          "id": "id_sdpacmno",
+          "name": "Imagem",
+          "type": "image",
+          "image": "images/header_2027.webp",
+          "crop": {
+            "l": 0,
+            "t": 0,
+            "r": 0,
+            "b": 0
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "cx": 1280,
+            "cy": 720,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "animation": "none",
+          "meta": null,
+          "z": 0
+        },
+        {
+          "id": "id_4na519ac",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 205,
+            "y": 14,
+            "cx": 1075,
+            "cy": 72,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "LOUVOR",
+            "paragraphs": [
+              {
+                "text": "LOUVOR",
+                "align": "ctr",
+                "runs": [
+                  {
+                    "text": "LOUVOR",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Bebas Neue",
+                      "bold": false,
+                      "italic": true,
+                      "color": {
+                        "type": "solid",
+                        "color": "#dccc67",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "bandText",
+            "textRole": "title",
+            "uppercase": true
+          },
+          "animation": "none",
+          "z": 2
+        },
+        {
+          "id": "id_op6ysb1v",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 128,
+            "y": 147,
+            "cx": 1042,
+            "cy": 529,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "Título / Capa",
+            "paragraphs": [
+              {
+                "text": "Título / Capa",
+                "align": "l",
+                "runs": [
+                  {
+                    "text": "Título / Capa",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Futura Hv BT",
+                      "bold": false,
+                      "italic": false,
+                      "color": {
+                        "type": "solid",
+                        "color": "#f8fafc",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "text",
+            "textRole": "lyrics",
+            "uppercase": true
+          },
+          "animation": "none",
+          "z": 2
+        }
+      ],
+      "plainText": "LOUVOR\nTítulo / Capa",
+      "themeRole": "louvor-title"
+    },
+    {
+      "name": "",
+      "background": null,
+      "transition": null,
+      "timing": null,
+      "objects": [
+        {
+          "id": "id_xmkhaqhs",
+          "name": "Imagem",
+          "type": "image",
+          "image": "images/e40870d26b685fee.jpg",
+          "crop": {
+            "l": 0,
+            "t": 0,
+            "r": 0,
+            "b": 0
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "cx": 1280,
+            "cy": 720,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "animation": "none",
+          "meta": null,
+          "z": 0
+        },
+        {
+          "id": "id_jm9s83g7",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 128,
+            "y": 144,
+            "cx": 1024,
+            "cy": 432,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "Digite a letra do louvor aqui.",
+            "paragraphs": [
+              {
+                "text": "Digite a letra do louvor aqui.",
+                "align": "l",
+                "runs": [
+                  {
+                    "text": "Digite a letra do louvor aqui.",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Futura Hv BT",
+                      "bold": false,
+                      "italic": false,
+                      "color": {
+                        "type": "solid",
+                        "color": "#f8fafc",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "text",
+            "textRole": "lyrics",
+            "uppercase": true
+          },
+          "animation": "none",
+          "z": 2
+        }
+      ],
+      "plainText": "Digite a letra do louvor aqui.",
+      "themeRole": "louvor-lyrics"
+    },
+    {
+      "name": "",
+      "background": null,
+      "transition": null,
+      "timing": null,
+      "objects": [
+        {
+          "id": "id_0xazeway",
+          "name": "Imagem",
+          "type": "image",
+          "image": "images/e40870d26b685fee.jpg",
+          "crop": {
+            "l": 0,
+            "t": 0,
+            "r": 0,
+            "b": 0
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "cx": 1280,
+            "cy": 720,
+            "rot": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "animation": "none",
+          "meta": null,
+          "z": 0
+        },
+        {
+          "id": "id_rmkjczfo",
+          "name": "Texto",
+          "type": "text",
+          "bounds": {
+            "x": 128,
+            "y": 144,
+            "cx": 1024,
+            "cy": 432,
+            "rot": 0
+          },
+          "fill": null,
+          "line": null,
+          "shape": {
+            "type": "prst",
+            "name": "rect"
+          },
+          "textBox": {
+            "lIns": 0,
+            "tIns": 0,
+            "rIns": 0,
+            "bIns": 0,
+            "anchor": "ctr",
+            "wrap": "square",
+            "autoFit": "shape"
+          },
+          "text": {
+            "text": "Encerramento / verso final.",
+            "paragraphs": [
+              {
+                "text": "Encerramento / verso final.",
+                "align": "l",
+                "runs": [
+                  {
+                    "text": "Encerramento / verso final.",
+                    "style": {
+                      "sizePt": 33,
+                      "font": "Futura Hv BT",
+                      "bold": false,
+                      "italic": false,
+                      "color": {
+                        "type": "solid",
+                        "color": "#f8fafc",
+                        "alpha": 1,
+                        "scheme": null
+                      }
+                    }
+                  }
+                ],
+                "style": {},
+                "lineSpacing": null,
+                "spaceBefore": null,
+                "spaceAfter": null
+              }
+            ]
+          },
+          "meta": {
+            "themeRole": "text",
+            "textRole": "final",
+            "uppercase": true
+          },
+          "animation": "none",
+          "z": 2
+        }
+      ],
+      "plainText": "Encerramento / verso final.",
+      "themeRole": "louvor-final"
+    }
+  ],
+  "louvorBgImage": "images/header_2027.webp"
+}
