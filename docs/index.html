@@ -4,559 +4,2482 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Levita — Sistema de Projeção para Igrejas (v1.0.0)</title>
-  <meta name="description" content="Sistema de projeção leve, intuitivo, portátil, acessível e gratuito para igrejas." />
+  <meta name="description" content="Sistema de projeção leve, intuitivo, portátil, acessível e gratuito para igrejas. Funciona offline no Windows, Linux e Android." />
+  <meta name="theme-color" content="#0b1f34" />
   <meta name="levita-origin" content="br.levita.app · Projeto Levita · PolyForm-NC-1.0.0+NoDonations" />
   <link rel="icon" type="image/png" href="assets/icone.png" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --line: #e2e8f0;
-      --crimson: #990000;
-      --crimson-dark: #7a0000;
-      --navy: #0f172a;
-      --ok-bg: #f0fdf4;
-      --ok-ink: #166534;
-      --ok-line: #bbf7d0;
-      --warn-bg: #fffbeb;
-      --warn-ink: #92400e;
-      --warn-line: #fde68a;
+      --bg: #f6f8fb;
+      --bg-alt: #edf2f8;
+      --surface: #ffffff;
+      --navy: #0b1f34;
+      --navy-2: #122f4d;
+      --blue: #1565c0;
+      --blue-hover: #0f4fa0;
+      --blue-soft: #e9f2fc;
+      --blue-line: #c7dcf5;
+      --ink: #132235;
+      --ink-soft: #364b63;
+      --muted: #5b6f86;
+      --line: #dce4ee;
+      --line-strong: #c5d1e0;
+      --projetar: #a61b1b;
+      --projetar-soft: #fdf0f0;
+      --projetar-line: #f3c8c8;
+      --ok: #166534;
+      --ok-soft: #eefbf3;
+      --ok-line: #bce8cc;
+      --amber: #92400e;
+      --amber-soft: #fff8eb;
+      --amber-line: #f5d89e;
+      --gold: #f6d365;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(11, 31, 52, 0.05);
+      --shadow: 0 10px 30px rgba(11, 31, 52, 0.07);
+      --shadow-lg: 0 22px 54px rgba(11, 31, 52, 0.14);
+      --container: 1160px;
+      --nav-h: 64px;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
     body {
       margin: 0;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--blue-hover);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.87em;
+      background: var(--bg-alt);
+      color: var(--navy);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
     .nav {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+      z-index: 40;
+      background: rgba(246, 248, 251, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(220, 228, 238, 0.9);
     }
+
     .nav-inner {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 10px 16px;
+      min-height: var(--nav-h);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px 14px;
+      justify-content: space-between;
+      gap: 12px;
     }
+
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      color: var(--ink);
+      gap: 10px;
       text-decoration: none;
-      margin-right: auto;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
-    .nav-brand img { width: 28px; height: 28px; border-radius: 7px; }
-    .nav a.link {
+
+    .nav-brand img {
+      width: 32px;
+      height: 32px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(11, 31, 52, 0.08);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 8px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--muted);
       text-decoration: none;
-      padding: 6px 8px;
-      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.08s ease;
     }
-    .nav a.link:hover { color: var(--crimson); background: #fef2f2; }
-    .wrap {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 24px 18px 64px;
+
+    .nav-cta:hover {
+      background: var(--blue);
+      color: #fff;
     }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .nav-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ================= HERO ================= */
     .hero {
-      text-align: center;
-      padding: 36px 20px 32px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      position: relative;
+      padding: 44px 0 40px;
+      background:
+        radial-gradient(900px 420px at 86% 18%, rgba(21, 101, 192, 0.09), transparent 62%),
+        radial-gradient(700px 360px at 8% 82%, rgba(11, 31, 52, 0.05), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-icon {
+      width: 64px;
+      height: 64px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 16px;
       border: 1px solid var(--line);
-      border-radius: 24px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(11, 31, 52, 0.1);
+      flex-shrink: 0;
     }
-    .hero img {
-      display: block;
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
-      box-shadow: 0 12px 24px rgba(153, 0, 0, 0.16);
-      margin: 0 auto 14px;
-    }
+
     .eyebrow {
-      display: block;
-      font-size: 12px;
+      display: inline-block;
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--crimson);
-      margin-bottom: 6px;
+      color: var(--blue);
+      margin-bottom: 4px;
     }
+
+    .hero-version {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-line);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-version::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
+
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2.1rem, 5vw, 3rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 4.4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--navy);
     }
-    .subtitle {
-      margin: 0 auto;
-      max-width: 640px;
-      font-size: 1.08rem;
-      color: var(--muted);
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: clamp(1.04rem, 1.5vw, 1.18rem);
+      color: var(--ink-soft);
+      max-width: 52ch;
     }
-    .badges {
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
+      gap: 12px;
+      margin-bottom: 22px;
     }
-    .badge {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    .badge--ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-line); }
-    section { margin-top: 38px; scroll-margin-top: 72px; }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.55rem;
-      letter-spacing: -0.01em;
-      border-left: 5px solid var(--crimson);
-      padding-left: 12px;
-    }
-    h3 { margin: 18px 0 8px; font-size: 1.15rem; }
-    p { margin: 0 0 12px; color: #334155; }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .shot-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-    figure {
-      margin: 0;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-    figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: #0f172a;
-    }
-    figcaption {
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 600;
-      text-align: center;
-      border-top: 1px solid var(--line);
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-    .card h3 { margin: 0; font-size: 1.18rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; flex: 1; }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 52px;
-      padding: 0 18px;
-      border-radius: 14px;
+      gap: 9px;
+      min-height: 50px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border: 1px solid transparent;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 1rem;
-      transition: transform 0.08s ease, background 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn--primary { background: var(--crimson); color: #fff; }
-    .btn--primary:hover { background: var(--crimson-dark); }
-    .btn--dark { background: var(--navy); color: #fff; }
-    .btn--dark:hover { background: #1e293b; }
-    .btn--ghost { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); }
-    .btn--ghost:hover { background: #e2e8f0; }
-    .steps { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
-    details {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 4px 18px;
-    }
-    summary {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      text-align: center;
       cursor: pointer;
-      padding: 14px 0;
-      font-weight: 800;
-      font-size: 1.05rem;
-      min-height: 48px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+    }
+
+    .btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(21, 101, 192, 0.24);
+    }
+
+    .btn--primary:hover {
+      background: var(--blue-hover);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(21, 101, 192, 0.3);
+    }
+
+    .btn--navy {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(11, 31, 52, 0.18);
+    }
+
+    .btn--navy:hover {
+      background: var(--navy-2);
+      color: #fff;
+    }
+
+    .btn--outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--line-strong);
+    }
+
+    .btn--outline:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-line);
+      color: var(--blue);
+    }
+
+    .btn--block {
+      width: 100%;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .trust-chip svg {
+      width: 14px;
+      height: 14px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    /* ================= DEVICE FRAMES & SCREENSHOTS ================= */
+    .hero-visual {
+      min-width: 0;
+    }
+
+    .shot-figure {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .shot-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      text-align: inherit;
+      font: inherit;
+      color: inherit;
+      cursor: zoom-in;
+      position: relative;
+      border-radius: 16px;
+      transition: transform 0.18s ease;
+    }
+
+    .shot-trigger:hover {
+      transform: translateY(-2px);
+    }
+
+    .win-frame {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .win-frame--soft {
+      box-shadow: var(--shadow);
+    }
+
+    .win-bar {
+      height: 32px;
+      padding: 0 12px;
+      background: var(--navy);
+      color: #c8d7e8;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
     }
-    details ol, details ul {
-      margin: 0 0 16px;
-      color: #334155;
-      font-size: 0.98rem;
-      padding-left: 22px;
+
+    .win-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
     }
-    details li { margin-bottom: 8px; }
-    .callout {
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-line);
-      color: var(--warn-ink);
-      font-size: 0.96rem;
-      margin-top: 14px;
+
+    .win-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      display: block;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.94rem;
-    }
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-    }
-    th { background: #f8fafc; color: var(--ink); font-weight: 800; }
-    code {
-      background: #e2e8f0;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.9em;
-    }
-    .quote-soft {
-      margin: 14px 0;
-      padding: 16px 18px;
-      border-left: 4px solid var(--crimson);
-      background: #fef2f2;
-      border-radius: 0 14px 14px 0;
-      color: #7f1d1d;
-      font-weight: 700;
-    }
-    .verse-banner {
-      margin-top: 28px;
-      padding: 32px 22px;
-      border-radius: 22px;
+
+    .win-dots i:first-child { background: #d14a4a; }
+    .win-dots i:nth-child(2) { background: #e0b354; }
+    .win-dots i:nth-child(3) { background: #4fb878; }
+
+    .win-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       text-align: center;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      flex: 1;
     }
-    .verse-banner blockquote {
-      margin: 0;
-      font-size: clamp(1.4rem, 3.6vw, 1.95rem);
-      font-weight: 800;
-      line-height: 1.3;
-      color: #fef08a;
-    }
-    .verse-banner .verse-ref {
-      margin: 8px 0 18px;
-      font-size: 0.95rem;
+
+    .zoom-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
       font-weight: 700;
+      color: #e4eef9;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .shot-trigger:hover .zoom-pill {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .zoom-pill svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .win-screen {
+      background: #0b1f34;
+      width: 100%;
+    }
+
+    .win-screen img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .shot-caption {
+      margin-top: 10px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Smartphone mockup frame */
+    .phone-frame {
+      width: 100%;
+      max-width: 248px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, #1b3450 0%, #0b1f34 45%, #071422 100%);
+      border-radius: 34px;
+      padding: 10px;
+      box-shadow: 0 22px 48px rgba(11, 31, 52, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .phone-speaker {
+      width: 56px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 2px auto 8px;
+    }
+
+    .phone-screen {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0f172a;
+      position: relative;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 786 / 1702;
+      object-fit: contain;
+    }
+
+    .phone-home {
+      width: 72px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 9px auto 2px;
+    }
+
+    /* ================= SECTIONS ================= */
+    .section {
+      padding: 58px 0;
+      scroll-margin-top: calc(var(--nav-h) + 12px);
+    }
+
+    .section--alt {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 720px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .section--alt .card {
+      background: var(--bg);
+    }
+
+    /* ================= SECTION 1: ABOUT ================= */
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 15px;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-closing {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-line);
+      color: var(--navy);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .pillar-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pillar {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+
+    .pillar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .pillar h3 {
+      margin: 0 0 3px;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .stack-strip {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .stack-strip-title {
+      font-size: 0.78rem;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #cbd5e1;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
-    .verse-banner .author-meta {
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* ================= SECTION 2: INSTALL ================= */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      min-width: 0;
+    }
+
+    .dl-card--featured {
+      border-color: var(--blue-line);
+      box-shadow: 0 12px 30px rgba(21, 101, 192, 0.1);
+    }
+
+    .dl-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-line);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .dl-os-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-alt);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dl-card--featured .dl-os-icon {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .dl-os-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .dl-card h3 {
       margin: 0;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      font-size: 1rem;
-      line-height: 1.85;
-      color: #e2e8f0;
+      font-size: 1.2rem;
+      color: var(--navy);
     }
-    .verse-banner .author-meta a {
-      color: #fde68a;
+
+    .dl-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .dl-actions .btn {
+      font-size: 0.9rem;
+      min-height: 48px;
+      padding: 0 12px;
+      white-space: nowrap;
+    }
+
+    .steps-group {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    details.step-acc {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.step-acc[open] {
+      border-color: var(--blue-line);
+    }
+
+    details.step-acc summary {
+      cursor: pointer;
+      list-style: none;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    details.step-acc summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.step-acc summary::after {
+      content: "+";
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-alt);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    details.step-acc[open] summary::after {
+      content: "−";
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .step-acc-body {
+      padding: 2px 0 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .step-acc-body ol,
+    .step-acc-body ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
+    .step-acc-body li {
+      margin-bottom: 8px;
+    }
+
+    /* Balanced Desktop + Smartphone Showcase */
+    .showcase-pair {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.8fr);
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .showcase-phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    /* ================= SECTION 3: MANUAL ================= */
+    .manual-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .manual-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .manual-step--wide {
+      grid-column: 1 / -1;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .manual-step p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      line-height: 1.58;
+    }
+
+    .projetar-pill {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 6px;
+      background: var(--projetar);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
+    .tag-titulo {
+      background: var(--amber-soft);
+      border-color: var(--amber-line);
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .tag-letra {
+      background: var(--blue-soft);
+      border-color: var(--blue-line);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .tag-marcador {
+      background: var(--projetar-soft);
+      border-color: var(--projetar-line);
+      color: var(--projetar);
+      font-weight: 700;
+    }
+
+    .editor-gallery {
+      margin-top: 28px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .editor-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    /* ================= SECTION 4: CUSTOMIZE ================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    table.paths-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .paths-table th,
+    .paths-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .paths-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .paths-table th {
+      background: var(--bg-alt);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .paths-table td:first-child {
+      white-space: nowrap;
+      width: 210px;
+      color: var(--navy);
+    }
+
+    .dev-section-title {
+      margin: 26px 0 12px;
+      font-size: 1.12rem;
+      color: var(--navy);
+    }
+
+    .dev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .dev-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      min-width: 0;
+    }
+
+    .dev-item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .dev-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .dev-tests {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ================= SECTION 5: LICENSE ================= */
+    .verse-inline {
+      margin: 20px 0;
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #0b1f34 0%, #15385c 100%);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .verse-inline blockquote {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.42rem);
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .verse-inline span {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #d6e4f2;
+    }
+
+    .policy-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .policy-box {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      min-width: 0;
+    }
+
+    .policy-box--ok {
+      background: var(--ok-soft);
+      border-color: var(--ok-line);
+    }
+
+    .policy-box--no {
+      background: var(--projetar-soft);
+      border-color: var(--projetar-line);
+    }
+
+    .policy-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+    }
+
+    .policy-box--ok h3 { color: var(--ok); }
+    .policy-box--no h3 { color: var(--projetar); }
+
+    .policy-box p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    .license-meta {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .meta-note {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    /* ================= SECTION 6: TERMS ================= */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .term-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .term-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .term-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .term-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .privacy-policy {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--blue-line);
+      border-left: 5px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: calc(var(--nav-h) + 16px);
+    }
+
+    .privacy-policy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .privacy-policy-head h3 {
+      margin: 0;
+      font-size: 1.24rem;
+      color: var(--navy);
+    }
+
+    .privacy-updated {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-line);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .privacy-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .privacy-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      line-height: 1.56;
+      min-width: 0;
+    }
+
+    .privacy-list li strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    .privacy-list a {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    /* ================= SECTION 7: CONTACT BANNER ================= */
+    .contact-section {
+      padding: 58px 0 36px;
+      scroll-margin-top: calc(var(--nav-h) + 12px);
+    }
+
+    .contact-banner {
+      background:
+        radial-gradient(620px 320px at 14% 16%, rgba(21, 101, 192, 0.28), transparent 62%),
+        radial-gradient(500px 260px at 88% 88%, rgba(246, 211, 101, 0.12), transparent 60%),
+        linear-gradient(135deg, #0b1f34 0%, #102a46 100%);
+      color: #eef4fb;
+      border-radius: 26px;
+      padding: 40px 38px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-verse {
+      padding-right: 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      min-width: 0;
+    }
+
+    .contact-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #9ec5f0;
+      margin-bottom: 12px;
+    }
+
+    .contact-verse blockquote {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.9vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.24;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+
+    .contact-ref {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d6e4f2;
+    }
+
+    .contact-info {
+      min-width: 0;
+    }
+
+    .contact-info h2 {
+      margin: 0 0 16px;
+      font-size: 1.28rem;
+      color: #fff;
+    }
+
+    .contact-list {
+      margin: 0;
+      display: grid;
+      gap: 11px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9ec5f0;
+    }
+
+    .contact-value {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #ffffff;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-value a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(246, 211, 101, 0.45);
+    }
+
+    .contact-value a:hover {
+      border-bottom-color: var(--gold);
+    }
+
+    .contact-value a[href^="mailto:"] {
+      font-size: clamp(0.84rem, 3.8vw, 1.02rem);
+      white-space: nowrap;
+    }
+
+    dialog.lightbox :focus-visible {
+      outline-color: #9ec5f0;
+    }
+
+    .presbiterio-note {
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: #e6eff8;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      padding: 20px 0 42px;
+      text-align: center;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+    }
+
+    .footer-links a {
+      color: var(--navy);
       font-weight: 700;
       text-decoration: none;
     }
-    footer {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--muted);
+
+    .footer-links a:hover {
+      color: var(--blue);
+      text-decoration: underline;
     }
-    footer a { color: var(--crimson); font-weight: 700; text-decoration: none; }
+
+    /* ================= LIGHTBOX ================= */
+    dialog.lightbox {
+      width: min(94vw, 1280px);
+      max-height: 92vh;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: #0b1f34;
+      color: #fff;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(5, 14, 24, 0.82);
+      backdrop-filter: blur(4px);
+    }
+
+    .lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #081626;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .lb-caption {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #e4eef9;
+      margin: 0;
+    }
+
+    .lb-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lb-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .lb-body {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1f34;
+      max-height: calc(92vh - 64px);
+      overflow: auto;
+    }
+
+    .lb-body img {
+      max-width: 100%;
+      max-height: calc(92vh - 100px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-lead {
+        max-width: none;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .dl-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .showcase-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-frame {
+        max-width: 260px;
+      }
+
+      .contact-banner {
+        grid-template-columns: 1fr;
+        padding: 32px 26px;
+        gap: 24px;
+      }
+
+      .contact-verse {
+        padding-right: 0;
+        padding-bottom: 22px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 10px 16px 14px;
+        background: rgba(255, 255, 255, 0.98);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 16px 32px rgba(11, 31, 52, 0.12);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 14px;
+        font-size: 0.98rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero {
+        padding: 28px 0 32px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .section {
+        padding: 42px 0;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .dl-grid,
+      .manual-steps,
+      .editor-pair,
+      .policy-grid,
+      .license-meta,
+      .terms-grid,
+      .privacy-list {
+        grid-template-columns: 1fr;
+      }
+
+      .privacy-policy {
+        padding: 20px;
+      }
+
+      .showcase-pair {
+        padding: 18px;
+        gap: 22px;
+      }
+
+      .paths-table thead {
+        display: none;
+      }
+
+      .paths-table,
+      .paths-table tbody,
+      .paths-table tr,
+      .paths-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .paths-table tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .paths-table tr:last-child {
+        border-bottom: 0;
+      }
+
+      .paths-table td {
+        padding: 2px 0;
+        border: 0;
+      }
+
+      .paths-table td:first-child {
+        white-space: normal;
+        width: auto;
+        font-size: 0.92rem;
+      }
+
+      .contact-section {
+        padding: 40px 0 28px;
+      }
+
+      .contact-banner {
+        padding: 26px 20px;
+        border-radius: 20px;
+      }
+
+      .win-bar {
+        padding: 0 10px;
+      }
+
+      .zoom-pill {
+        font-size: 0.68rem;
+        padding: 2px 6px;
+      }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
   <nav class="nav" aria-label="Navegação das seções">
-    <div class="nav-inner">
-      <a class="nav-brand" href="#topo"><img src="assets/icone.png" alt="" />Levita</a>
-      <a class="link" href="#oque-e">O que é</a>
-      <a class="link" href="#instalar">Instalar</a>
-      <a class="link" href="#manual">Como usar</a>
-      <a class="link" href="#customizar">Customizar</a>
-      <a class="link" href="#licenca">Licença</a>
-      <a class="link" href="#termos">Privacidade</a>
-      <a class="link" href="#contato">Contato</a>
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#topo">
+        <img src="assets/icone.png" width="32" height="32" alt="Logo do Levita" />
+        <span>Levita</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#oque-e">O que é</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#manual">Como usar</a>
+        <a href="#customizar">Customizar</a>
+        <a href="#licenca">Licença</a>
+        <a href="#termos">Privacidade</a>
+        <a href="#contato">Contato</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="#instalar">Baixar v1.0.0</a>
+        <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu de navegação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <main class="wrap" id="topo">
-    <header class="hero">
-      <img src="assets/icone.png" alt="Logo do Levita" />
-      <span class="eyebrow">Sistema de Projeção para Igrejas</span>
-      <h1>Levita</h1>
-      <p class="subtitle">
-        Leve, intuitivo, portátil, acessível e <strong>100% gratuito</strong> — funciona até sem internet!
-      </p>
-      <div class="badges">
-        <span class="badge badge--ok">Versão oficial 1.0.0</span>
-        <span class="badge badge--ok">Sem anúncios e sem rastreamento</span>
-        <span class="badge">Windows • Linux • Android</span>
-        <span class="badge">Funciona offline</span>
-      </div>
-    </header>
+  <header class="hero" id="topo">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-identity">
+          <img class="hero-icon" src="assets/icone.png" width="64" height="64" alt="Emblema do Levita" />
+          <div>
+            <span class="eyebrow">Sistema de Projeção para Igrejas</span><br />
+            <span class="hero-version">Versão oficial 1.0.0</span>
+          </div>
+        </div>
 
-    <!-- 1ª SEÇÃO -->
-    <section id="oque-e">
-      <h2>1. O que é o Levita?</h2>
-      <div class="panel">
-        <p>
-          O Levita é um sistema de projeção com foco em igrejas, a fim de facilitar a vida dos irmãos que apresentam dificuldade em projeção. O foco do Levita é ser leve, intuitivo e portátil. Ele foi baseado na minha experiência como membro responsável pela projeção, onde vi igrejas que dispunham de poucos recursos e tinham dificuldade de operar.
+        <h1>Levita</h1>
+        <p class="hero-lead">
+          Leve, intuitivo, portátil, acessível e <strong>100% gratuito</strong> — feito para facilitar o dia a dia das igrejas e funcionar até sem internet.
         </p>
-        <p>
-          O Levita também foi feito com foco em acessibilidade e legibilidade, a fim de transmitir uma experiência positiva e confortável. Ele também foi feito com o foco de ser legível e customizável, irmãos podem implementar melhorias livremente pois seu objetivo é que ele seja um bem comum aos irmãos, uma bênção para que irmãos capacitados possam contribuir com base em suas próprias realidades e experiências, atuando de maneira descentralizada e uniforme.
-        </p>
-        <p>
-          As linguagens usadas para desenvolvimento do Levita foram <strong>JavaScript (ES2022+)</strong>, <strong>HTML5</strong>, <strong>CSS3 / Tailwind CSS</strong>, <strong>Rust</strong> (com <strong>Tauri v2</strong> para computador e Android) e <strong>Kotlin</strong> (para segunda tela HDMI no Android), além de <strong>Node.js</strong> e <strong>Python</strong> nas ferramentas e testes.
-        </p>
-        <p>
-          O Levita foi um sistema idealizado com carinho para os irmãos ao longo de dois anos em que eu estive desenvolvendo ele em meu computador, com o mesmo propósito e o mesmo visual, buscando sempre ser o mais leve e eficiente, além de procurar transmitir recursos que hoje em dia não se encontram em outros programas de projeção. Como criador, meu próximo objetivo é incluir/finalizar os recursos de acessibilidade, para que nossos irmãos surdos possam ver os louvores em Libras e em igrejas que não tenham irmãos treinados em Libras eles consigam se sentir um pouco incluídos, enquanto os irmãos aprendem juntamente da projeção.
-        </p>
-        <p>
-          Sei que meu trabalho não foi em vão no Senhor, mas desejo que ele não tenha sido em vão para os irmãos também, e que possam estar divulgando, participando e encontrando utilidade. <strong>A Paz do Senhor Jesus, Amém!</strong>
-        </p>
-        <figure style="margin-top:16px;">
-          <img src="assets/tela_principal.png" alt="Tela principal do Levita" />
-          <figcaption>Tela principal do Levita: pesquisa rápida, fila do culto, prévia 16:9 e botão Projetar.</figcaption>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#instalar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            Baixar gratuitamente
+          </a>
+          <a class="btn btn--outline" href="#manual">Ver como usar</a>
+        </div>
+
+        <div class="trust-row">
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Sem anúncios e sem rastreamento
+          </span>
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            Windows • Linux • Android
+          </span>
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Funciona offline
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="shot-figure">
+          <button
+            class="shot-trigger"
+            type="button"
+            data-lightbox
+            data-src="assets/tela_principal.png"
+            data-caption="Tela principal do Levita: pesquisa rápida, fila do culto, prévia 16:9 e botão Projetar."
+            aria-label="Ampliar imagem da tela principal do Levita"
+          >
+            <div class="win-frame">
+              <div class="win-bar">
+                <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="win-title">Levita — Tela Principal</span>
+                <span class="zoom-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  Ampliar
+                </span>
+              </div>
+              <div class="win-screen">
+                <img src="assets/tela_principal.png" width="1280" height="720" alt="Tela principal do Levita com busca superior, prévia 16:9, fila do culto e botão vermelho Projetar" />
+              </div>
+            </div>
+          </button>
+          <figcaption class="shot-caption">Tela principal do Levita: pesquisa rápida, fila do culto, prévia 16:9 e botão Projetar.</figcaption>
         </figure>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1ª SEÇÃO -->
+    <section class="section section--alt" id="oque-e">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Apresentação</span>
+          <h2>1. O que é o Levita?</h2>
+          <p>Um projeto desenvolvido durante dois anos para ser simples de operar, acessível e de uso comum às igrejas.</p>
+        </div>
+
+        <div class="about-layout">
+          <div class="card prose">
+            <p>
+              O Levita é um sistema de projeção com foco em igrejas, a fim de facilitar a vida dos irmãos que apresentam dificuldade em projeção. O foco do Levita é ser leve, intuitivo e portátil. Ele foi baseado na minha experiência como membro responsável pela projeção, onde vi igrejas que dispunham de poucos recursos e tinham dificuldade de operar.
+            </p>
+            <p>
+              O Levita também foi feito com foco em acessibilidade e legibilidade, a fim de transmitir uma experiência positiva e confortável. Ele também foi feito com o foco de ser legível e customizável, irmãos podem implementar melhorias livremente pois seu objetivo é que ele seja um bem comum aos irmãos, uma bênção para que irmãos capacitados possam contribuir com base em suas próprias realidades e experiências, atuando de maneira descentralizada e uniforme.
+            </p>
+            <p>
+              As linguagens usadas para desenvolvimento do Levita foram <strong>JavaScript (ES2022+)</strong>, <strong>HTML5</strong>, <strong>CSS3 / Tailwind CSS</strong>, <strong>Rust</strong> (com <strong>Tauri v2</strong> para computador e Android) e <strong>Kotlin</strong> (para segunda tela HDMI no Android), além de <strong>Node.js</strong> e <strong>Python</strong> nas ferramentas e testes.
+            </p>
+            <p>
+              O Levita foi um sistema idealizado com carinho para os irmãos ao longo de dois anos em que eu estive desenvolvendo ele em meu computador, com o mesmo propósito e o mesmo visual, buscando sempre ser o mais leve e eficiente, além de procurar transmitir recursos que hoje em dia não se encontram em outros programas de projeção. Como criador, meu próximo objetivo é incluir/finalizar os recursos de acessibilidade, para que nossos irmãos surdos possam ver os louvores em Libras e em igrejas que não tenham irmãos treinados em Libras eles consigam se sentir um pouco incluídos, enquanto os irmãos aprendem juntamente da projeção.
+            </p>
+            <p>
+              Sei que meu trabalho não foi em vão no Senhor, mas desejo que ele não tenha sido em vão para os irmãos também, e que possam estar divulgando, participando e encontrando utilidade.
+            </p>
+            <div class="about-closing">A Paz do Senhor Jesus, Amém!</div>
+          </div>
+
+          <aside aria-label="Pilares e tecnologias do Levita">
+            <div class="pillar-stack">
+              <div class="pillar">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+                <div>
+                  <h3>Leve e portátil</h3>
+                  <p>Pensado para computadores simples, notebooks antigos e uso sem internet no templo.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                </span>
+                <div>
+                  <h3>Intuitivo de operar</h3>
+                  <p>Fluxo direto de busca, fila e botão Projetar para reduzir dúvidas durante o culto.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <div>
+                  <h3>Legibilidade e Libras</h3>
+                  <p>Foco em conforto visual, botões grandes e inclusão futura dos louvores em Libras.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <div>
+                  <h3>Bem comum da Igreja</h3>
+                  <p>100% gratuito, customizável e protegido contra monetização ou exploração comercial.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-strip">
+              <div class="stack-strip-title">Tecnologias utilizadas</div>
+              <div class="tech-tags">
+                <span class="tech-tag">JavaScript ES2022+</span>
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3 / Tailwind</span>
+                <span class="tech-tag">Rust</span>
+                <span class="tech-tag">Tauri v2</span>
+                <span class="tech-tag">Kotlin</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Python</span>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- 2ª SEÇÃO -->
-    <section id="instalar">
-      <h2>2. Como Instalar no seu Aparelho</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Windows (PC / Notebook)</h3>
-          <p>Para Windows 10 ou 11. Recomendado para projetores ligados via cabo HDMI.</p>
-          <a class="btn btn--primary" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_x64-setup.exe">
-            Instalar para o Windows
-          </a>
-        </article>
-        <article class="card">
-          <h3>Linux (PC / Notebook)</h3>
-          <p>Escolha <code>.deb</code> (Ubuntu/Debian) ou <code>.AppImage</code> (portátil).</p>
-          <a class="btn btn--ghost" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_amd64.deb">
-            Instalar para o Linux (.deb)
-          </a>
-          <a class="btn btn--ghost" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_amd64.AppImage">
-            Instalar para o Linux (.AppImage)
-          </a>
-        </article>
-        <article class="card">
-          <h3>Android (Celular / Tablet)</h3>
-          <p>Para editar louvores, conferir letras ou projetar pelo celular ou tablet.</p>
-          <a class="btn btn--dark" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_v1.0.0_android.apk">
-            Instalar para o Android
-          </a>
-        </article>
-      </div>
+    <section class="section" id="instalar">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Downloads oficiais v1.0.0</span>
+          <h2>2. Como Instalar no seu Aparelho</h2>
+          <p>Escolha o instalador correspondente ao seu sistema e siga o passo a passo abaixo se precisar de ajuda.</p>
+        </div>
 
-      <div class="steps">
-        <details open>
-          <summary>Passo a passo no Windows (com dica da tela azul)</summary>
-          <ol>
-            <li>Clique em <strong>Instalar para o Windows</strong> e aguarde o arquivo <code>Levita_1.0.0_x64-setup.exe</code> terminar de baixar.</li>
-            <li>Abra o arquivo na pasta <strong>Downloads</strong>.</li>
-            <li>Se aparecer <em>"O Windows protegeu o seu computador"</em>, clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>.</li>
-            <li>Escolha <strong>Apenas para mim</strong> ou <strong>Para todos os usuários</strong> e clique em <strong>Avançar</strong> até finalizar.</li>
-            <li>Na primeira abertura, aguarde a barra terminar de preparar os dados do Levita.</li>
-          </ol>
-        </details>
-        <details>
-          <summary>Passo a passo no Android (celular ou tablet)</summary>
-          <ol>
-            <li>Toque em <strong>Instalar para o Android</strong> e aguarde o download de <code>Levita_v1.0.0_android.apk</code>.</li>
-            <li>Toque no arquivo baixado. Se o sistema pedir permissão, toque em <strong>Configurações</strong> → ative <strong>Permitir desta fonte</strong> → volte e toque em <strong>Instalar</strong>.</li>
-            <li>Se o Google Play Protect perguntar, toque em <strong>Mais detalhes</strong> → <strong>Instalar mesmo assim</strong>.</li>
-          </ol>
-        </details>
-        <details>
-          <summary>Passo a passo no Linux</summary>
-          <ul>
-            <li><strong>.deb (Ubuntu/Debian):</strong> execute <code>sudo dpkg -i Levita_1.0.0_amd64.deb</code>.</li>
-            <li><strong>.AppImage:</strong> execute <code>chmod +x Levita_1.0.0_amd64.AppImage</code> e abra o arquivo.</li>
-          </ul>
-        </details>
-      </div>
+        <div class="dl-grid">
+          <article class="dl-card dl-card--featured">
+            <span class="dl-badge">Recomendado</span>
+            <span class="dl-os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7H3v-5.9Zm8.5-1.2L21 3v8.4h-9.5V4.3ZM3 12.6h7.5v7L3 18.5v-5.9Zm8.5 0H21V21l-9.5-1.3v-7.1Z"/></svg>
+            </span>
+            <h3>Windows (PC / Notebook)</h3>
+            <p>Para Windows 10 ou 11. Recomendado para projetores ligados via cabo HDMI.</p>
+            <div class="dl-actions">
+              <a class="btn btn--primary btn--block" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_x64-setup.exe">
+                Instalar para o Windows
+              </a>
+            </div>
+          </article>
 
-      <div class="shot-grid">
-        <figure>
-          <img src="assets/importar_louvores.png" alt="Importar louvores e partituras no Levita" />
-          <figcaption>Tela de importação: formatos abertos (.pptx, .odp, .pdf, .musicxml, .mxl, .abc).</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/celular_fundo.png" alt="Levita no celular com botões grandes" />
-          <figcaption>No celular e tablet: botões grandes, leitura confortável e fácil de tocar por padrão.</figcaption>
-        </figure>
+          <article class="dl-card">
+            <span class="dl-os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </span>
+            <h3>Linux (PC / Notebook)</h3>
+            <p>Escolha <code>.deb</code> (Ubuntu/Debian) ou <code>.AppImage</code> (portátil).</p>
+            <div class="dl-actions">
+              <a class="btn btn--outline btn--block" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_amd64.deb">
+                Instalar para o Linux (.deb)
+              </a>
+              <a class="btn btn--outline btn--block" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_amd64.AppImage">
+                Instalar para o Linux (.AppImage)
+              </a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <span class="dl-os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </span>
+            <h3>Android (Celular / Tablet)</h3>
+            <p>Para editar louvores, conferir letras ou projetar pelo celular ou tablet.</p>
+            <div class="dl-actions">
+              <a class="btn btn--navy btn--block" href="https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_v1.0.0_android.apk">
+                Instalar para o Android
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="steps-group">
+          <details class="step-acc" open>
+            <summary>Passo a passo no Windows (com dica da tela azul)</summary>
+            <div class="step-acc-body">
+              <ol>
+                <li>Clique em <strong>Instalar para o Windows</strong> e aguarde o arquivo <code>Levita_1.0.0_x64-setup.exe</code> terminar de baixar.</li>
+                <li>Abra o arquivo na pasta <strong>Downloads</strong>.</li>
+                <li>Se aparecer <em>"O Windows protegeu o seu computador"</em>, clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>.</li>
+                <li>Escolha <strong>Apenas para mim</strong> ou <strong>Para todos os usuários</strong> e clique em <strong>Avançar</strong> até finalizar.</li>
+                <li>Na primeira abertura, aguarde a barra terminar de preparar os dados do Levita.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="step-acc">
+            <summary>Passo a passo no Android (celular ou tablet)</summary>
+            <div class="step-acc-body">
+              <ol>
+                <li>Toque em <strong>Instalar para o Android</strong> e aguarde o download de <code>Levita_v1.0.0_android.apk</code>.</li>
+                <li>Toque no arquivo baixado. Se o sistema pedir permissão, toque em <strong>Configurações</strong> → ative <strong>Permitir desta fonte</strong> → volte e toque em <strong>Instalar</strong>.</li>
+                <li>Se o Google Play Protect perguntar, toque em <strong>Mais detalhes</strong> → <strong>Instalar mesmo assim</strong>.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="step-acc">
+            <summary>Passo a passo no Linux</summary>
+            <div class="step-acc-body">
+              <ul>
+                <li><strong>.deb (Ubuntu/Debian):</strong> execute <code>sudo dpkg -i Levita_1.0.0_amd64.deb</code>.</li>
+                <li><strong>.AppImage:</strong> execute <code>chmod +x Levita_1.0.0_amd64.AppImage</code> e abra o arquivo.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- Proporção harmoniosa: desktop wide ao lado de celular em moldura estreita -->
+        <div class="showcase-pair">
+          <figure class="shot-figure">
+            <button
+              class="shot-trigger"
+              type="button"
+              data-lightbox
+              data-src="assets/importar_louvores.png"
+              data-caption="Tela de importação: formatos abertos (.pptx, .odp, .pdf, .musicxml, .mxl, .abc)."
+              aria-label="Ampliar imagem da tela de importação de louvores"
+            >
+              <div class="win-frame win-frame--soft">
+                <div class="win-bar">
+                  <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="win-title">Importar Louvores — Desktop</span>
+                  <span class="zoom-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    Ampliar
+                  </span>
+                </div>
+                <div class="win-screen">
+                  <img src="assets/importar_louvores.png" width="1080" height="680" alt="Tela de importação de louvores e partituras em formatos abertos no Levita" />
+                </div>
+              </div>
+            </button>
+            <figcaption class="shot-caption">Tela de importação: formatos abertos (<code>.pptx</code>, <code>.odp</code>, <code>.pdf</code>, <code>.musicxml</code>, <code>.mxl</code>, <code>.abc</code>).</figcaption>
+          </figure>
+
+          <div class="showcase-phone-col">
+            <figure class="shot-figure">
+              <button
+                class="shot-trigger"
+                type="button"
+                data-lightbox
+                data-src="assets/celular_fundo.png"
+                data-caption="No celular e tablet: botões grandes, leitura confortável e fácil de tocar por padrão."
+                aria-label="Ampliar imagem do Levita no celular"
+              >
+                <div class="phone-frame">
+                  <div class="phone-speaker" aria-hidden="true"></div>
+                  <div class="phone-screen">
+                    <img src="assets/celular_fundo.png" width="786" height="1702" alt="Levita no celular exibindo a janela Fundo e Template com botões grandes" />
+                  </div>
+                  <div class="phone-home" aria-hidden="true"></div>
+                </div>
+              </button>
+              <figcaption class="shot-caption">No celular e tablet: botões grandes, leitura confortável e fácil de tocar por padrão.</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 3ª SEÇÃO -->
-    <section id="manual">
-      <h2>3. Instruções de como usar o Levita</h2>
-      <div class="panel">
-        <ol>
-          <li><strong>Pesquisar e montar a fila:</strong> digite o número, título ou trecho da letra na busca superior e adicione à <strong>Fila</strong> do culto.</li>
-          <li><strong>Projetar no telão:</strong> clique no botão vermelho <strong>Projetar</strong> e avance ou volte os slides com as setas do teclado (ou toques laterais no celular).</li>
-          <li><strong>Criar novo louvor sem dúvida:</strong> no editor, clique em <strong>Novo louvor</strong>, escreva o título <em>(não vira letra)</em>, escolha o fundo inicial e cole a letra separando cada slide com <strong>1 linha em branco</strong>.</li>
-          <li><strong>Entender cada caixa de texto:</strong> toda caixa no editor exibe uma etiqueta discreta — <code>TÍTULO</code> (âmbar), <code>LETRA</code> (azul) ou <code>MARCADOR</code> (vermelho) — invisível no telão!</li>
-          <li><strong>Trocar fundo de vários louvores de uma vez:</strong> clique em <strong>Fundo</strong> na barra superior, escolha um template, cor ou imagem e clique em <strong>Neste slide</strong>, <strong>Todos os slides deste louvor</strong> ou <strong>Toda a coleção</strong>.</li>
-          <li><strong>Bíblia e Personalizado:</strong> use o menu lateral esquerdo para abrir a Bíblia ou apresentações de avisos sem encerrar a projeção.</li>
-          <li><strong>No celular:</strong> use o zoom real (100%–300%), o botão <strong>Mover tela</strong> e <strong>Mais espaço</strong> para editar com conforto.</li>
+    <section class="section section--alt" id="manual">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Guia rápido</span>
+          <h2>3. Instruções de como usar o Levita</h2>
+          <p>Clique em qualquer captura abaixo para ampliar e ver cada botão e etiqueta em tamanho real.</p>
+        </div>
+
+        <ol class="manual-steps">
+          <li class="manual-step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <p><strong>Pesquisar e montar a fila:</strong> digite o número, título ou trecho da letra na busca superior e adicione à <strong>Fila</strong> do culto.</p>
+          </li>
+          <li class="manual-step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <p><strong>Projetar no telão:</strong> clique no botão vermelho <span class="projetar-pill">Projetar</span> e avance ou volte os slides com as setas do teclado (ou toques laterais no celular).</p>
+          </li>
+          <li class="manual-step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <p><strong>Criar novo louvor sem dúvida:</strong> no editor, clique em <strong>Novo louvor</strong>, escreva o título <em>(não vira letra)</em>, escolha o fundo inicial e cole a letra separando cada slide com <strong>1 linha em branco</strong>.</p>
+          </li>
+          <li class="manual-step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <p><strong>Entender cada caixa de texto:</strong> toda caixa no editor exibe uma etiqueta discreta — <code class="tag-titulo">TÍTULO</code> (âmbar), <code class="tag-letra">LETRA</code> (azul) ou <code class="tag-marcador">MARCADOR</code> (vermelho) — invisível no telão!</p>
+          </li>
+          <li class="manual-step">
+            <span class="step-num" aria-hidden="true">5</span>
+            <p><strong>Trocar fundo de vários louvores de uma vez:</strong> clique em <strong>Fundo</strong> na barra superior, escolha um template, cor ou imagem e clique em <strong>Neste slide</strong>, <strong>Todos os slides deste louvor</strong> ou <strong>Toda a coleção</strong>.</p>
+          </li>
+          <li class="manual-step">
+            <span class="step-num" aria-hidden="true">6</span>
+            <p><strong>Bíblia e Personalizado:</strong> use o menu lateral esquerdo para abrir a Bíblia ou apresentações de avisos sem encerrar a projeção.</p>
+          </li>
+          <li class="manual-step manual-step--wide">
+            <span class="step-num" aria-hidden="true">7</span>
+            <p><strong>No celular:</strong> use o zoom real (100%–300%), o botão <strong>Mover tela</strong> e <strong>Mais espaço</strong> para editar com conforto.</p>
+          </li>
         </ol>
-        <div class="shot-grid">
-          <figure>
-            <img src="assets/editor_louvores.png" alt="Editor de louvores com etiquetas TÍTULO e LETRA" />
-            <figcaption>Editor de Louvores: etiquetas TÍTULO e LETRA, zoom real e barra superior completa.</figcaption>
+
+        <div class="editor-gallery">
+          <figure class="shot-figure">
+            <button
+              class="shot-trigger"
+              type="button"
+              data-lightbox
+              data-src="assets/editor_louvores.png"
+              data-caption="Editor de Louvores: etiquetas TÍTULO e LETRA, zoom real e barra superior completa."
+              aria-label="Ampliar imagem do Editor de Louvores"
+            >
+              <div class="win-frame win-frame--soft">
+                <div class="win-bar">
+                  <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="win-title">Editor de Louvores — Visão completa</span>
+                  <span class="zoom-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    Ampliar
+                  </span>
+                </div>
+                <div class="win-screen">
+                  <img src="assets/editor_louvores.png" width="1280" height="720" alt="Editor de Louvores do Levita mostrando etiquetas TÍTULO e LETRA, controles de zoom e botão Mais espaço" />
+                </div>
+              </div>
+            </button>
+            <figcaption class="shot-caption">Editor de Louvores: etiquetas TÍTULO e LETRA, zoom real e barra superior completa.</figcaption>
           </figure>
-          <figure>
-            <img src="assets/editor_fundo.png" alt="Modal Fundo e Template em lote" />
-            <figcaption>Botão Fundo: escolha templates prontos e aplique em 1 slide, no louvor ou na coleção toda.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/editor_novo_louvor.png" alt="Modal guiado Novo louvor" />
-            <figcaption>Novo louvor guiado: título separado, fundo inicial e letra opcional já dividida em slides.</figcaption>
-          </figure>
+
+          <div class="editor-pair">
+            <figure class="shot-figure">
+              <button
+                class="shot-trigger"
+                type="button"
+                data-lightbox
+                data-src="assets/editor_fundo.png"
+                data-caption="Botão Fundo: escolha templates prontos e aplique em 1 slide, no louvor ou na coleção toda."
+                aria-label="Ampliar imagem do modal Fundo e Template"
+              >
+                <div class="win-frame win-frame--soft">
+                  <div class="win-bar">
+                    <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="win-title">Fundo e Template em lote</span>
+                    <span class="zoom-pill">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                      Ampliar
+                    </span>
+                  </div>
+                  <div class="win-screen">
+                    <img src="assets/editor_fundo.png" width="1280" height="720" alt="Janela Fundo e Template com templates prontos, cores rápidas e aplicação em lote" />
+                  </div>
+                </div>
+              </button>
+              <figcaption class="shot-caption">Botão Fundo: escolha templates prontos e aplique em 1 slide, no louvor ou na coleção toda.</figcaption>
+            </figure>
+
+            <figure class="shot-figure">
+              <button
+                class="shot-trigger"
+                type="button"
+                data-lightbox
+                data-src="assets/editor_novo_louvor.png"
+                data-caption="Novo louvor guiado: título separado, fundo inicial e letra opcional já dividida em slides."
+                aria-label="Ampliar imagem do modal Novo louvor"
+              >
+                <div class="win-frame win-frame--soft">
+                  <div class="win-bar">
+                    <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="win-title">Novo louvor guiado</span>
+                    <span class="zoom-pill">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                      Ampliar
+                    </span>
+                  </div>
+                  <div class="win-screen">
+                    <img src="assets/editor_novo_louvor.png" width="1280" height="720" alt="Janela guiada Novo louvor com título separado, fundo inicial e letra dividida em slides" />
+                  </div>
+                </div>
+              </button>
+              <figcaption class="shot-caption">Novo louvor guiado: título separado, fundo inicial e letra opcional já dividida em slides.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 4ª SEÇÃO -->
-    <section id="customizar">
-      <h2>4. Como customizar o Levita</h2>
-      <div class="panel">
-        <p>
-          O Levita separa o programa dos seus dados para que atualizações nunca apaguem seus louvores nem seus temas:
-        </p>
-        <table>
-          <thead>
-            <tr><th>O quê</th><th>Onde fica</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Dados no Windows</strong></td><td><code>%LOCALAPPDATA%\br.levita.app\dados\</code></td></tr>
-            <tr><td><strong>Dados no Linux</strong></td><td><code>~/.local/share/br.levita.app/dados/</code></td></tr>
-            <tr><td><strong>Temas e fundos</strong></td><td><code>templates/</code> (cada pasta tem <code>template.json</code>, <code>theme.css</code> e <code>images/</code>)</td></tr>
-            <tr><td><strong>Visual da interface</strong></td><td><code>config/custom.css</code> (cores, fontes e personalizações próprias)</td></tr>
-            <tr><td><strong>Idiomas</strong></td><td><code>locales/</code> (<code>pt-BR.json</code>, <code>en.json</code>, <code>es.json</code>, <code>ru.json</code>)</td></tr>
-          </tbody>
-        </table>
-        <h3>Para desenvolvedores que desejam contribuir</h3>
-        <ul>
-          <li><code>ui/</code> — telas principais, editores e projeção (<code>ui/projection.html</code>).</li>
-          <li><code>ui/motor/</code> — motor offline (arquivos, busca, importadores abertos, Bíblia e sinais).</li>
-          <li><code>ui/paginas/</code> — módulos de seção (<code>louvores/</code>, <code>biblia/</code>, <code>personalizado/</code>, <code>configuracoes/</code>).</li>
-          <li><code>src-tauri/</code> — integração nativa Rust / Tauri v2 e Android (<code>src-tauri/android/</code>).</li>
-          <li>Testes locais: <code>npm run test:motor</code>, <code>npm run test:fluxos</code> e <code>npm run test:celular</code>.</li>
-        </ul>
+    <section class="section" id="customizar">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Personalização e código</span>
+          <h2>4. Como customizar o Levita</h2>
+          <p>O Levita separa o programa dos seus dados para que atualizações nunca apaguem seus louvores nem seus temas.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="paths-table">
+            <thead>
+              <tr>
+                <th>O quê</th>
+                <th>Onde fica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dados no Windows</strong></td>
+                <td><code>%LOCALAPPDATA%\br.levita.app\dados\</code></td>
+              </tr>
+              <tr>
+                <td><strong>Dados no Linux</strong></td>
+                <td><code>~/.local/share/br.levita.app/dados/</code></td>
+              </tr>
+              <tr>
+                <td><strong>Temas e fundos</strong></td>
+                <td><code>templates/</code> (cada pasta tem <code>template.json</code>, <code>theme.css</code> e <code>images/</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Visual da interface</strong></td>
+                <td><code>config/custom.css</code> (cores, fontes e personalizações próprias)</td>
+              </tr>
+              <tr>
+                <td><strong>Idiomas</strong></td>
+                <td><code>locales/</code> (<code>pt-BR.json</code>, <code>en.json</code>, <code>es.json</code>, <code>ru.json</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="dev-section-title">Para desenvolvedores que desejam contribuir</h3>
+        <div class="dev-grid">
+          <div class="dev-item">
+            <strong><code>ui/</code></strong>
+            <span>Telas principais, editores e projeção (<code>ui/projection.html</code>).</span>
+          </div>
+          <div class="dev-item">
+            <strong><code>ui/motor/</code></strong>
+            <span>Motor offline (arquivos, busca, importadores abertos, Bíblia e sinais).</span>
+          </div>
+          <div class="dev-item">
+            <strong><code>ui/paginas/</code></strong>
+            <span>Módulos de seção (<code>louvores/</code>, <code>biblia/</code>, <code>personalizado/</code>, <code>configuracoes/</code>).</span>
+          </div>
+          <div class="dev-item">
+            <strong><code>src-tauri/</code></strong>
+            <span>Integração nativa Rust / Tauri v2 e Android (<code>src-tauri/android/</code>).</span>
+          </div>
+        </div>
+
+        <div class="dev-tests">
+          <strong>Testes locais:</strong>
+          <code>npm run test:motor</code>
+          <code>npm run test:fluxos</code>
+          <code>npm run test:celular</code>
+        </div>
       </div>
     </section>
 
     <!-- 5ª SEÇÃO -->
-    <section id="licenca">
-      <h2>5. Licença, Autoria e Proteção contra Monetização</h2>
-      <div class="panel">
-        <p>
-          Essas licenças foram colocadas com o objetivo de limitar certos usos que considero incorretos para o Levita, pois ele é um bem que eu considero público/da Igreja, mas ainda assim é necessário ter alguém responsável e nisso eu assumo a responsabilidade de cobrar para que irmãos não venham a lucrar injustamente com algo que pertence à comunidade, pois não desenvolvi o Levita visando uma compensação financeira de nenhuma forma, pois acredito que:
-        </p>
-        <div class="quote-soft">“De graça recebestes, de graça dai.” — Mateus 10:8</div>
-        <p>
-          O Senhor me deu conhecimento, e eu me vi impelido a usar esse conhecimento a favor da Igreja, e não quero que esse conhecimento seja usado para beneficiar a outrem e excluir a Igreja.
-        </p>
-        <ul>
-          <li><strong>Licença:</strong> <code>PolyForm Noncommercial 1.0.0</code> + <strong>Aditivo Complementar Anti-Monetização</strong> (Lei nº 9.609/1998 e Lei nº 9.610/1998).</li>
-          <li><strong>Permitido:</strong> uso gratuito em igrejas, ministérios e uso pessoal; estudo, adaptação e redistribuição gratuita mantendo avisos e créditos.</li>
-          <li><strong>Proibido:</strong> vendas, assinaturas, licenças pagas, SaaS pago <strong>e doações, vaquinhas, Pix, crowdfunding ou patrocínios</strong> em qualquer cópia ou obra derivada sem autorização por escrito do autor.</li>
-          <li><strong>Proveniência transparente:</strong> sem telemetria oculta; consulte <code>LICENSE</code>, <code>PROVENANCE.md</code> e <code>THIRD_PARTY_NOTICES.md</code> no repositório.</li>
-        </ul>
+    <section class="section section--alt" id="licenca">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Transparência</span>
+          <h2>5. Licença, Autoria e Proteção contra Monetização</h2>
+          <p>Compromisso explícito de manter o Levita gratuito e a serviço da comunidade cristã.</p>
+        </div>
+
+        <div class="card prose">
+          <p>
+            Essas licenças foram colocadas com o objetivo de limitar certos usos que considero incorretos para o Levita, pois ele é um bem que eu considero público/da Igreja, mas ainda assim é necessário ter alguém responsável e nisso eu assumo a responsabilidade de cobrar para que irmãos não venham a lucrar injustamente com algo que pertence à comunidade, pois não desenvolvi o Levita visando uma compensação financeira de nenhuma forma, pois acredito que:
+          </p>
+
+          <div class="verse-inline">
+            <blockquote>“De graça recebestes, de graça dai.”</blockquote>
+            <span>Mateus 10:8</span>
+          </div>
+
+          <p>
+            O Senhor me deu conhecimento, e eu me vi impelido a usar esse conhecimento a favor da Igreja, e não quero que esse conhecimento seja usado para beneficiar a outrem e excluir a Igreja.
+          </p>
+
+          <div class="policy-grid">
+            <div class="policy-box policy-box--ok">
+              <h3>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Permitido
+              </h3>
+              <p>Uso gratuito em igrejas, ministérios e uso pessoal; estudo, adaptação e redistribuição gratuita mantendo avisos e créditos.</p>
+            </div>
+            <div class="policy-box policy-box--no">
+              <h3>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>
+                Proibido
+              </h3>
+              <p>Vendas, assinaturas, licenças pagas, SaaS pago <strong>e doações, vaquinhas, Pix, crowdfunding ou patrocínios</strong> em qualquer cópia ou obra derivada sem autorização por escrito do autor.</p>
+            </div>
+          </div>
+
+          <div class="license-meta">
+            <div class="meta-note">
+              <strong>Licença:</strong> <code>PolyForm Noncommercial 1.0.0</code> + <strong>Aditivo Complementar Anti-Monetização</strong> (Lei nº 9.609/1998 e Lei nº 9.610/1998).
+            </div>
+            <div class="meta-note">
+              <strong>Proveniência transparente:</strong> sem telemetria oculta; consulte <code>LICENSE</code>, <code>PROVENANCE.md</code> e <code>THIRD_PARTY_NOTICES.md</code> no repositório.
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 6ª SEÇÃO -->
-    <section id="termos">
-      <h2>6. Termos de Uso e Privacidade</h2>
-      <div class="panel">
-        <ul>
-          <li><strong>Sem garantias (AS IS):</strong> o software é fornecido gratuitamente "no estado em que se encontra". Mantenha sempre backup dos arquivos da sua igreja antes de cultos e eventos.</li>
-          <li><strong>Privacidade e LGPD (Lei nº 13.709/2018):</strong> o Levita opera localmente no seu dispositivo, não exibe anúncios, não coleta dados pessoais e não envia informações ocultas para servidores externos.</li>
-          <li><strong>Conteúdo importado pelo usuário:</strong> letras, hinários, traduções da Bíblia, vídeos e faixas de Libras importadas por cada usuário permanecem sob responsabilidade de quem as importa e dos direitos de seus respectivos titulares.</li>
-          <li><strong>Proteção contra uso comercial:</strong> o descumprimento da proibição de vendas ou monetização por doações sujeita o infrator às medidas previstas na legislação de direitos autorais e software.</li>
-        </ul>
+    <section class="section" id="termos">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Segurança e LGPD</span>
+          <h2>6. Termos de Uso e Privacidade</h2>
+          <p>O Levita respeita os dados da sua igreja e funciona integralmente no seu próprio aparelho.</p>
+        </div>
+
+        <div class="terms-grid">
+          <article class="term-card">
+            <h3>
+              <span class="term-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+              Sem garantias (AS IS)
+            </h3>
+            <p>O software é fornecido gratuitamente "no estado em que se encontra". Mantenha sempre backup dos arquivos da sua igreja antes de cultos e eventos.</p>
+          </article>
+
+          <article class="term-card">
+            <h3>
+              <span class="term-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              Privacidade e LGPD (Lei nº 13.709/2018)
+            </h3>
+            <p>O Levita opera localmente no seu dispositivo, não exibe anúncios, não coleta dados pessoais e não envia informações ocultas para servidores externos.</p>
+          </article>
+
+          <article class="term-card">
+            <h3>
+              <span class="term-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+              Conteúdo importado pelo usuário
+            </h3>
+            <p>Letras, hinários, traduções da Bíblia, vídeos e faixas de Libras importadas por cada usuário permanecem sob responsabilidade de quem as importa e dos direitos de seus respectivos titulares.</p>
+          </article>
+
+          <article class="term-card">
+            <h3>
+              <span class="term-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              Proteção contra uso comercial
+            </h3>
+            <p>O descumprimento da proibição de vendas ou monetização por doações sujeita o infrator às medidas previstas na legislação de direitos autorais e software.</p>
+          </article>
+        </div>
+
+        <div id="privacidade" class="privacy-policy" role="region" aria-labelledby="privacidade-titulo">
+          <div class="privacy-policy-head">
+            <h3 id="privacidade-titulo">Política de Privacidade</h3>
+            <span class="privacy-updated">Última atualização: 31/12/2026</span>
+          </div>
+          <ul class="privacy-list">
+            <li>
+              <strong>Coleta, compartilhamento e retenção</strong>
+              O Levita opera 100% offline/local, não coleta, não compartilha e não vende dados pessoais, não exibe anúncios, não utiliza telemetria e não envia informações para servidores externos.
+            </li>
+            <li>
+              <strong>Uso opcional da câmera</strong>
+              Quando o usuário ativa manualmente a câmera ao vivo (modo intérprete de Língua de Sinais), a imagem é exibida apenas localmente na tela de projeção — nunca é gravada, armazenada nem transmitida pela internet.
+            </li>
+            <li>
+              <strong>Exclusão de dados</strong>
+              Todos os arquivos importados ou criados ficam apenas no aparelho do usuário e podem ser removidos localmente a qualquer momento.
+            </li>
+            <li>
+              <strong>Responsável, contato e vigência</strong>
+              Matheus das Chagas Santos — <a href="mailto:santos.matheuschagas@gmail.com">santos.matheuschagas@gmail.com</a> | LGPD (Lei nº 13.709/2018) | Última atualização: 31/12/2026.
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- 7ª SEÇÃO -->
-    <section id="contato" class="verse-banner" aria-label="Informações para Contato">
-      <h2 style="border:0;padding:0;color:#fff;font-size:1.25rem;margin-bottom:14px;">7. Informações para Contato</h2>
-      <blockquote>“De graça recebestes, de graça dai.”</blockquote>
-      <p class="verse-ref">Mateus 10:8</p>
-      <p class="author-meta">
-        <strong>Autor responsável pelo projeto:</strong> Matheus das Chagas Santos<br />
-        <strong>Contato:</strong> <a href="mailto:santos.matheuschagas@gmail.com">santos.matheuschagas@gmail.com</a><br />
-        <strong>Igreja:</strong> Igreja Cristã Maranata - Araçás 2<br />
-        <strong>Pastor Responsável pela Igreja:</strong> Reinaldo Reis<br />
-        <em>Estou à disposição para responder ao presbitério.</em>
-      </p>
-    </section>
+    <section class="contact-section" id="contato" aria-label="Informações para Contato">
+      <div class="container">
+        <div class="contact-banner">
+          <div class="contact-verse">
+            <span class="contact-kicker">Propósito do Projeto</span>
+            <blockquote>“De graça recebestes, de graça dai.”</blockquote>
+            <p class="contact-ref">Mateus 10:8</p>
+          </div>
 
-    <footer>
-      <p>
-        <strong>Levita — Sistema de Projeção para Igrejas (v1.0.0)</strong> · Copyright © 2025–2026 Matheus das Chagas Santos (devmattschagas / Projeto Levita)<br />
-        <a href="https://github.com/devmattschagas/levita_public/blob/main/LICENSE">Licença</a> ·
-        <a href="https://github.com/devmattschagas/levita_public/blob/main/PROVENANCE.md">Proveniência</a> ·
-        <a href="https://github.com/devmattschagas/levita_public/blob/main/THIRD_PARTY_NOTICES.md">Avisos de Terceiros</a>
-      </p>
-    </footer>
+          <div class="contact-info">
+            <h2>7. Informações para Contato</h2>
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="contact-label">Autor responsável pelo projeto</span>
+                <span class="contact-value">Matheus das Chagas Santos</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Contato</span>
+                <span class="contact-value"><a href="mailto:santos.matheuschagas@gmail.com">santos.matheuschagas@gmail.com</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Igreja</span>
+                <span class="contact-value">Igreja Cristã Maranata - Araçás 2</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Pastor Responsável pela Igreja</span>
+                <span class="contact-value">Reinaldo Reis</span>
+              </div>
+            </div>
+            <p class="presbiterio-note">Estou à disposição para responder ao presbitério.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Levita — Sistema de Projeção para Igrejas (v1.0.0)</strong> · Copyright © 2025–2026 Matheus das Chagas Santos (devmattschagas / Projeto Levita)</div>
+      <div class="footer-links">
+        <a href="https://github.com/devmattschagas/levita_public/blob/main/LICENSE">Licença</a>
+        <a href="https://github.com/devmattschagas/levita_public/blob/main/PROVENANCE.md">Proveniência</a>
+        <a href="https://github.com/devmattschagas/levita_public/blob/main/THIRD_PARTY_NOTICES.md">Avisos de Terceiros</a>
+        <a href="#privacidade">Política de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-caption">
+    <div class="lb-head">
+      <p class="lb-caption" id="lb-caption"></p>
+      <button class="lb-close" type="button" id="lb-close" aria-label="Fechar visualização">&times;</button>
+    </div>
+    <div class="lb-body">
+      <img id="lb-img" alt="" />
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById("nav-toggle");
+      const navLinks = document.getElementById("nav-links");
+      if (toggle && navLinks) {
+        const closeMenu = () => {
+          navLinks.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Abrir menu de navegação");
+        };
+        toggle.addEventListener("click", () => {
+          const open = navLinks.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Fechar menu de navegação" : "Abrir menu de navegação");
+        });
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", closeMenu);
+        });
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "Escape") closeMenu();
+        });
+      }
+
+      const dlg = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbCap = document.getElementById("lb-caption");
+      const lbClose = document.getElementById("lb-close");
+      if (dlg && lbImg && lbCap && lbClose && typeof dlg.showModal === "function") {
+        document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const src = btn.getAttribute("data-src") || "";
+            const cap = btn.getAttribute("data-caption") || "";
+            lbImg.src = src;
+            lbImg.alt = cap;
+            lbCap.textContent = cap;
+            dlg.showModal();
+          });
+        });
+        lbClose.addEventListener("click", () => dlg.close());
+        dlg.addEventListener("click", (ev) => {
+          if (ev.target === dlg) dlg.close();
+        });
+        dlg.addEventListener("close", () => {
+          lbImg.removeAttribute("src");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
