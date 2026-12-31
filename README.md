@@ -39,7 +39,7 @@ Sei que meu trabalho não foi em vão no Senhor, mas desejo que ele não tenha s
 
 | Aparelho | Link direto de download |
 | --- | --- |
-| **Windows (10 / 11)** | [**Instalar para o Windows**](https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_x64-setup.exe) (`Levita_1.0.0_x64-setup.exe`) |
+| **Windows (10 / 11)** | [**Instalar para o Windows**](https://devmattschagas.github.io/levita_public/downloads/Levita_1.0.0_x64-setup.exe) (`Levita_1.0.0_x64-setup.exe`) |
 | **Linux (Ubuntu/Debian `.deb`)** | [**Instalar para o Linux (.deb)**](https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_amd64.deb) (`Levita_1.0.0_amd64.deb`) |
 | **Linux (Portátil `.AppImage`)** | [**Instalar para o Linux (.AppImage)**](https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_1.0.0_amd64.AppImage) (`Levita_1.0.0_amd64.AppImage`) |
 | **Android (Celular / Tablet)** | [**Instalar para o Android**](https://github.com/devmattschagas/levita_public/releases/download/v1.0.0/Levita_v1.0.0_android.apk) (`Levita_v1.0.0_android.apk`) |
