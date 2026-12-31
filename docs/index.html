@@ -1712,6 +1712,158 @@
         padding: 2px 6px;
       }
     }
+
+    /* Ajuda de instalação multilíngue (#ajuda-instalacao) */
+    .install-help {
+      margin-top: 32px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(11, 31, 52, 0.05);
+    }
+
+    .install-help__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .install-help__title h3 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .install-help__title p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .lang-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #eef3f9;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .lang-tab {
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lang-tab[aria-selected="true"] {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(11, 31, 52, 0.18);
+    }
+
+    .lang-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .help-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #f9fbfe;
+    }
+
+    .help-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .help-badge--ok { background: #e6f6ec; color: #166534; }
+    .help-badge--warn { background: #fff4df; color: #9a5200; }
+    .help-badge--err { background: #fdeaea; color: #9b1c1c; }
+    .help-badge--info { background: #e8f1fc; color: #1555a0; }
+
+    .help-card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .help-card ol, .help-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .help-card li + li {
+      margin-top: 4px;
+    }
+
+    .help-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .help-card code {
+      word-break: break-word;
+    }
+
+    .install-help__foot {
+      margin: 18px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .help-panel[hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .install-help {
+        padding: 18px 16px;
+      }
+      .lang-tabs {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .lang-tab {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 8px 6px;
+        font-size: 0.8rem;
+      }
+      .help-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2044,6 +2196,230 @@
               </button>
               <figcaption class="shot-caption">No celular e tablet: botões grandes, leitura confortável e fácil de tocar por padrão.</figcaption>
             </figure>
+          </div>
+        </div>
+
+        <!-- Guia intuitivo e multilíngue de erros de instalação (PT / RU / ES / EN) -->
+        <div class="install-help" id="ajuda-instalacao" aria-label="Ajuda com erros de instalação">
+          <div class="install-help__head">
+            <div class="install-help__title">
+              <h3 id="help-heading">Deu algum erro ou aviso ao instalar?</h3>
+              <p id="help-subtitle">Escolha seu idioma e siga o passo a passo simples abaixo.</p>
+            </div>
+            <div class="lang-tabs" role="tablist" aria-label="Idioma da ajuda de instalação">
+              <button class="lang-tab" type="button" role="tab" data-help-lang="pt" aria-selected="true">🇧🇷 Português</button>
+              <button class="lang-tab" type="button" role="tab" data-help-lang="ru" aria-selected="false">🇷🇺 Русский</button>
+              <button class="lang-tab" type="button" role="tab" data-help-lang="es" aria-selected="false">🇪🇸 Español</button>
+              <button class="lang-tab" type="button" role="tab" data-help-lang="en" aria-selected="false">🇺🇸 English</button>
+            </div>
+          </div>
+
+          <!-- PT-BR -->
+          <div class="help-panel" data-help-panel="pt" role="tabpanel">
+            <div class="help-grid">
+              <article class="help-card">
+                <span class="help-badge help-badge--ok">Código 0 · Tudo certo</span>
+                <h4>Instalação concluída</h4>
+                <p>O Levita foi instalado normalmente. Procure pelo ícone <strong>Levita</strong> na área de trabalho ou no menu Iniciar.</p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--warn">Código 1 · Cancelado</span>
+                <h4>Você cancelou a instalação</h4>
+                <p>Nenhuma mudança foi feita. Quando quiser instalar, basta abrir o arquivo baixado novamente.</p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--err">Código 2 · Erro ao instalar</span>
+                <h4>O instalador foi interrompido</h4>
+                <ol>
+                  <li>Feche o <strong>Levita</strong> se ele estiver aberto (verifique também perto do relógio).</li>
+                  <li>Confira se há pelo menos <strong>150 MB livres</strong> no disco.</li>
+                  <li>Clique com o botão direito no instalador → <strong>Executar como administrador</strong>.</li>
+                  <li>Se continuar falhando, baixe o arquivo novamente (pode ter vindo incompleto).</li>
+                </ol>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Windows · SmartScreen</span>
+                <h4>“O Windows protegeu o computador”</h4>
+                <ol>
+                  <li>Clique em <strong>Mais informações</strong>.</li>
+                  <li>Clique em <strong>Executar assim mesmo</strong>.</li>
+                </ol>
+                <p style="margin-top:6px;"><em>Esse aviso aparece em apps novos até a validação completa na Microsoft Store.</em></p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Linux · .deb / .AppImage</span>
+                <h4>Erro ao abrir ou instalar</h4>
+                <ol>
+                  <li>No <code>.deb</code>, rode: <code>sudo apt -f install</code></li>
+                  <li>No <code>.AppImage</code>, rode: <code>chmod +x Levita_1.0.0_amd64.AppImage</code></li>
+                </ol>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Android · APK</span>
+                <h4>“App desconhecido” ou bloqueio</h4>
+                <ol>
+                  <li>Toque em <strong>Configurações</strong> no aviso do celular.</li>
+                  <li>Ative <strong>Permitir desta fonte</strong> e volte para concluir a instalação.</li>
+                </ol>
+              </article>
+            </div>
+            <p class="install-help__foot">Ainda com dúvida? Escreva para <a href="mailto:santos.matheuschagas@gmail.com">santos.matheuschagas@gmail.com</a> contando qual mensagem apareceu na tela.</p>
+          </div>
+
+          <!-- RU -->
+          <div class="help-panel" data-help-panel="ru" role="tabpanel" hidden>
+            <div class="help-grid">
+              <article class="help-card">
+                <span class="help-badge help-badge--ok">Код 0 · Готово</span>
+                <h4>Установка завершена</h4>
+                <p>Levita успешно установлен. Найдите значок <strong>Levita</strong> на рабочем столе или в меню «Пуск».</p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--warn">Код 1 · Отменено</span>
+                <h4>Установка отменена</h4>
+                <p>Изменения не внесены. Просто запустите скачанный файл снова, когда будете готовы.</p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--err">Код 2 · Ошибка установки</span>
+                <h4>Установка прервана</h4>
+                <ol>
+                  <li>Закройте <strong>Levita</strong>, если он запущен (проверьте область уведомлений возле часов).</li>
+                  <li>Убедитесь, что на диске свободно не менее <strong>150 МБ</strong>.</li>
+                  <li>Нажмите правой кнопкой мыши на файл → <strong>Запуск от имени администратора</strong>.</li>
+                  <li>Если ошибка повторится, скачайте установщик заново (файл мог повредиться).</li>
+                </ol>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Windows · SmartScreen</span>
+                <h4>«Система Windows защитила ваш компьютер»</h4>
+                <ol>
+                  <li>Нажмите <strong>Подробнее</strong>.</li>
+                  <li>Нажмите <strong>Выполнить в любом случае</strong>.</li>
+                </ol>
+                <p style="margin-top:6px;"><em>Это обычное предупреждение для новых программ до публикации в Microsoft Store.</em></p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Linux · .deb / .AppImage</span>
+                <h4>Ошибка запуска или зависимостей</h4>
+                <ol>
+                  <li>Для <code>.deb</code> выполните: <code>sudo apt -f install</code></li>
+                  <li>Для <code>.AppImage</code> выполните: <code>chmod +x Levita_1.0.0_amd64.AppImage</code></li>
+                </ol>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Android · APK</span>
+                <h4>«Неизвестное приложение»</h4>
+                <ol>
+                  <li>Нажмите <strong>Настройки</strong> в появившемся сообщении.</li>
+                  <li>Включите <strong>Разрешить из этого источника</strong> и завершите установку.</li>
+                </ol>
+              </article>
+            </div>
+            <p class="install-help__foot">Нужна помощь? Напишите на <a href="mailto:santos.matheuschagas@gmail.com">santos.matheuschagas@gmail.com</a> и укажите текст сообщения на экране.</p>
+          </div>
+
+          <!-- ES -->
+          <div class="help-panel" data-help-panel="es" role="tabpanel" hidden>
+            <div class="help-grid">
+              <article class="help-card">
+                <span class="help-badge help-badge--ok">Código 0 · Listo</span>
+                <h4>Instalación completada</h4>
+                <p>Levita se instaló correctamente. Busque el icono <strong>Levita</strong> en el escritorio o en el menú Inicio.</p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--warn">Código 1 · Cancelado</span>
+                <h4>Instalación cancelada</h4>
+                <p>No se realizaron cambios. Solo vuelva a abrir el instalador cuando desee instalar.</p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--err">Código 2 · Error de instalación</span>
+                <h4>El instalador se interrumpió</h4>
+                <ol>
+                  <li>Cierre <strong>Levita</strong> si está abierto (revise también junto al reloj).</li>
+                  <li>Verifique que haya al menos <strong>150 MB libres</strong> en el disco.</li>
+                  <li>Haga clic derecho en el instalador → <strong>Ejecutar como administrador</strong>.</li>
+                  <li>Si el error continúa, descargue el archivo nuevamente.</li>
+                </ol>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Windows · SmartScreen</span>
+                <h4>“Windows protegió su PC”</h4>
+                <ol>
+                  <li>Haga clic en <strong>Más información</strong>.</li>
+                  <li>Haga clic en <strong>Ejecutar de todas formas</strong>.</li>
+                </ol>
+                <p style="margin-top:6px;"><em>Este aviso es común en aplicaciones nuevas antes de su validación en Microsoft Store.</em></p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Linux · .deb / .AppImage</span>
+                <h4>Error al abrir o instalar</h4>
+                <ol>
+                  <li>En <code>.deb</code>, ejecute: <code>sudo apt -f install</code></li>
+                  <li>En <code>.AppImage</code>, ejecute: <code>chmod +x Levita_1.0.0_amd64.AppImage</code></li>
+                </ol>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Android · APK</span>
+                <h4>“Aplicación desconocida”</h4>
+                <ol>
+                  <li>Toque <strong>Ajustes / Configuración</strong> en el aviso del teléfono.</li>
+                  <li>Active <strong>Permitir desde esta fuente</strong> y vuelva para instalar.</li>
+                </ol>
+              </article>
+            </div>
+            <p class="install-help__foot">¿Necesita ayuda? Escriba a <a href="mailto:santos.matheuschagas@gmail.com">santos.matheuschagas@gmail.com</a> indicando el mensaje que apareció en pantalla.</p>
+          </div>
+
+          <!-- EN -->
+          <div class="help-panel" data-help-panel="en" role="tabpanel" hidden>
+            <div class="help-grid">
+              <article class="help-card">
+                <span class="help-badge help-badge--ok">Code 0 · Success</span>
+                <h4>Installation complete</h4>
+                <p>Levita was installed normally. Open the <strong>Levita</strong> icon from your desktop or Start menu.</p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--warn">Code 1 · Cancelled</span>
+                <h4>Installation cancelled by user</h4>
+                <p>No changes were made. Just run the installer again whenever you are ready.</p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--err">Code 2 · Install error</span>
+                <h4>Installer stopped unexpectedly</h4>
+                <ol>
+                  <li>Close <strong>Levita</strong> if it is running (check the system tray near the clock).</li>
+                  <li>Make sure you have at least <strong>150 MB free</strong> on your disk.</li>
+                  <li>Right-click the installer → <strong>Run as administrator</strong>.</li>
+                  <li>If it still fails, download the installer file again.</li>
+                </ol>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Windows · SmartScreen</span>
+                <h4>“Windows protected your PC”</h4>
+                <ol>
+                  <li>Click <strong>More info</strong>.</li>
+                  <li>Click <strong>Run anyway</strong>.</li>
+                </ol>
+                <p style="margin-top:6px;"><em>This warning is normal for new installers prior to Microsoft Store approval.</em></p>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Linux · .deb / .AppImage</span>
+                <h4>Launch or dependency error</h4>
+                <ol>
+                  <li>For <code>.deb</code>, run: <code>sudo apt -f install</code></li>
+                  <li>For <code>.AppImage</code>, run: <code>chmod +x Levita_1.0.0_amd64.AppImage</code></li>
+                </ol>
+              </article>
+              <article class="help-card">
+                <span class="help-badge help-badge--info">Android · APK</span>
+                <h4>“Unknown app” warning</h4>
+                <ol>
+                  <li>Tap <strong>Settings</strong> on the prompt.</li>
+                  <li>Enable <strong>Allow from this source</strong> and return to complete installation.</li>
+                </ol>
+              </article>
+            </div>
+            <p class="install-help__foot">Need help? Email <a href="mailto:santos.matheuschagas@gmail.com">santos.matheuschagas@gmail.com</a> with the message shown on screen.</p>
           </div>
         </div>
       </div>
@@ -2478,6 +2854,37 @@
         dlg.addEventListener("close", () => {
           lbImg.removeAttribute("src");
         });
+      }
+
+      const helpTitles = {
+        pt: ["Deu algum erro ou aviso ao instalar?", "Escolha seu idioma e siga o passo a passo simples abaixo."],
+        ru: ["Ошибка или предупреждение при установке?", "Выберите свой язык и следуйте простым шагам ниже."],
+        es: ["¿Apareció un error o aviso al instalar?", "Elija su idioma y siga los pasos sencillos a continuación."],
+        en: ["Install error or warning?", "Pick your language and follow the simple steps below."]
+      };
+      const helpTabs = document.querySelectorAll("[data-help-lang]");
+      const helpPanels = document.querySelectorAll("[data-help-panel]");
+      const helpHeading = document.getElementById("help-heading");
+      const helpSubtitle = document.getElementById("help-subtitle");
+      const setHelpLang = (lang) => {
+        const key = helpTitles[lang] ? lang : "pt";
+        helpTabs.forEach((btn) => {
+          btn.setAttribute("aria-selected", String(btn.getAttribute("data-help-lang") === key));
+        });
+        helpPanels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-help-panel") !== key;
+        });
+        if (helpHeading) helpHeading.textContent = helpTitles[key][0];
+        if (helpSubtitle) helpSubtitle.textContent = helpTitles[key][1];
+      };
+      if (helpTabs.length && helpPanels.length) {
+        helpTabs.forEach((btn) => {
+          btn.addEventListener("click", () => setHelpLang(btn.getAttribute("data-help-lang")));
+        });
+        const browserLang = String(navigator.language || "").toLowerCase().slice(0, 2);
+        if (browserLang === "ru" || browserLang === "es" || browserLang === "en") {
+          setHelpLang(browserLang);
+        }
       }
     })();
   </script>
